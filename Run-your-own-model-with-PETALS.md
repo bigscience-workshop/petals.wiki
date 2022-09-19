@@ -29,13 +29,5 @@ Assuming your model is already is compatible with Hugging Face, you will need 3 
 
 Once you are done, run `tests/test_full_model.py` to verify that your conversion went correctly.
 In future, we hope to streamline this process, making it possible to serve any language model available on Hugging Face.
-If you with this future to come sooner and willing to work on a pull-request, please contact us.
+If you with this future to come sooner and willing to work on a pull-request, please contact us via issues.
 
-
-
-<p align="center">
-    This project is a part of the <a href="https://bigscience.huggingface.co/">BigScience</a> research workshop.
-</p>
-<p align="center">
-    <img src="https://petals.ml/bigscience.png" width="150">
-</p>
