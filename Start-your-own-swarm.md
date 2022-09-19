@@ -5,6 +5,19 @@ __UNDER CONSTRUCTION!__
 
 This tutorial will walk you through the steps of setting up your private swarm to inference and fine-tune BLOOM. We will play with a smaller [7B model](https://huggingface.co/bigscience/bloom-7b1) first, then show how to extend that to the full [BLOOM-176B](https://huggingface.co/bigscience/bloom).
 
+### Install PETALS and dependencies
+
+Here's how to install PETALS on a Linux machine with GPU:
+
+```
+conda install pytorch torchvision torchaudio cudatoolkit=11.3 -c pytorch
+pip install bitsandbytes==0.33.2  # pending release from TimDettmers
+pip install -r requirements.txt
+```
+
+We use Anaconda to install cuda-enabled PyTorch. If you don't have anaconda, you can get it [here](https://www.anaconda.com/products/distribution) or install PyTorch without anaconda using [the official installation guide](https://pytorch.org/get-started/locally/).
+If you want to run models with 8-bit weights, please install **PyTorch with CUDA 11** or newer for compatility with [bitsandbytes](https://github.com/timDettmers/bitsandbytes).
+
 
 ### Spin up a server
 
