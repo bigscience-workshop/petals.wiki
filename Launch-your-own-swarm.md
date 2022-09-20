@@ -1,4 +1,4 @@
-__UNDER CONSTRUCTION!__
+__UNDER CONSTRUCTION!__ this document is actively updated and will be readable soon.
 
 This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. We will play with a smaller [7B model](https://huggingface.co/bigscience/bloom-7b1) first, then show how to extend that to the full [BLOOM-176B](https://huggingface.co/bigscience/bloom).
 
