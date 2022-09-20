@@ -24,6 +24,12 @@ Here's a few tips to help you set up:
 __The host_maddrs__ contains "multi-addresses" containing an IP address, port and network protocols. Learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
    * The last part of a multi-address defines the network port (`8989`), which should be accessible to other peers. You can set port to 0 to choose it at random.
    * Depending on your network, you may need to manually dial your IP to avoid connection issues, e.g. `/ip4/12.34.56.78/tcp/8989`
+     When running over the internet, you can auto-detect IP with this script:
+```bash
+        export IPV4=$(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com |  tr -d '"')
+        export IPV6=$(dig -6 TXT +short o-o.myaddr.l.google.com @ns1.google.com |  tr -d '"')
+        echo "My IP v4: [ $IPV4 ] v6: [ $IPV6 ] - must be non-empty!"  # if IP is empty, the script has failed (e.g. no internet)
+```
 
 __The identity__ defines the "p2p/QmWhatever" part of your peer's address. __Each peer's identity must be unique!__
    * set `--identity` option to a file (created if missing) to ensure that your peer has the same identity each time you restart it;
@@ -31,127 +37,67 @@ __The identity__ defines the "p2p/QmWhatever" part of your peer's address. __Eac
    
 
 
-### Spin up a server
+### Step 2: start PETALS servers
 
-Before you can use a model, you need to host its transformer blocks. In PETALS, this is done by running servers: each server hosts one or several transformer blocks and connects to other servers to form the full model.
+We will run [`bigscience-workshop/bloom-petals`](https://huggingface.co/bigscience/bloom-petals) - the BLOOM-176B model that was [converted to PETALS format](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-PETALS).
 
-Here's how to start your first server - without optimizations for now:
+Here's the full script that we used to benchmark PETALS over the internet (section 3.2 [here](https://arxiv.org/abs/2209.01188)).
+Don't worry, we'll explain everything.
 
 ```bash
-# set up environment variables
-export CUDA_VISIBLE_DEVICES=  # choose a GPU index (e.g. "0") or leave blank to run on CPU 
+export CUDA_VISIBLE_DEVICES="0" # choose one GPU index (e.g. "0") or leave blank to run on CPU
+export NUM_BLOCKS=<TODO pick the number of blocks based on your GPU memory, see below>
+export COMPRESSION=<use "NONE" when running locally or "BLOCKWISE_8BIT" to run over the internet>
+export INITIAL_PEERS=<TODO add one or several multi-addresses to connect to>
+export CACHE_SIZE="2.0 GiB"
 
-# find your IP address (or dial it manually). To test PETALS on your local machine, `export IPV4=127.0.0.1`
+export PORT=6789   # select an open port
 export IPV4=$(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com |  tr -d '"')
-echo "My IP:[ " $IPV4 " ] - must be non-empty"  # if IP is empty, you can set it manually 
+echo "My IP v4: [ $IPV4 ] - must be non-empty!"  # if IP is empty, you need to specify IP manually
 
-export PORT=12345 # pick a free and open port; if you're not sure what it means, please see the "Details" section below
-
-python -m cli.run_server \
- --identity_path ./serverA.id  --host_maddrs /ip4/$IPV4/tcp/$PORT /ip4/$IPV4/udp/6789/$PORT \
- --converted_model_name_or_path bigscience/test-bloomd-6b3 `# model name on huggingface hub; must be converted first` \
- --num_blocks 8 `# serve this many transformer layers; layer indices are determined automatically` \
- --throughput 1 `# server's performance, used for load-balancing; leave blank to auto-detect with speedtest`
+python -m cli.run_server bigscience/bloom-petals --num_blocks $NUM_BLOCKS --throughput auto \
+ --torch_dtype float16 --load_in_8bit --compression $COMPRESSION --attn_cache_size $CACHE_SIZE \
+ --host_maddrs /ip4/0.0.0.0/tcp/$PORT /ip4/::/udp/$PORT/quic --announce_maddrs /ip4/$IPV4/tcp/$PORT /ip4/$IPV4/udp/$PORT/quic \
+ --identity_path ./agirlhasnoname.id  --initial_peers $INITIAL_PEERS
 ```
 
-* __TODO__ example outputs as in hivemind/moe
-* __TODO__ describe outputs and explain to --initial_peers!
+That's a lot of stuff. Let's cover it one parameter at a time:
 
-This initial server has 8 out of 30 total blocks. To run the full model, we will need to add more servers.
+- __`num_blocks`__ depends on your GPU memory. A good rune of thumb is `num_blocks = (gpu_memory_gb - 2) / 3`.
+- __`throughput`__ measures your server's throughput for load-balancing. Currently, it runs [speedtest](https://www.speedtest.net/). If it does not work, you can set throughput manually, e.g. ``--throughput=150``
+- __`torch_dtype`__ for bloom, pick `bfloat16` for Ampere (e.g. RTX 3060, A100) or newer GPUs; `float16` for other GPUs, `float32` for CPU.
+- __`load_in_8_bit`__ use [LLM.8bit()](https://arxiv.org/abs/2208.07339) to fit more transformer blocks in the same memory. Remove this argument on older pre-turing GPUs or running on CPU.
+- __`attn_cache_size`__ - maximum memory used for generation (and only generation). If not specified, server may run out of memory when processing too many inference queries. A good rule of thumb is 2 gb per 8 blocks. Scales proportionally.
 
-__Additional servers__ can join the swarm using the ```--initial_peers``` option. The new server runs 
-You can open a new console and run a similar console script, but with two changes:
-
-1. ```--initial_peers /ip4/.../tcp/...``` - copy the address string from the running server.
-  If there are multiple active servers, you can use any one or both of them: the swarm is fully decentralzied.
-2. Replace ```--identity_path``` and ```--host_maddrs``` with a unique name and address for each server. When testing 
-  on a local machine, you can also remove these options altogether.
-
-For example, this is how your second server could look like:
-
-```bash
-python -m cli.run_server --converted_model_name_or_path bigscience/test-bloomd-6b3 \
-  --num_blocks 8 --initial_peers /ip4/127.0.0.1/tcp/12345/p2p/QmcTODOReplaceThisWithTheActualAddressOfAnotherServer
-```
-
-__TODO capture outputs__
-
-Note that the second server chose a different subset of layers (8-15), since layers (0-7) have already been served.
-To cover the entire 30-layer model, __please run 2 servers like this__, or run one server with `--num_blocks 14`. 
-
-Running the full model requires 12-24GB of RAM between the servers, depending on your numeric precision.
-For large models, PETALS can reduce memory usage with 8-bit quantization - see "Running at scale" section on how to use that.
+The remaining parameters: `--host_maddrs`, `--announce_maddrs`, `--identity` and `--initial_peers` are discussed in the networking section above ("Step 1").
 
 
+### Step 3: use the model
 
-### Use the model
+You can use test that everything works using the same interface as in README:
 
-* TODO disclaimer - 6b3 is for testing and is not very efficient; petals is optimized for 100B+
- 
-Then open a python notebook or console and run:
-```python
 import torch
-import hivemind
-from src import DistributedBloomConfig, get_remote_module
+import torch.nn.functional as F
+import transformers
+from src import DistributedBloomForCausalLM
 
-
-dht = hivemind.DHT(
-    initial_peers=[TODO_COPY_FULL_ADDRESS_FROM_ANY_OF_THE_SERVERS],  # e.g. /ip4/127.0.0.1/...
-    client_mode=True, start=True,
-)
-config = DistributedBloomConfig.from_pretrained("bigscience/test-bloom-6b3")
-layer3, layer4 = get_remote_module(dht, ['bigscience/test-bloomd-6b3.3', 'bigscience/test-bloomd-6b3.4'], config)
-assert layer3 is not None and layer4 is not None, "one or both layers were not found in DHT"
-# test forward/backward, two blocks
-outputs = layer4(layer3(torch.randn(1, 64, 4096)))
-loss = (outputs * torch.randn_like(outputs)).norm()
-loss.backward()
-
-# test inference, one block
-with layer3.inference_session(max_length=10) as sess:
-    for i in range(10):
-        res = sess.step(torch.ones(1, 1, 4096))
-```
-
-
-```python
-# Initialize distributed BLOOM and connect to the swarm
+initial_peers = [TODO_put_one_or_more_server_addresses_here]  # e.g. ["/ip4/127.0.0.1/tcp/more/stuff/here"]
+tokenizer = transformers.BloomTokenizerFast.from_pretrained("bigscience/bloom-petals")
 model = DistributedBloomForCausalLM.from_pretrained(
-    "bigscience/distributed-bloom", tuning_mode="ptune", initial_peers=SEE_BELOW
-)  # Embeddings & prompts are on your device, BLOOM blocks are distributed
-
-print("Generated:", model.generate(tokenized_prefix, max_new_tokens=5))
-
-# Training (updates only local prompts / adapters)
-optimizer = torch.optim.AdamW(model.parameters())
-for input_ids, labels in data_loader:
-    outputs = model.forward(input_ids)
-    loss = cross_entropy(outputs.logits, labels)
-    optimizer.zero_grad()
-    loss.backward()
-    optimizer.step()
-```
-
-__TODO link to Artek's training notebook__
-
-### Running at scale
-
-This section contains a step-by-step guide to spin up the large bloom (176B parameters) on servers
-
-- TODO about hivemind-dht as persistent initial peers  
-- TODO about cheap servers (e.g. hetzner)
-```
- --torch_dtype bfloat16  # we recomment model's original dtype for GPU and float32 for CPU
- --load_in_8bit   # requires Turing or newer gpu, see LLM.8bit paper https://arxiv.org/abs/2208.07339
- # ^-- remove load_in_8bit when running on CPU or an older GPU (e.g. 1080Ti or V100)
- 
-```
-__TODO activation quantization__
-
-__TODO blocks per GPU memory__
+  "bigscience/bloom-petals", initial_peers=initial_peers, low_cpu_mem_usage=True, torch_dtype=torch.float32
+)  # this model requires 14GB memory to load word embeddings (size: 14336 x 250k)
 
 
+inputs = tokenizer("a cat sat", return_tensors="pt")["input_ids"]
+remote_outputs = model.generate(inputs, max_length=10)
+print(tokenizer.decode(remote_outputs[0]))
 
+# "train" input embeddings by backprop through distributed transformer blocks
+model.transformer.word_embeddings.weight.requires_grad = True
+outputs = model.forward(input_ids=inputs)
+loss = F.cross_entropy(outputs.logits.flatten(0, 1), inputs.flatten())
+loss.backward()
+print("Gradients (norm):", model.transformer.word_embeddings.weight.grad.norm())
 
 
 <p align="center">
