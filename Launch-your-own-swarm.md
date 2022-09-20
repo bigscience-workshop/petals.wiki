@@ -3,7 +3,7 @@ __UNDER CONSTRUCTION!__ this document is actively updated and will become readab
 This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. Please make sure you have already installed petals and followed the basic example from [getting started](https://github.com/bigscience-workshop/petals#getting-started) section.
 
 
-### Step 0: backbone peers
+### Step 1: set up the network
 
 If you plan to work with unreliable GPU servers (e.g. spot instances), it is a good practice to have a few non-gpu devices that are always online. These "backbone" peers can be used as `--initial_peers`, to connect new GPU servers to the existing ones. They can also [serve as relays](https://docs.libp2p.io/concepts/circuit-relay/) for gpu servers that lack open ports.
 
@@ -19,12 +19,13 @@ Mon 00 01:23:45.678 [INFO] Running a DHT instance. To connect other peers to thi
 
 You can provide this address as `--initial_peers` to GPU servers or other backbone peers. If there is a risk that this peer goes down, you can launch additional hivemind-dht instances and provide multiple addresses. New peers will be able to join the swarm as long as at least one of their initial peers is alive.
 
-__Networking basics:__ here's a few tips to help you set up:
-* __The host_maddrs__ line contains "multi-addresses" that specify address and port and network protocols. Learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
+Here's a few tips to help you set up:
+
+__The host_maddrs__ contains "multi-addresses" containing an IP address, port and network protocols. Learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
    * The last part of a multi-address defines the network port (`8989`), which should be accessible to other peers. You can set port to 0 to choose it at random.
    * Depending on your network, you may need to manually dial your IP to avoid connection issues, e.g. `/ip4/12.34.56.78/tcp/8989`
 
-* __The identity__ defines the "p2p/QmWhatever" part of your peer's address. __Each peer's identity must be unique!__
+__The identity__ defines the "p2p/QmWhatever" part of your peer's address. __Each peer's identity must be unique!__
    * set `--identity` option to a file (created if missing) to ensure that your peer has the same identity each time you restart it;
    * if you omit this option, PETALS will generate a new identity each time a process is started. This is fine for "temporary" peers.
    
