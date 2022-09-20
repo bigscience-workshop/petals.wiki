@@ -1,6 +1,6 @@
-__UNDER CONSTRUCTION!__ this document is actively updated and will become readable soon.
-
 This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. Please make sure you have already installed petals and followed the basic example from [getting started](https://github.com/bigscience-workshop/petals#getting-started) section.
+
+__Warning: fresh out of the oven!__ if something does not work for you, please contact us by [opening an issue](https://github.com/bigscience-workshop/petals/issues/new) or writing an email.
 
 
 ### Step 1: set up the network
@@ -76,6 +76,7 @@ The remaining parameters: `--host_maddrs`, `--announce_maddrs`, `--identity` and
 
 You can use test that everything works using the same interface as in README:
 
+```
 import torch
 import torch.nn.functional as F
 import transformers
@@ -98,7 +99,7 @@ outputs = model.forward(input_ids=inputs)
 loss = F.cross_entropy(outputs.logits.flatten(0, 1), inputs.flatten())
 loss.backward()
 print("Gradients (norm):", model.transformer.word_embeddings.weight.grad.norm())
-
+```
 
 <p align="center">
     This project is a part of the <a href="https://bigscience.huggingface.co/">BigScience</a> research workshop.
