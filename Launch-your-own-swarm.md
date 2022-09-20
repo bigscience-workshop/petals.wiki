@@ -1,24 +1,38 @@
-__UNDER CONSTRUCTION!__ this document is actively updated and will be readable soon.
+__UNDER CONSTRUCTION!__ this document is actively updated and will become readable soon.
 
-This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. We will play with a smaller [7B model](https://huggingface.co/bigscience/bloom-7b1) first, then show how to extend that to the full [BLOOM-176B](https://huggingface.co/bigscience/bloom).
+This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. Please make sure you have already installed petals and followed the basic example from [getting started](https://github.com/bigscience-workshop/petals#getting-started) section.
 
-### Install PETALS and dependencies
 
-Here's how to install PETALS on a Linux machine with GPU:
+### Step 0: backbone peers
 
+If you plan to work with unreliable GPU servers (e.g. spot instances), it is a good practice to have a few non-gpu devices that are always online. These "backbone" peers can be used as `--initial_peers`, to connect new GPU servers to the existing ones. They can also [serve as relays](https://docs.libp2p.io/concepts/circuit-relay/) for gpu servers that lack open ports.
+
+If you have reliable GPU servers, you can skip this step entirely and use these servers as initial peers, like in the [basic tutorial](https://github.com/bigscience-workshop/petals#getting-started).
+
+To start a non-gpu peer, run this line in a tmux / screen shell:
+`hivemind-dht --identity peer1.id --host_maddrs /ip4/0.0.0.0/tcp/8989`
+
+Once you run it, look at the outputs and find the following line:
 ```
-conda install pytorch torchvision torchaudio cudatoolkit=11.3 -c pytorch
-pip install bitsandbytes==0.33.2  # pending release from TimDettmers
-pip install -r requirements.txt
+Mon 00 01:23:45.678 [INFO] Running a DHT instance. To connect other peers to this one, use --initial_peers /ip4/YOUR_ADDRESS_HERE/tcp/8989/p2p/QmTPAIfThisIsMyAddressGoFindYoursnCfj
 ```
 
-We use Anaconda to install cuda-enabled PyTorch. If you don't have anaconda, you can get it [here](https://www.anaconda.com/products/distribution) or install PyTorch without anaconda using [the official installation guide](https://pytorch.org/get-started/locally/).
-If you want to run models with 8-bit weights, please install **PyTorch with CUDA 11** or newer for compatility with [bitsandbytes](https://github.com/timDettmers/bitsandbytes).
+You can provide this address as `--initial_peers` to GPU servers or other backbone peers. If there is a risk that this peer goes down, you can launch additional hivemind-dht instances and provide multiple addresses. New peers will be able to join the swarm as long as at least one of their initial peers is alive.
+
+__Networking basics:__ here's a few tips to help you set up:
+* __The host_maddrs__ line contains "multi-addresses" that specify address and port and network protocols. Learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
+   * The last part of a multi-address defines the network port (`8989`), which should be accessible to other peers. You can set port to 0 to choose it at random.
+   * Depending on your network, you may need to manually dial your IP to avoid connection issues, e.g. `/ip4/12.34.56.78/tcp/8989`
+
+* __The identity__ defines the "p2p/QmWhatever" part of your peer's address. __Each peer's identity must be unique!__
+   * set `--identity` option to a file (created if missing) to ensure that your peer has the same identity each time you restart it;
+   * if you omit this option, PETALS will generate a new identity each time a process is started. This is fine for "temporary" peers.
+   
 
 
 ### Spin up a server
 
-Before you can use a model, you need to host its transformer blocks. In PETALS, this is done by running servers: each server hosts one or multiple transformer blocks and connects to other servers to form the full model.
+Before you can use a model, you need to host its transformer blocks. In PETALS, this is done by running servers: each server hosts one or several transformer blocks and connects to other servers to form the full model.
 
 Here's how to start your first server - without optimizations for now:
 
@@ -67,11 +81,6 @@ To cover the entire 30-layer model, __please run 2 servers like this__, or run o
 Running the full model requires 12-24GB of RAM between the servers, depending on your numeric precision.
 For large models, PETALS can reduce memory usage with 8-bit quantization - see "Running at scale" section on how to use that.
 
-
-__Details:__
-* TODO about ports and how to open them
-* __The host_maddrs__ line contains the so-called multiaddresses: learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
-* TODO about identity
 
 
 ### Use the model
