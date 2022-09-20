@@ -1,17 +1,17 @@
-This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. Please make sure you have already installed petals and followed the basic example from [getting started](https://github.com/bigscience-workshop/petals#getting-started) section.
+This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. Please make sure you have already installed Petals and followed the basic example from [getting started](https://github.com/bigscience-workshop/petals#getting-started) section.
 
 Before we begin:
-* this tutorial covers bloom-176B. It requires ~200GB of combined GPU memory in 8 bit. If you want to try this on a smaller scale, use `bigscience/test-bloomd-6b3` model
-* if something does not work for you, please contact us by [opening an issue](https://github.com/bigscience-workshop/petals/issues/new)
+* This tutorial covers BLOOM-176B. It requires ~200GB of combined GPU memory in 8 bit. If you want to try this on a smaller scale, use `bigscience/test-bloomd-6b3` model.
+* If something does not work for you, please contact us by [opening an issue](https://github.com/bigscience-workshop/petals/issues/new).
 
 
-### Step 1: set up the network
+### Step 1: Set up the network
 
-If you plan to work with unreliable GPU servers (e.g. spot instances), it is a good practice to have a few non-gpu devices that are always online. These "backbone" peers can be used as `--initial_peers`, to connect new GPU servers to the existing ones. They can also [serve as relays](https://docs.libp2p.io/concepts/circuit-relay/) for gpu servers that lack open ports.
+If you plan to work with unreliable GPU servers (e.g. spot instances), it is a good practice to have a few non-GPU devices that are always online. These "backbone" peers can be used as `--initial_peers`, to connect new GPU servers to the existing ones. They can also [serve as relays](https://docs.libp2p.io/concepts/circuit-relay/) for GPU servers that lack open ports.
 
 If you have reliable GPU servers, you can skip this step entirely and use these servers as initial peers, like in the [basic tutorial](https://github.com/bigscience-workshop/petals#getting-started).
 
-To start a non-gpu peer, run this line in a tmux / screen shell:
+To start a non-GPU peer, run this line in a tmux / screen shell:
 `hivemind-dht --identity peer1.id --host_maddrs /ip4/0.0.0.0/tcp/8989`
 
 Once you run it, look at the outputs and find the following line:
@@ -35,15 +35,15 @@ __The host_maddrs__ contains "multi-addresses" containing an IP address, port an
 
 __The identity__ defines the "p2p/QmWhatever" part of your peer's address. __Each peer's identity must be unique!__
    * set `--identity` option to a file (created if missing) to ensure that your peer has the same identity each time you restart it;
-   * if you omit this option, PETALS will generate a new identity each time a process is started. This is fine for "temporary" peers.
+   * if you omit this option, Petals will generate a new identity each time a process is started. This is fine for "temporary" peers.
    
 
 
-### Step 2: start PETALS servers
+### Step 2: Start Petals servers
 
-We will run [`bigscience-workshop/bloom-petals`](https://huggingface.co/bigscience/bloom-petals) - the BLOOM-176B model that was [converted to PETALS format](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-PETALS).
+We will run [`bigscience-workshop/bloom-petals`](https://huggingface.co/bigscience/bloom-petals) - the BLOOM-176B model that was [converted to Petals format](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-PETALS).
 
-Here's the full script that we used to benchmark PETALS over the internet (section 3.2 [here](https://arxiv.org/abs/2209.01188)).
+Here's the full script that we used to benchmark Petals over the internet (section 3.2 [here](https://arxiv.org/abs/2209.01188)).
 Don't worry, we'll explain everything.
 
 ```bash
@@ -68,7 +68,7 @@ That's a lot of stuff. Let's cover it one parameter at a time:
 
 - __`num_blocks`__ depends on your GPU memory. A good rune of thumb is `num_blocks = (gpu_memory_gb - 2) / 2.75`.
 - __`throughput`__ measures your server's throughput for load-balancing. Currently, it runs [speedtest](https://www.speedtest.net/). If it does not work, you can set throughput manually, e.g. ``--throughput=150``
-- __`torch_dtype`__ for bloom, pick `bfloat16` for Ampere (e.g. RTX 3060, A100) or newer GPUs; `float16` for other GPUs, `float32` for CPU.
+- __`torch_dtype`__ for BLOOM, pick `bfloat16` for Ampere (e.g. RTX 3060, A100) or newer GPUs; `float16` for other GPUs, `float32` for CPU.
 - __`load_in_8_bit`__ use [LLM.8bit()](https://arxiv.org/abs/2208.07339) to fit more transformer blocks in the same memory. Remove this argument on older pre-turing GPUs or running on CPU.
 - __`attn_cache_size`__ - maximum memory used for generation (and only generation). If not specified, server may run out of memory when processing too many inference queries. A good rule of thumb is 2 gb per 8 blocks. Scales proportionally.
 
@@ -77,7 +77,7 @@ The remaining parameters: `--host_maddrs`, `--announce_maddrs`, `--identity` and
 
 
 
-### Step 3: use the model
+### Step 3: Use the model
 
 You can use test that everything works using the same interface as in README:
 
@@ -107,4 +107,3 @@ print("Gradients (norm):", model.transformer.word_embeddings.weight.grad.norm())
 ```
 
 For a more advanced usage example, please see our example on "deep" prompt-tuning here: [examples/prompt-tuning-personachat.ipynb](../blob/main/examples/prompt-tuning-personachat.ipynb).
- blob/main/examples/prompt-tuning-personachat.ipynb
