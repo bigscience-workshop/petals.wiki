@@ -1,4 +1,4 @@
-To run PETALS servers with your own model, you need to convert the model weights into a PETALS-compatible format.
+To run Petals servers with your own model, you need to convert the model weights into a Petals-compatible format.
 This conversion splits each individual block into a separate branch. This allows each peer to download only the
 layers they need, instead of the entire 350GB model.
 
@@ -13,7 +13,7 @@ python -m cli.convert_model --model bigscience/bloom-6b3  \
 
 If you want to run a non-BLOOM model (e.g. [OPT](https://arxiv.org/abs/2205.01068) or [YALM](https://github.com/yandex/YaLM-100B)),
 you will need to edit the code a bit.
-Currently, PETALS uses a vanilla implementation of BLOOM in `src/bloom`, so it is possible to replace it with other models from Hugging Face transformers. 
+Currently, Petals uses a vanilla implementation of BLOOM in `src/bloom`, so it is possible to replace it with other models from Hugging Face transformers. 
 
 Assuming your model is already is compatible with Hugging Face, you will need 3 extra steps:
 
