@@ -1,7 +1,7 @@
 This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. Please make sure you have already installed petals and followed the basic example from [getting started](https://github.com/bigscience-workshop/petals#getting-started) section.
 
 Before we begin:
-* this tutorial covers bloom-176B. It requires at least 200GB of combined GPU memory
+* this tutorial covers bloom-176B. It requires ~200GB of combined GPU memory in 8 bit. If you want to try this on a smaller scale, use `bigscience/test-bloomd-6b3` model
 * if something does not work for you, please contact us by [opening an issue](https://github.com/bigscience-workshop/petals/issues/new)
 
 
@@ -73,6 +73,8 @@ That's a lot of stuff. Let's cover it one parameter at a time:
 - __`attn_cache_size`__ - maximum memory used for generation (and only generation). If not specified, server may run out of memory when processing too many inference queries. A good rule of thumb is 2 gb per 8 blocks. Scales proportionally.
 
 The remaining parameters: `--host_maddrs`, `--announce_maddrs`, `--identity` and `--initial_peers` are discussed in the networking section above ("Step 1"). **When running multiple processes per server, make sure each one has a unique identity and port.**
+
+
 
 
 ### Step 3: use the model
