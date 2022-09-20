@@ -48,6 +48,7 @@ Don't worry, we'll explain everything.
 
 ```bash
 export CUDA_VISIBLE_DEVICES="0" # choose one GPU index (e.g. "0") or leave blank to run on CPU
+export PETALS_8BIT_BACKWARD=1  # enable backward pass when in load_in_8bit (r/n this causes a slightly slower forward)
 export NUM_BLOCKS=<TODO pick the number of blocks based on your GPU memory, see below>
 export COMPRESSION=<use "NONE" when running locally or "BLOCKWISE_8BIT" to run over the internet>
 export INITIAL_PEERS=<TODO add one or several multi-addresses to connect to>
