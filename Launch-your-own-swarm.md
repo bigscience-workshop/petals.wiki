@@ -1,6 +1,8 @@
 This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. Please make sure you have already installed petals and followed the basic example from [getting started](https://github.com/bigscience-workshop/petals#getting-started) section.
 
-__Warning: fresh out of the oven!__ if something does not work for you, please contact us by [opening an issue](https://github.com/bigscience-workshop/petals/issues/new) or writing an email.
+Before we begin:
+* this tutorial covers bloom-176B. It requires at least 200GB of combined GPU memory
+* if something does not work for you, please contact us by [opening an issue](https://github.com/bigscience-workshop/petals/issues/new)
 
 
 ### Step 1: set up the network
@@ -49,7 +51,7 @@ export CUDA_VISIBLE_DEVICES="0" # choose one GPU index (e.g. "0") or leave blank
 export NUM_BLOCKS=<TODO pick the number of blocks based on your GPU memory, see below>
 export COMPRESSION=<use "NONE" when running locally or "BLOCKWISE_8BIT" to run over the internet>
 export INITIAL_PEERS=<TODO add one or several multi-addresses to connect to>
-export CACHE_SIZE="2.0 GiB"
+export CACHE_SIZE="1.0 GiB"  # rule of thumb: 250MB per block, see notes
 
 export PORT=6789   # select an open port
 export IPV4=$(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com |  tr -d '"')
@@ -63,20 +65,20 @@ python -m cli.run_server bigscience/bloom-petals --num_blocks $NUM_BLOCKS --thro
 
 That's a lot of stuff. Let's cover it one parameter at a time:
 
-- __`num_blocks`__ depends on your GPU memory. A good rune of thumb is `num_blocks = (gpu_memory_gb - 2) / 3`.
+- __`num_blocks`__ depends on your GPU memory. A good rune of thumb is `num_blocks = (gpu_memory_gb - 2) / 2.75`.
 - __`throughput`__ measures your server's throughput for load-balancing. Currently, it runs [speedtest](https://www.speedtest.net/). If it does not work, you can set throughput manually, e.g. ``--throughput=150``
 - __`torch_dtype`__ for bloom, pick `bfloat16` for Ampere (e.g. RTX 3060, A100) or newer GPUs; `float16` for other GPUs, `float32` for CPU.
 - __`load_in_8_bit`__ use [LLM.8bit()](https://arxiv.org/abs/2208.07339) to fit more transformer blocks in the same memory. Remove this argument on older pre-turing GPUs or running on CPU.
 - __`attn_cache_size`__ - maximum memory used for generation (and only generation). If not specified, server may run out of memory when processing too many inference queries. A good rule of thumb is 2 gb per 8 blocks. Scales proportionally.
 
-The remaining parameters: `--host_maddrs`, `--announce_maddrs`, `--identity` and `--initial_peers` are discussed in the networking section above ("Step 1").
+The remaining parameters: `--host_maddrs`, `--announce_maddrs`, `--identity` and `--initial_peers` are discussed in the networking section above ("Step 1"). **When running multiple processes per server, make sure each one has a unique identity and port.**
 
 
 ### Step 3: use the model
 
 You can use test that everything works using the same interface as in README:
 
-```
+```python
 import torch
 import torch.nn.functional as F
 import transformers
@@ -100,6 +102,8 @@ loss = F.cross_entropy(outputs.logits.flatten(0, 1), inputs.flatten())
 loss.backward()
 print("Gradients (norm):", model.transformer.word_embeddings.weight.grad.norm())
 ```
+
+For a more advanced usage example, please see our example on "deep" prompt-tuning here: [examples/prompt-tuning-personachat.ipynb](../../examples/prompt-tuning-personachat.ipynb).
 
 <p align="center">
     This project is a part of the <a href="https://bigscience.huggingface.co/">BigScience</a> research workshop.
