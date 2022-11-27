@@ -52,7 +52,7 @@ export PETALS_8BIT_BACKWARD=1  # enable backward pass when in load_in_8bit (r/n 
 export NUM_BLOCKS=<TODO pick the number of blocks based on your GPU memory, see below>
 export COMPRESSION=<use "NONE" when running locally or "BLOCKWISE_8BIT" to run over the internet>
 export INITIAL_PEERS=<TODO add one or several multi-addresses to connect to>
-export CACHE_SIZE="1.0 GiB"  # rule of thumb: 250MB per block, see notes
+export CACHE_SIZE="1.0GiB"  # rule of thumb: 250MB per block, see notes
 
 export PORT=6789   # select an open port
 export IPV4=$(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com |  tr -d '"')
