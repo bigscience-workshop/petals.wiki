@@ -107,3 +107,5 @@ print("Gradients (norm):", model.transformer.word_embeddings.weight.grad.norm())
 ```
 
 For a more advanced usage example, please see our example on "deep" prompt-tuning here: [examples/prompt-tuning-personachat.ipynb](../blob/main/examples/prompt-tuning-personachat.ipynb).
+
+__If you encounter any issues or wanna share feedback, chat with us in our [discord server](https://discord.com/invite/uGugx9zYvN)__
