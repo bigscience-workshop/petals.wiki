@@ -31,5 +31,6 @@ Once you are done, run `tests/test_full_model.py` to verify that your conversion
 In future, we hope to streamline this process, making it possible to serve any language model available on Hugging Face.
 If you with this future to come sooner and willing to work on a pull-request, please contact us via issues.
 
-__If you encounter any issues or wanna share feedback, chat with us in our [discord server](https://discord.com/invite/uGugx9zYvN)__
+----
 
+If you encounter any issues or want to share feedback, please join **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
