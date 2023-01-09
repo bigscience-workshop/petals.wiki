@@ -1,4 +1,4 @@
-This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. Please make sure you have already installed Petals and followed the basic example from [getting started](https://github.com/bigscience-workshop/petals#getting-started) section.
+This tutorial will walk you through the steps of setting up your own private swarm to inference and fine-tune BLOOM. Please make sure you have already installed Petals and followed the "[Getting started](https://colab.research.google.com/drive/1Ervk6HPNS6AYVr3xVdQnY5a-TjjmLCdQ?usp=sharing)" tutorial.
 
 Before we begin:
 * This tutorial covers BLOOM-176B. It requires ~200GB of combined GPU memory in 8 bit. If you want to try this on a smaller scale, use `bigscience/test-bloomd-6b3` model.
