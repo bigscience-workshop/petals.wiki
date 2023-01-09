@@ -48,7 +48,6 @@ Don't worry, we'll explain everything.
 
 ```bash
 export CUDA_VISIBLE_DEVICES="0" # choose one GPU index (e.g. "0") or leave blank to run on CPU
-export PETALS_8BIT_BACKWARD=1  # enable backward pass when in load_in_8bit (r/n this causes a slightly slower forward)
 export NUM_BLOCKS=<TODO pick the number of blocks based on your GPU memory, see below>
 export COMPRESSION=<use "NONE" when running locally or "BLOCKWISE_8BIT" to run over the internet>
 export INITIAL_PEERS=<TODO add one or several multi-addresses to connect to>
@@ -59,7 +58,7 @@ export IPV4=$(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com |  tr -d
 echo "My IP v4: [ $IPV4 ] - must be non-empty!"  # if IP is empty, you need to specify IP manually
 
 python -m cli.run_server bigscience/bloom-petals --num_blocks $NUM_BLOCKS --throughput auto \
- --torch_dtype float16 --load_in_8bit --compression $COMPRESSION --attn_cache_size $CACHE_SIZE \
+ --torch_dtype float16 --load_in_8bit True --compression $COMPRESSION --attn_cache_size $CACHE_SIZE \
  --host_maddrs /ip4/0.0.0.0/tcp/$PORT /ip4/::/udp/$PORT/quic --announce_maddrs /ip4/$IPV4/tcp/$PORT /ip4/$IPV4/udp/$PORT/quic \
  --identity_path ./agirlhasnoname.id  --initial_peers $INITIAL_PEERS
 ```
