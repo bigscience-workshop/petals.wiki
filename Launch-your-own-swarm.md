@@ -65,11 +65,11 @@ python -m cli.run_server bigscience/bloom-petals --num_blocks $NUM_BLOCKS --thro
 
 That's a lot of stuff. Let's cover it one parameter at a time:
 
-- __`num_blocks`__ depends on your GPU memory. A good rune of thumb is `num_blocks = (gpu_memory_gb - 2) / 2.75`.
-- __`throughput`__ measures your server's throughput for load-balancing. Currently, it runs [speedtest](https://www.speedtest.net/). If it does not work, you can set throughput manually, e.g. ``--throughput=150``
-- __`torch_dtype`__ for BLOOM, pick `bfloat16` for Ampere (e.g. RTX 3060, A100) or newer GPUs; `float16` for other GPUs, `float32` for CPU.
-- __`load_in_8_bit`__ use [LLM.8bit()](https://arxiv.org/abs/2208.07339) to fit more transformer blocks in the same memory. Use `--load_in_8bit False` if running on CPU.
-- __`attn_cache_size`__ - maximum memory used for generation (and only generation). If not specified, server may run out of memory when processing too many inference queries. A good rule of thumb is 2 gb per 8 blocks. Scales proportionally.
+- __`--num_blocks`__ depends on your GPU memory. A good rune of thumb is `num_blocks = (gpu_memory_gb - 2) / 2.75`.
+- __`--throughput`__ measures your server's throughput for load-balancing. Currently, it runs [speedtest](https://www.speedtest.net/). If it does not work, you can set throughput manually, e.g. `--throughput=150`.
+- __`--torch_dtype`__ for BLOOM, pick `bfloat16` for Ampere (e.g. RTX 3060, A100) or newer GPUs; `float16` for other GPUs, `float32` for CPU.
+- __`--load_in_8_bit`__ use [LLM.8bit()](https://arxiv.org/abs/2208.07339) to fit more transformer blocks in the same memory. Use `--load_in_8bit False` if running on CPU.
+- __`--attn_cache_size`__ - maximum memory used for generation (and only generation). If not specified, server may run out of memory when processing too many inference queries. A good rule of thumb is 2 gb per 8 blocks. Scales proportionally.
 
 The remaining parameters: `--host_maddrs`, `--announce_maddrs`, `--identity` and `--initial_peers` are discussed in the networking section above ("Step 1"). **When running multiple processes per server, make sure each one has a unique identity and port.**
 
