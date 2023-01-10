@@ -69,7 +69,8 @@ First, you should simply go over all usages of the old model blocks and replace 
 
 __Make forward/backward work:__ go to [`src/petals/utils/convert_block.py`](https://github.com/bigscience-workshop/petals/blob/6dd9a93/src/petals/utils/convert_block.py). Find a line  [`tp_config=load_bloom_config(...)`](https://github.com/bigscience-workshop/petals/blob/6dd9a93/src/petals/utils/convert_block.py#L105) - it allows you to automatically parallelize your block across local GPUs. __Simply set tp_config=None.__ This will make `tensor_parallel` create a config for you automatically. You can write a custom config, but that part is optional.
 
-_Test yourself: after this step, you should be able to start a petals server and run forward and backward directly - but not generation (yet). However, it may be difficult to test that - so it is fine to skip this step_
+_Test yourself: after this step, you should be able to start a petals server and run forward and backward directly - but not generation (yet). To test this, open [`tests/test_remote_sequential.py`](https://github.com/bigscience-workshop/petals/blob/6dd9a93/tests/test_remote_sequential.py) and modify `def test_remote_sequential` to test your model._
+
 
 __Make inference work:__ in normal transformers, fast autoregressive generation works by running a huggignface model on one token at a time and using `layer_past` for attention to past tokens. We need to wrap this `layer_past` for use in a petals server. Unfortunately, different huggingface models may have different shapes for `layer_past` tensors.
 
