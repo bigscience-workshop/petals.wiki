@@ -51,7 +51,7 @@ After this part works, you may want to wrap task-specific models, e.g. `Distribu
 _Test yourself: after you finish this step, you should be able to create a model with zero transformer blocks. Temporarily replace RemoteSequential with a no-op and make sure that your model can be created (e.g. in a jupyter notebook) and runs model.forward(input_ids). Of course, this "fake model" is not equivalent to running the actual model - but it is a good sanity check that the model runs without errors._
 
 
-### Step 3. Write a code to load a transformer-block (for servers)
+### Step 3. new transformer blocks (for servers)
 
 In `src/petals/bloom/from_pretrained.py`, edit `load_pretrained_block` to load a single block of your custom model.
 Your block should be able to run `block.forward(hidden_states=..., use_cache=true_or_false, layer_past=optional_tensors)`.
@@ -61,7 +61,7 @@ If your block needs some extra inputs to forward (e.g. alibi mask), wrap block m
 _Test yourself by calling `load_pretrained_block` in a notebook and check that it works [like in this code snippet](https://github.com/bigscience-workshop/petals/blob/6dd9a93/tests/test_remote_sequential.py#L114-L119)._
 
 
-### Step 4. switch server to the new model type
+### Step 4. switch server to the new transformer block
 
 First, you should simply go over all usages of the old model blocks and replace them:
 - go over all usages of WrappedBloomBlock and replace them with your new block type (type of what is returned by load_pretrained_block)
@@ -71,12 +71,38 @@ __Make forward/backward work:__ go to [`src/petals/utils/convert_block.py`](http
 
 _Test yourself: after this step, you should be able to start a petals server and run forward and backward directly - but not generation (yet). However, it may be difficult to test that - so it is fine to skip this step_
 
-Once you are done, run [`tests/test_full_model.py`](https://github.com/bigscience-workshop/petals/blob/6dd9a93/tests/test_full_model.py) to verify that your conversion went correctly.
-In future, we hope to streamline this process, making it possible to serve any language model available on Hugging Face.
-If you with this future to come sooner and willing to work on a pull-request, please contact us via issues and/or discord.
+__Make inference work:__ in normal transformers, fast autoregressive generation works by running a huggignface model on one token at a time and using `layer_past` for attention to past tokens. We need to wrap this `layer_past` for use in a petals server. Unfortunately, different huggingface models may have different shapes for `layer_past` tensors.
+
+
+Run `output, layer_past = block.forward(some_dummy_inputs, use_cache=True)` and take a look of `layer_past`. Your goal is to figure out how layer_past is organized. Typically, layer_past is a list / tuple that contains __two tensors: keys and values__. However, the shape of these tensors can be model-specific.
+
+For instance, BLOOM `layer_past` has the following structure:
+```
+layer_past = (keys, values), where
+keys shape: (batch_size * num_heads, head_dim, max_length)
+values shape: (batch_size * num_heads, max_length, head_dim)
+```
+
+Note that in BLOOM, keys and values have different shapes. In contrast, GPT2, both key and value have the same shape.
+
+Once you figured out how `layer_past` works for your model, go to [`src/petals/server/backend.py`](https://github.com/bigscience-workshop/petals/blob/6dd9a938bd38f821f1e2a01b836a58c9a9a774f3/src/petals/server/backend.py).
+
+You will need to modify all or some of these methods:
+  - [`get_inference_cache_descriptors`](https://github.com/bigscience-workshop/petals/blob/6dd9a938bd38f821f1e2a01b836a58c9a9a774f3/src/petals/server/backend.py#L67-L75) - return TensorDescriptor-s in the right shape for your model.
+  - [`_reorder_cache_inplace`](https://github.com/bigscience-workshop/petals/blob/6dd9a938bd38f821f1e2a01b836a58c9a9a774f3/src/petals/server/backend.py#L94-L99) - given a 1-dimensional tensor of indices - integers in range [0, `batch_size` - 1) - select layer caches for these indices. Used for beam search.
+  - [`_select_layer_past`](https://github.com/bigscience-workshop/petals/blob/6dd9a938bd38f821f1e2a01b836a58c9a9a774f3/src/petals/server/backend.py#100-107) - select a prefix of cache tensors up to the specified prefix length. This is needed because past keys/values are pre-allocated for maximum length, and then sliced for the actual length.
+  - [`_update_cache_inplace`](https://github.com/bigscience-workshop/petals/blob/6dd9a938bd38f821f1e2a01b836a58c9a9a774f3/src/petals/server/backend.py#L109-L119) modify cache tensors after one inference step, i.e. write new token keys/values back into attention cache
+
+
+_Once you are done, run [`tests/test_full_model.py`](https://github.com/bigscience-workshop/petals/blob/6dd9a93/tests/test_full_model.py) to verify that your conversion went correctly._
 
 
 
 ----
+
+In future, we hope to streamline this process, making it possible to serve any language model available on Hugging Face.
+If you with this future to come sooner and willing to work on a pull-request, please contact us via issues and/or discord.
+
+
 
 If you encounter any issues or want to share feedback, please join **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
