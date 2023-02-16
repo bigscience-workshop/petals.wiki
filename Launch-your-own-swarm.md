@@ -58,7 +58,7 @@ echo "My IP v4: [ $IPV4 ] - must be non-empty!"  # if IP is empty, you need to s
 
 python -m petals.cli.run_server bigscience/bloom-petals --num_blocks $NUM_BLOCKS --throughput auto \
  --torch_dtype float16 --load_in_8bit True --compression $COMPRESSION --attn_cache_size $CACHE_SIZE \
- --host_maddrs /ip4/0.0.0.0/tcp/$PORT --announce_maddrs /ip4/$IPV4/tcp/$PORT \
+ --public_ip $IPV4 --port $PORT \
  --identity_path ./agirlhasnoname.id  --initial_peers $INITIAL_PEERS
 
 # note: most of the parameters above are optional, see python -m petals.cli.run_server --help
