@@ -70,13 +70,13 @@
 
     By default, a server running for a long time may use a significant amount of the disk space **in the worst case** (up to 350 GB for BLOOM-176B or BLOOMZ-176B). This usually happens when the server switches blocks for a long time, so that it needs to download all existing model blocks. However, the server always checks the amount of available space before loading new blocks, so you should not normally run out of the disk space.
 
-    If you'd like to limit the disk space the server can use, please use the `--max_disk_space` argument, for example:
+    If you'd like to **limit the disk space** the server can use, please use the `--max_disk_space` argument, for example:
 
     ```bash
     python -m petals.cli.run_server bigscience/bloom-petals --max_disk_space 10GB
     ```
 
-    If you'd like to clean the Petals disk cache, run this:
+    If you'd like to **clean the Petals server's disk cache**, run this:
 
     ```bash
     rm -rv ~/.cache/petals
@@ -84,9 +84,9 @@
 
 1. **The server often switches blocks and downloads new ones, thus using significant amount of network traffic. How can I change this behavior?**
 
-    You can make the server switch blocks less often by lowering the `--balance_quality` argument (the default value is 0.75). A reasonable value is `--balance_quality 0.2` (so that your server will switch blocks only if this eventually leads to 5x increase of the total swarm throughput).
+    You can make the server **switch blocks less often** by lowering the `--balance_quality` argument (the default value is 0.75). A reasonable value is `--balance_quality 0.2` (so that your server will switch blocks only if this eventually leads to 5x increase of the total swarm throughput).
 
-    You can also disable switching blocks completely by setting `--balance_quality 0`, or **pin the server** to a certain range of blocks by setting `--block_indices 43:46`. If you set `--block_indices` manually, please make sure that the range contains the number of blocks your server can actually fit in its GPU memory (i.e., you don't make the server load more blocks than it would normally load without this argument).
+    You can also **disable switching blocks** completely by setting `--balance_quality 0`, or **pin the server** to a certain range of blocks by setting `--block_indices 43:46`. If you set `--block_indices` manually, please make sure that the range contains the number of blocks your server can actually fit in its GPU memory (i.e., you don't make the server load more blocks than it would normally load without this argument).
 
 1. **My server freezes while loading throughput info. What should I do?**
 
