@@ -14,7 +14,7 @@ Here are the instructions for making the Petals server a systemd service:
 
     Create the file `/etc/systemd/system/petals.service` with the following contents:
 
-    ```
+    ```ini
     [Unit]
     Description=Petals
     After=network.target
