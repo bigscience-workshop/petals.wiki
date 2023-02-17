@@ -43,7 +43,11 @@
 
 1. **How to make the server use multiple GPUs?**
 
-    TODO
+    Currently, **the recommended way** to use multiple GPUs is to run a separate Petals server for each of them. For each server, you need to restrict the GPUs it can use by specifying the `CUDA_VISIBLE_DEVICES=N` env variable, where `N` is the GPU number (starting with 0).
+
+    This is a temporary solution, and we currently work on intra-host tensor parallelism for the Petals server. Once it's ready, the server will automatically use all available GPUs (unless you explicitly tell it not to) and run all computations in parallel. Our benchmarks show that it may give almost linear speedup (e.g., the requests will be processed ~1.9x faster on 2 GPUs, ~3.8x faster on 4 GPUs, and so on).
+
+    We already have **experimental** code for tensor parallelism, but it is not integrated well yet and doesn't work properly with all GPU configurations. If you'd like to try it out, you can run a server with the `--tensor_parallel_devices cuda:0 cuda:1` flag (specify as many `cuda:N` as the number of GPUs you'd like to use). Please ensure that the compute RPS measured in this case is indeed faster than the RPS you have without tensor parallelism - otherwise, you may end up hosting a slow server that would harm the swarm.
 
 1. **I get this error: `torch.cuda.OutOfMemoryError: CUDA out of memory`. What should I do?**
 
