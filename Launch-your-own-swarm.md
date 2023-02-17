@@ -22,7 +22,7 @@ You can provide this address as `--initial_peers` to GPU servers or other backbo
 
 Here's a few tips to help you set up:
 
-__The host_maddrs__ contains "multi-addresses" containing an IP address, port and network protocols. Learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
+The __--host_maddrs__ contains "multi-addresses" containing an IP address, port and network protocols. Learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
    * The last part of a multi-address defines the network port (`8989`), which should be accessible to other peers. You can set port to 0 to choose it at random.
    * Depending on your network, you may need to manually dial your IP to avoid connection issues, e.g. `/ip4/12.34.56.78/tcp/8989`
      When running over the internet, you can auto-detect IP with this script:
@@ -32,48 +32,21 @@ __The host_maddrs__ contains "multi-addresses" containing an IP address, port an
         echo "My IP v4: [ $IPV4 ] v6: [ $IPV6 ] - must be non-empty!"  # if IP is empty, the script has failed (e.g. no internet)
 ```
 
-__The identity__ defines the "p2p/QmWhatever" part of your peer's address. __Each peer's identity must be unique!__
-   * set `--identity` option to a file (created if missing) to ensure that your peer has the same identity each time you restart it;
-   * if you omit this option, Petals will generate a new identity each time a process is started. This is fine for "temporary" peers.
-   
-
+The __--identity__ defines the "p2p/QmWhatever" part of your peer's address. __Each peer's identity must be unique!__
+   * Set `--identity` option to a file (created if missing) to ensure that your peer has the same identity each time you restart it.
+   * If you omit this option, Petals will generate a new identity each time a process is started. This is fine for "temporary" peers.
 
 ### Step 2: Start Petals servers
 
-We will run [`bigscience-workshop/bloom-petals`](https://huggingface.co/bigscience/bloom-petals) - the BLOOM-176B model that was [converted to Petals format](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-PETALS).
-
-Here's the full script that we used to benchmark Petals over the internet (section 3.2 [here](https://arxiv.org/abs/2209.01188)).
-Don't worry, we'll explain everything.
+We will run [`bigscience-workshop/bloom-petals`](https://huggingface.co/bigscience/bloom-petals) - the BLOOM-176B model that was [converted to Petals format](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-PETALS). Use this command:
 
 ```bash
-export CUDA_VISIBLE_DEVICES="0" # choose one GPU index (e.g. "0") or leave blank to run on CPU
-export NUM_BLOCKS=<TODO pick the number of blocks based on your GPU memory, see below>
-export COMPRESSION=<use "NONE" when running locally or "BLOCKWISE_8BIT" to run over the internet>
-export INITIAL_PEERS=<TODO add one or several multi-addresses to connect to>
-export CACHE_SIZE="1.0GiB"  # rule of thumb: 250MB per block, see notes
-
-export PORT=6789   # select an open port
-export IPV4=$(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com |  tr -d '"')
-echo "My IP v4: [ $IPV4 ] - must be non-empty!"  # if IP is empty, you need to specify IP manually
-
-python -m petals.cli.run_server bigscience/bloom-petals --num_blocks $NUM_BLOCKS --throughput auto \
- --torch_dtype float16 --load_in_8bit True --compression $COMPRESSION --attn_cache_size $CACHE_SIZE \
- --public_ip $IPV4 --port $PORT \
- --identity_path ./agirlhasnoname.id  --initial_peers $INITIAL_PEERS
-
-# note: most of the parameters above are optional, see python -m petals.cli.run_server --help
+python -m petals.cli.run_server bigscience/bloom-petals --initial_peers $INITIAL_PEERS
 ```
 
-That's a lot of stuff. Let's cover it one parameter at a time:
+You should replace `$INITIAL_PEERS` with the space-separated multiaddresses of the initial peers you set up in **Step 1**. Alternatively, you can use multiaddresses of the previously joined servers.
 
-- __`--num_blocks`__ depends on your GPU memory. A good rune of thumb is `num_blocks = (gpu_memory_gb - 2) / 2.75`.
-- __`--throughput`__ measures your server's throughput for load-balancing. Currently, it runs [speedtest](https://www.speedtest.net/). If it does not work, you can set throughput manually, e.g. `--throughput=150`.
-- __`--torch_dtype`__ for BLOOM, pick `bfloat16` for Ampere (e.g. RTX 3060, A100) or newer GPUs; `float16` for other GPUs, `float32` for CPU.
-- __`--load_in_8_bit`__ use [LLM.8bit()](https://arxiv.org/abs/2208.07339) to fit more transformer blocks in the same memory. Use `--load_in_8bit False` if running on CPU.
-- __`--attn_cache_size`__ - maximum memory used for generation (and only generation). If not specified, server may run out of memory when processing too many inference queries. A good rule of thumb is 2 gb per 8 blocks. Scales proportionally.
-
-The remaining parameters, `--identity` and `--initial_peers` are discussed in the networking section above ("Step 1"). **When running multiple processes per server, make sure each one has a unique identity and port.**
-
+Check out the server [FAQ](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions#running-a-server) if you encounter any issues.
 
 ### Step 3: Use the model
 
@@ -83,14 +56,11 @@ You can use test that everything works using the same interface as in README:
 import torch
 import torch.nn.functional as F
 import transformers
-from src import DistributedBloomForCausalLM
+from petals import DistributedBloomForCausalLM
 
 initial_peers = [TODO_put_one_or_more_server_addresses_here]  # e.g. ["/ip4/127.0.0.1/tcp/more/stuff/here"]
 tokenizer = transformers.BloomTokenizerFast.from_pretrained("bigscience/bloom-petals")
-model = DistributedBloomForCausalLM.from_pretrained(
-  "bigscience/bloom-petals", initial_peers=initial_peers, low_cpu_mem_usage=True, torch_dtype=torch.float32
-)  # this model requires 14GB memory to load word embeddings (size: 14336 x 250k)
-
+model = DistributedBloomForCausalLM.from_pretrained("bigscience/bloom-petals", initial_peers=initial_peers)
 
 inputs = tokenizer("a cat sat", return_tensors="pt")["input_ids"]
 remote_outputs = model.generate(inputs, max_length=10)
