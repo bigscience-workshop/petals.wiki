@@ -68,9 +68,9 @@
 
 1. **How to limit the disk space the server can use and/or clean the Petals disk cache?**
 
-    By default, a server running for a long time may use a significant amount of the disk space **in the worst case** (up to 350 GB for BLOOM-176B or BLOOMZ-176B). This usually happens when the server switches blocks for a long time, so that it needs to download all existing model blocks. However, the server always checks the amount of available space before loading new blocks, so you should not normally run out of the disk space.
+    In the worst case, a server running for a long time may use a significant amount of the disk space (up to 350 GB for BLOOM-176B or BLOOMZ-176B). This may happen when the server switches blocks many times, so that it needs to download a significant part of the model locally. However, the server always checks the amount of available space before loading new blocks, so you should not normally run out of the disk space.
 
-    If you'd like to **limit the disk space** the server can use, please use the `--max_disk_space` argument, for example:
+    Still, if you'd like to **limit the disk space** the server can use, please use the `--max_disk_space` argument, for example:
 
     ```bash
     python -m petals.cli.run_server bigscience/bloom-petals --max_disk_space 10GB
