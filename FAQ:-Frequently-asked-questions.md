@@ -1,4 +1,4 @@
-## Common
+## General
 
 ## Running a client
 
