@@ -1,4 +1,4 @@
-### Table of Contents
+## Table of Contents
 
 - [FAQ: Frequently asked questions](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions)
 - [Launch your own swarm](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm)
