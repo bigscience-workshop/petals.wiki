@@ -20,7 +20,7 @@
 
 ## Running a client
 
-1. **What are the system requirements for running a client?**
+1. **What are minimal requirements for running a client?**
 
     - For the generation speed of 1-2 sec/token, you need one of the following:
         - A GPU server with 10+ GB GPU VRAM (move the model to GPU with `.cuda()`)
@@ -37,9 +37,16 @@
 
 ## Running a server
 
-1. **What are the system requirements for running a server?**
+1. **What are minimal requirements for running a server?**
 
-    TODO
+    - You can run the server on any machine with NVIDIA GPU.
+    - To run the server natively or in an Anaconda env, you need Linux and Python 3.7+.
+    - To run the server in Docker, you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
+    - In case of Windows, you'd need:
+        - NVIDIA GPU (Pascal micro-architecture or newer) with driver version >= 495 installed.
+        - Windows Subsystem for Linux (WSL) [installed](https://learn.microsoft.com/en-us/windows/wsl/install)/[upgraded](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2) to version 2.
+        - Docker Desktop [installed](https://docs.docker.com/desktop/install/windows-install/).
+        - If you have issues, check out the [detailed report](https://gist.github.com/westonmyers/b22be8ae78975eb0fbcede4dfe5d2575) on how to run the server in WSL by [@westonmyers](https://github.com/westonmyers).
 
 1. **How to make the server use multiple GPUs?**
 
