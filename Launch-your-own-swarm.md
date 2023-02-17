@@ -23,9 +23,11 @@ You can provide this address as `--initial_peers` to GPU servers or other backbo
 Here's a few tips to help you set up:
 
 The __--host_maddrs__ contains "multi-addresses" containing an IP address, port and network protocols. Learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
+
    * The last part of a multi-address defines the network port (`8989`), which should be accessible to other peers. You can set port to 0 to choose it at random.
    * Depending on your network, you may need to manually dial your IP to avoid connection issues, e.g. `/ip4/12.34.56.78/tcp/8989`
      When running over the internet, you can auto-detect IP with this script:
+
         ```bash
         export IPV4=$(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com |  tr -d '"')
         export IPV6=$(dig -6 TXT +short o-o.myaddr.l.google.com @ns1.google.com |  tr -d '"')
@@ -33,6 +35,7 @@ The __--host_maddrs__ contains "multi-addresses" containing an IP address, port 
         ```
 
 The __--identity__ defines the "p2p/QmWhatever" part of your peer's address. __Each peer's identity must be unique!__
+
    * Set `--identity` option to a file (created if missing) to ensure that your peer has the same identity each time you restart it.
    * If you omit this option, Petals will generate a new identity each time a process is started. This is fine for "temporary" peers.
 
