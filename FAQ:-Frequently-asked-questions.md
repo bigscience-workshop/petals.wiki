@@ -54,7 +54,7 @@
         - Docker Desktop [installed](https://docs.docker.com/desktop/install/windows-install/).
         - If you have issues, check out the [detailed report](https://gist.github.com/westonmyers/b22be8ae78975eb0fbcede4dfe5d2575) on how to run the server in WSL by [@westonmyers](https://github.com/westonmyers).
 
-1. **How to make the server start automatically on reboot?**
+1. **How to deploy the server for a long time, so that it starts automatically after reboot, I can watch its logs, etc.?**
 
     On Linux, the easiest way to do this is to make Petals a [systemd](https://en.wikipedia.org/wiki/Systemd) service. See how to do that [here](https://github.com/bigscience-workshop/petals/wiki/Making-the-server-a-systemd-service).
 
