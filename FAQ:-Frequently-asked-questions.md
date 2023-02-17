@@ -1,5 +1,3 @@
-# FAQ: Frequently asked questions
-
 ## Common
 
 ## Running a client
