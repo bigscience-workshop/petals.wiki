@@ -46,8 +46,8 @@
 1. **What are minimal requirements for running a server?**
 
     - You can run the server on any machine with NVIDIA GPU.
-    - To run the server natively or in an Anaconda env, you need Linux and Python 3.7+.
-    - To run the server in Docker, you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
+    - To run the server natively or in an [Anaconda](https://www.anaconda.com/) env, you need Linux and Python 3.7+.
+    - To run the server in [Docker](https://www.docker.com/), you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
     - In case of Windows, you'd need:
         - NVIDIA GPU (Pascal micro-architecture or newer) with driver version >= 495 installed.
         - Windows Subsystem for Linux (WSL) [installed](https://learn.microsoft.com/en-us/windows/wsl/install)/[upgraded](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2) to version 2.
