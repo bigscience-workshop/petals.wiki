@@ -23,7 +23,7 @@
 1. **What are the system requirements for running a client?**
 
     - For the generation speed of 1-2 sec/token, you need one of the following:
-        - A GPU server with 10+ GB GPU VRAM
+        - A GPU server with 10+ GB GPU VRAM (move the model to GPU with `.cuda()`)
         - A CPU-only server with 20+ GB RAM (set `torch_dtype=torch.float32` while creating the model)
         - A CPU-only server with 10+ GB RAM and AVX512 support
             - Present on late Intel Xeon CPUs, e.g., on [DigitalOcean](https://digitalocean.com) droplets with a dedicated CPU
