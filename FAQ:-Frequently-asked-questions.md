@@ -90,7 +90,7 @@
 
 1. **My server freezes while loading throughput info. What should I do?**
 
-    We use third-party services to measure network throughput. Sometimes, they experience downtime or are not available from certain hosting providers.
+    We use third-party services to measure network throughput. Sometimes, they experience outages or are not available from certain hosting providers.
 
     In this case, you can specify the typical throughput manually by adding `--throughput 100` to the server's command.
 
