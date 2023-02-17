@@ -27,7 +27,7 @@
 1. **What are minimal requirements for running a client?**
 
     - For the generation speed of 1-2 sec/token, you need one of the following:
-        - A GPU server with 10+ GB GPU VRAM (move the model to GPU with `.cuda()`)
+        - A GPU server with 10+ GB GPU memory (move the model to GPU with `.cuda()`)
         - A CPU-only server with 20+ GB RAM (set `torch_dtype=torch.float32` while creating the model)
         - A CPU-only server with 10+ GB RAM and AVX512 support
             - Present on late Intel Xeon CPUs, e.g., on [DigitalOcean](https://digitalocean.com) droplets with a dedicated CPU
@@ -45,7 +45,7 @@
 
 1. **What are minimal requirements for running a server?**
 
-    - You can run the server on any machine with NVIDIA GPU.
+    - You can run the server on any machine with NVIDIA GPU with 8+ GB GPU memory.
     - To run the server natively or in an [Anaconda](https://www.anaconda.com/) env, you need Linux and Python 3.7+.
     - To run the server in [Docker](https://www.docker.com/), you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
     - In case of Windows, you'd need:
