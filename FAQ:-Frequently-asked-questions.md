@@ -1,5 +1,7 @@
 ## General
 
+💬 If you have any questions not covered here, feel free to ask them in the **[#discussion](https://discord.gg/D9MwApKgWa)** channel of our Discord.
+
 1. **Why is the platform named "Petals"?**
 
     "Petals" is a metaphor for people serving different parts of the model. Together, they host the entire language model &mdash; [BLOOM](https://huggingface.co/bigscience/bloom).
@@ -20,6 +22,8 @@
 
 ## Running a client
 
+💬 If you have any questions not covered here, feel free to ask them in the **[#running-a-client](https://discord.gg/J29mCBNBvm)** channel of our Discord.
+
 1. **What are minimal requirements for running a client?**
 
     - For the generation speed of 1-2 sec/token, you need one of the following:
@@ -36,6 +40,8 @@
     - Petals requires Linux and Python 3.7+. If you use macOS or Windows, you can run code using Petals inside our Docker image.
 
 ## Running a server
+
+💬 If you have any questions not covered here, feel free to ask them in the **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
 
 1. **What are minimal requirements for running a server?**
 
