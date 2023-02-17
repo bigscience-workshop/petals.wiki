@@ -1,4 +1,4 @@
-[systemd](https://en.wikipedia.org/wiki/Systemd) is a service management system available in most modern Linux distributions. If you create a Petals service inside systemd, it will allow you to:
+[Systemd](https://en.wikipedia.org/wiki/Systemd) is a service management system available in most modern Linux distributions. If you create a Petals service inside systemd, it will allow you to:
 
 - Start, stop, and restart the server using a single command
 - Make the server start automatically after reboot
