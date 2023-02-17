@@ -1,5 +1,46 @@
 ## General
 
+1. **Why is the platform named "Petals"?**
+
+    "Petals" is a metaphor for people serving different parts of the model. Together, they host the entire language model &mdash; [BLOOM](https://huggingface.co/bigscience/bloom).
+
+    While our platform focuses on BLOOM now, we aim to support more [foundation models](https://arxiv.org/abs/2108.07258) in future.
+
+1. **What's the motivation for people to host model layers in the public swarm?**
+
+    People who run inference and fine-tuning themselves get a certain speedup if they host a part of the model locally. Some may be also motivated to "give back" to the community helping them to run the model (similarly to how [BitTorrent](https://en.wikipedia.org/wiki/BitTorrent) users help others by sharing data they have already downloaded).
+
+    Since it may be not enough for everyone, we are also working on introducing explicit __incentives__ ("bloom points") for people donating their GPU time to the public swarm. Once this system is ready, we will display the top contributors on our website. People who earned these points will be able to spend them on inference/fine-tuning with higher priority or increased security guarantees, or (maybe) exchange them for other rewards.
+
+1. **Will Petals incentives be based on crypto, blockchain, etc.?**
+
+    No, we are working on a **centralized** incentive system similar to the [AI Horde kudos](https://dbzer0.com/blog/the-kudos-based-economy-for-the-koboldai-horde/). We do not plan to provide a service to exchange these points for money, so you should see these incentives as "game" points designed to be spent inside our system.
+
+    Petals is an ML-focused project designed for ML researchers and engineers, it does not have anything to do with finance. We decided to make the incentive system centralized because it is much easier to develop and maintain, so we can focus on developing features useful for ML researchers.
+
 ## Running a client
 
+1. **What are the system requirements for running a client?**
+
+    - For the generation speed of 1-2 sec/token, you need one of the following:
+        - A GPU server with 10+ GB GPU VRAM
+        - A CPU-only server with 20+ GB RAM (set `torch_dtype=torch.float32` while creating the model)
+        - A CPU-only server with 10+ GB RAM and AVX512 support
+            - Present on late Intel Xeon CPUs, e.g., on [DigitalOcean](https://digitalocean.com) droplets with a dedicated CPU
+        - In future, we may implement using [faiss](https://github.com/facebookresearch/faiss) for generation.
+            This would allow to use any CPU-only server with 8+ GB RAM for fast **approximate** greedy and top-k generation.
+
+    - For the generation speed of 3-4 sec/token, you need:
+        - A CPU-only server with 10+ GB RAM
+
+    - Petals requires Linux and Python 3.7+. If you use macOS or Windows, you can run code using Petals inside our Docker image.
+
 ## Running a server
+
+1. **What are the system requirements for running a server?**
+
+    TODO
+
+1. **How to make the server use multiple GPUs?**
+
+    TODO
