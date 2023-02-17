@@ -1,7 +1,7 @@
-Tutorials
-=========
+### Table of Contents
 
-* Running your own private swarm: [tutorial](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm)
-* Basic prompt-tuning tutorial: [examples/prompt-tuning-personachat.ipynb](https://github.com/bigscience-workshop/petals/blob/main/examples/prompt-tuning-personachat.ipynb)
-
-Launching open-access public swarm on December 3.
+- [FAQ: Frequently asked questions](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions)
+- [Launch your own swarm](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm)
+- [Making the server a systemd service](https://github.com/bigscience-workshop/petals/wiki/Making-the-server-a-systemd-service)
+- [Run a custom model with Petals](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-Petals)
+- [Security, privacy, and AI safety](https://github.com/bigscience-workshop/petals/wiki/Security,-privacy,-and-AI-safety)
