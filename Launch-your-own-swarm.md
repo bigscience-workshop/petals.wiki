@@ -10,10 +10,14 @@ If you plan to work with unreliable GPU servers (e.g. spot instances), it is a g
 
 If you have reliable GPU servers, you can skip this step entirely and use these servers as initial peers, like in the [basic tutorial](https://github.com/bigscience-workshop/petals#getting-started).
 
-To start a non-GPU peer, run this line in a tmux / screen shell:
-`hivemind-dht --identity peer1.id --host_maddrs /ip4/0.0.0.0/tcp/8989`
+To start a non-GPU peer, run this line in a tmux/screen shell:
+
+```bash
+hivemind-dht --identity peer1.id --host_maddrs /ip4/0.0.0.0/tcp/8989
+```
 
 Once you run it, look at the outputs and find the following line:
+
 ```
 Mon 00 01:23:45.678 [INFO] Running a DHT instance. To connect other peers to this one, use --initial_peers /ip4/YOUR_ADDRESS_HERE/tcp/8989/p2p/QmTPAIfThisIsMyAddressGoFindYoursnCfj
 ```
@@ -22,7 +26,7 @@ You can provide this address as `--initial_peers` to GPU servers or other backbo
 
 Here's a few tips to help you set up:
 
-The __--host_maddrs__ contains "multi-addresses" containing an IP address, port and network protocols. Learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
+The `--host_maddrs` contains "multi-addresses" containing an IP address, port and network protocols. Learn more about them in [this guide](https://docs.libp2p.io/concepts/addressing/).
 
    * The last part of a multi-address defines the network port (`8989`), which should be accessible to other peers. You can set port to 0 to choose it at random.
    * Depending on your network, you may need to manually dial your IP to avoid connection issues, e.g. `/ip4/12.34.56.78/tcp/8989`
@@ -34,7 +38,7 @@ The __--host_maddrs__ contains "multi-addresses" containing an IP address, port 
         echo "My IP v4: [ $IPV4 ] v6: [ $IPV6 ] - must be non-empty!"  # if IP is empty, the script has failed (e.g. no internet)
         ```
 
-The __--identity__ defines the "p2p/QmWhatever" part of your peer's address. __Each peer's identity must be unique!__
+The `--identity` defines the "p2p/QmWhatever" part of your peer's address. __Important:__ Each peer's identity must be unique.
 
    * Set `--identity` option to a file (created if missing) to ensure that your peer has the same identity each time you restart it.
    * If you omit this option, Petals will generate a new identity each time a process is started. This is fine for "temporary" peers.
