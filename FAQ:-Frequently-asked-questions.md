@@ -44,3 +44,13 @@
 1. **How to make the server use multiple GPUs?**
 
     TODO
+
+1. **I get this error: `torch.cuda.OutOfMemoryError: CUDA out of memory`. What should I do?**
+
+    If you use Anaconda, run this before running the server:
+
+    `export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128`
+
+    If you use Docker, add this argument after `--rm` in the Docker command:
+
+    `-e "PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128"`
