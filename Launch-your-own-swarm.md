@@ -38,8 +38,9 @@ The `--host_maddrs` contains "multi-addresses" containing an IP address, port an
         echo "My IP v4: [ $IPV4 ] v6: [ $IPV6 ] - must be non-empty!"  # if IP is empty, the script has failed (e.g. no internet)
         ```
 
-The `--identity` defines the "p2p/QmWhatever" part of your peer's address. __Important:__ Each peer's identity must be unique.
+The `--identity` defines the "p2p/QmWhatever" part of your peer's address.
 
+   * __Important:__ Each peer's identity must be unique.
    * Set `--identity` option to a file (created if missing) to ensure that your peer has the same identity each time you restart it.
    * If you omit this option, Petals will generate a new identity each time a process is started. This is fine for "temporary" peers.
 
