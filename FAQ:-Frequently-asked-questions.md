@@ -112,8 +112,12 @@
 
     If you use an Anaconda env, run this before running the server:
 
-    `export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128`
+    ```bash
+    export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128
+    ```
 
     If you use Docker, add this argument after `--rm` in the Docker command:
 
-    `-e "PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128"`
+    ```bash
+    -e "PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128"
+    ```
