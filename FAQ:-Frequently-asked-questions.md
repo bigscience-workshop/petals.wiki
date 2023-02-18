@@ -76,7 +76,7 @@
 
     We already have **experimental** code for tensor parallelism, but it is not integrated well yet and doesn't work properly with all GPU configurations. If you'd like to try it out, you can run a server with the `--tensor_parallel_devices cuda:0 cuda:1` flag (specify as many `cuda:N` as the number of GPUs you'd like to use). Please ensure that the compute RPS measured in this case is indeed faster than the RPS you have without tensor parallelism - otherwise, you may end up hosting a slow server that would harm the swarm.
 
-1. **How to limit the disk space the server can use and/or clean the Petals disk cache?**
+1. **How to limit the disk space the server?**
 
     In the worst case, a server running for a long time may use a significant amount of the disk space (up to 350 GB for BLOOM-176B or BLOOMZ-176B). This may happen when the server switches blocks many times, so that it needs to download a significant part of the model locally. However, the server always checks the amount of available space before loading new blocks, so you should not normally run out of the disk space.
 
@@ -88,7 +88,9 @@
 
     If the cache size is already larger than this value, the server will remove the oldest records before starting, so that the disk cache fits in the limit you've specified.
 
-    If you'd like to **clean the Petals server's disk cache** (e.g., if the cache became corrupted), run this:
+1. **How to clean the disk cache?**
+
+    You may want to completely drop the disk cache if it became corrupted (so you have errors while loading blocks) or you decided to stop hosting a server. Please run this command for doing this:
 
     ```bash
     rm -rv ~/.cache/petals
