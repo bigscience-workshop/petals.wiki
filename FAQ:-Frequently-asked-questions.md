@@ -60,13 +60,15 @@
 
 1. **How to make the server use a specific GPU or multiple GPUs?**
 
-    If your machine has multiple GPUs, the Petals server uses only the first one by default. To make the server to **use a different GPU**, run this in an Anaconda env before running a server:
+    If your machine has multiple GPUs, the Petals server uses only the first one by default. In an Anaconda env, run this command before running the server to make it **use a different GPU**:
 
-    `export CUDA_VISIBLE_DEVICES=0  # Insert the GPU index here, counting from zero`
+    ```bash
+    export CUDA_VISIBLE_DEVICES=0  # Insert the GPU index here, counting from zero
+    ```
 
-    Or replace `--gpus all` with `--gpus 0` (with the correct index) in the Docker command.
+    In case of Docker, replace `--gpus all` with `--gpus 0` (with the correct index) in the Docker command.
 
-    If you'd like to **use multiple GPUs**, we recommend to run separate Petals servers for each GPU (don't forget to specify a different GPU index for each of them).
+    If you'd like to **use multiple GPUs at once**, we recommend to run **separate Petals servers for each GPU** (don't forget to specify a different GPU index for each of them).
 
     This is a temporary solution, and we currently work on intra-host tensor parallelism for the Petals server. Once it's ready, the server will automatically use all available GPUs (unless you explicitly tell it not to) and run all computations in parallel. Our benchmarks show that it may give almost linear speedup (e.g., the requests will be processed ~1.9x faster on 2 GPUs, ~3.8x faster on 4 GPUs, and so on).
 
