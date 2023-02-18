@@ -86,7 +86,9 @@
     python -m petals.cli.run_server bigscience/bloom-petals --max_disk_space 10GB
     ```
 
-    If you'd like to **clean the Petals server's disk cache**, run this:
+    If the cache size is already larger than this value, the server will remove the oldest records before starting, so that the disk cache fits in the limit you've specified.
+
+    If you'd like to **clean the Petals server's disk cache** (e.g., if the cache became corrupted), run this:
 
     ```bash
     rm -rv ~/.cache/petals
