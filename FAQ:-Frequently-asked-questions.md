@@ -60,7 +60,7 @@
 
 1. **How to make the server use a specific GPU?**
 
-    If your machine has multiple GPUs, **the Petals server uses only the first GPU by default**. In an Anaconda env, run this command before running the server to make it **use a different GPU**:
+    If your machine has multiple GPUs, **the Petals server uses only the first GPU by default**. In an Anaconda env, run this before starting the server to make it use a different GPU:
 
     ```bash
     export CUDA_VISIBLE_DEVICES=0  # Insert the GPU index here, counting from zero
@@ -110,7 +110,7 @@
 
 1. **I get this error: `torch.cuda.OutOfMemoryError: CUDA out of memory`. What should I do?**
 
-    If you use an Anaconda env, run this before running the server:
+    If you use an Anaconda env, run this before starting the server:
 
     ```bash
     export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128
