@@ -43,6 +43,8 @@
 
 💬 If you have any questions not covered here, feel free to ask them in the **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
 
+### Installation
+
 1. **What are the minimal requirements for running a server?**
 
     - You can run the server on any machine with an NVIDIA GPU and 8+ GB GPU memory.
@@ -57,6 +59,8 @@
 1. **How to deploy the server for a long time, so that it starts automatically after reboot, I can watch its logs, etc.?**
 
     On Linux, the easiest way to do this is to make Petals a [systemd](https://en.wikipedia.org/wiki/Systemd) service. See how to do that [here](https://github.com/bigscience-workshop/petals/wiki/Making-the-server-a-systemd-service).
+
+### Managing GPUs
 
 1. **How to make the server use a specific GPU?**
 
@@ -75,6 +79,24 @@
     This is a temporary solution, and we currently work on intra-host tensor parallelism for the Petals server. Once it's ready, the server will automatically use all available GPUs (unless you explicitly tell it not to) and run all computations in parallel. Our benchmarks show that it may give almost linear speedup (e.g., the requests will be processed ~1.9x faster on 2 GPUs, ~3.8x faster on 4 GPUs, and so on).
 
     We already have **experimental** code for tensor parallelism, but it is not integrated well yet and doesn't work properly with all GPU configurations. If you'd like to try it out, you can run a server with the `--tensor_parallel_devices cuda:0 cuda:1` flag (specify as many `cuda:N` as the number of GPUs you'd like to use). Please ensure that the compute RPS measured in this case is indeed faster than the RPS you have without tensor parallelism - otherwise, you may end up hosting a slow server that would harm the swarm.
+
+1. **How can I leave some free GPU memory, so I can use it for other tasks without stopping the server?**
+
+    Add the `--num_blocks` argument with the number of blocks smaller than the automatically chosen one:
+
+    ```bash
+    python -m petals.cli.run_server bigscience/bloom-petals --num_blocks 3
+    ```
+
+### Switching blocks
+
+1. **The server often switches blocks and downloads new ones, thus using significant amount of network traffic. How can I change this behavior?**
+
+    You can make the server **switch blocks less often** by lowering the `--balance_quality` argument (the default value is 0.75). A reasonable value is `--balance_quality 0.2` (so that your server will switch blocks only if this eventually leads to 5x increase of the total swarm throughput).
+
+    You can also **disable switching blocks** completely by setting `--balance_quality 0`, or **pin the server** to a certain range of blocks by setting `--block_indices 43:46`. If you set `--block_indices` manually, please make sure that the range contains the number of blocks your server can actually fit in its GPU memory (i.e., you don't make the server load more blocks than it would normally load without this argument).
+
+### Disk cache
 
 1. **How to limit the disk space the server can use?**
 
@@ -96,11 +118,7 @@
     rm -rv ~/.cache/petals
     ```
 
-1. **The server often switches blocks and downloads new ones, thus using significant amount of network traffic. How can I change this behavior?**
-
-    You can make the server **switch blocks less often** by lowering the `--balance_quality` argument (the default value is 0.75). A reasonable value is `--balance_quality 0.2` (so that your server will switch blocks only if this eventually leads to 5x increase of the total swarm throughput).
-
-    You can also **disable switching blocks** completely by setting `--balance_quality 0`, or **pin the server** to a certain range of blocks by setting `--block_indices 43:46`. If you set `--block_indices` manually, please make sure that the range contains the number of blocks your server can actually fit in its GPU memory (i.e., you don't make the server load more blocks than it would normally load without this argument).
+### Troubleshooting
 
 1. **My server freezes while loading throughput info. What should I do?**
 
