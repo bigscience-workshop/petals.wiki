@@ -58,9 +58,15 @@
 
     On Linux, the easiest way to do this is to make Petals a [systemd](https://en.wikipedia.org/wiki/Systemd) service. See how to do that [here](https://github.com/bigscience-workshop/petals/wiki/Making-the-server-a-systemd-service).
 
-1. **How to make the server use multiple GPUs?**
+1. **How to make the server use a specific GPU or multiple GPUs?**
 
-    Currently, **the recommended way** to use multiple GPUs is to run a separate Petals server for each of them. For each server, you need to restrict the GPUs it can use by specifying the `CUDA_VISIBLE_DEVICES=N` env variable, where `N` is the GPU number (starting with 0).
+    If your machine has multiple GPUs, the Petals server uses only the first one by default. To make the server to **use a different GPU**, run this in an Anaconda env before running a server:
+
+    `export CUDA_VISIBLE_DEVICES=0  # Insert the GPU index here, counting from zero`
+
+    Or replace `--gpus all` with `--gpus 0` (with the correct index) in the Docker command.
+
+    If you'd like to **use multiple GPUs**, we recommend to run separate Petals servers for each GPU (don't forget to specify a different GPU index for each of them).
 
     This is a temporary solution, and we currently work on intra-host tensor parallelism for the Petals server. Once it's ready, the server will automatically use all available GPUs (unless you explicitly tell it not to) and run all computations in parallel. Our benchmarks show that it may give almost linear speedup (e.g., the requests will be processed ~1.9x faster on 2 GPUs, ~3.8x faster on 4 GPUs, and so on).
 
@@ -96,7 +102,7 @@
 
 1. **I get this error: `torch.cuda.OutOfMemoryError: CUDA out of memory`. What should I do?**
 
-    If you use Anaconda, run this before running the server:
+    If you use an Anaconda env, run this before running the server:
 
     `export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128`
 
