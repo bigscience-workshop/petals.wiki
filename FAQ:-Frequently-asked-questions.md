@@ -76,7 +76,7 @@
 
     We already have **experimental** code for tensor parallelism, but it is not integrated well yet and doesn't work properly with all GPU configurations. If you'd like to try it out, you can run a server with the `--tensor_parallel_devices cuda:0 cuda:1` flag (specify as many `cuda:N` as the number of GPUs you'd like to use). Please ensure that the compute RPS measured in this case is indeed faster than the RPS you have without tensor parallelism - otherwise, you may end up hosting a slow server that would harm the swarm.
 
-1. **How to limit the disk space the server?**
+1. **How to limit the disk space the server can use?**
 
     In the worst case, a server running for a long time may use a significant amount of the disk space (up to 350 GB for BLOOM-176B or BLOOMZ-176B). This may happen when the server switches blocks many times, so that it needs to download a significant part of the model locally. However, the server always checks the amount of available space before loading new blocks, so you should not normally run out of the disk space.
 
