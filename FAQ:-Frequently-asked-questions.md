@@ -70,7 +70,7 @@
 
 1. **How to make the server use multiple GPUs at once?**
 
-    We recommend to run **a separate Petals server for each GPU**. You'd need to specify a different GPU index for each of them (see the answer to the previous question).
+    We recommend to **run a separate Petals server for each GPU**. You'd need to specify a different GPU index for each of them (see the answer to the previous question).
 
     This is a temporary solution, and we currently work on intra-host tensor parallelism for the Petals server. Once it's ready, the server will automatically use all available GPUs (unless you explicitly tell it not to) and run all computations in parallel. Our benchmarks show that it may give almost linear speedup (e.g., the requests will be processed ~1.9x faster on 2 GPUs, ~3.8x faster on 4 GPUs, and so on).
 
