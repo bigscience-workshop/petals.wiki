@@ -54,7 +54,7 @@ python -m petals.cli.run_server bigscience/bloom-petals --initial_peers $INITIAL
 
 You should replace `$INITIAL_PEERS` with the space-separated multiaddresses of the initial peers you set up in **Step 1**. Alternatively, you can use multiaddresses of the previously joined servers.
 
-Check out the server [FAQ](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions#running-a-server) if you encounter any issues.
+Check out the server [FAQ](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions#running-a-server) to learn how to configure the server to use multiple GPUs, address common issues, etc.
 
 ### Step 3: Use the model
 
