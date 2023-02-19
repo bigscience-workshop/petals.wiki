@@ -81,24 +81,6 @@
 
     On Linux, the easiest way to do this is to make Petals a [systemd](https://en.wikipedia.org/wiki/Systemd) service. See how to do that [here](https://github.com/bigscience-workshop/petals/wiki/Making-the-server-a-systemd-service).
 
-### Throughput
-
-1. **What does RPS mean when the server measures and reports its throughput?**
-
-    RPS is a measure of the server's throughput. When you start the server for the first time, it benchmarks its own compute and network RPS and takes the **minimum**:
-
-    - The **compute RPS** is measured as the number of forward passes through **one block** with a batch of 16 tokens per second, then multiplied by the batch size (= 16). This is designed to be a middle ground between the performance of inference (mostly used with 1 sequence) and fine-tuning (mostly used with large batches).
-
-    - The **network RPS** is measured as the number of token's activations per second the server can send or receive, given the throughput of its Internet connection.
-
-    The throughput is mostly relevant for the **fine-tuning performance**, since network and compute throughput are main bottlenecks in this case. In contrast, inference requests are small and fast to process, so the throughput does not affect performance much and the client-server latency becomes the main bottleneck (unless you generate many sequences in parallel or process a long prefix before generating new tokens).
-
-    Since the overall swarm throughput is the minimum of throughputs among all model blocks, we use the throughput values to evenly assign blocks to servers. You can watch the current assignment along with the overall swarm state at http://health.petals.ml.
-
-1. **My network/GPU configuration has changed, how to reevaluate the throughput?**
-
-    Add the `--throughput eval` argument. Also, if the benchmarks fail, you can use the `--throughput 100` argument to specify the value manually (in RPS).
-
 ### Managing GPUs
 
 1. **How to make the server use a specific GPU?**
@@ -142,6 +124,24 @@
     To do this, add an argument like `--block_indices 43:46` (this makes the server host blocks 43, 44, 45 - the last block in the range is not included). Note that the argument's value should contain `:` even if you'd like to host one block (use the value `n:n+1` in this case).
 
     Please make sure that the range contains the number of blocks your server can actually fit in its GPU memory. You should not make the server load more blocks than it chooses to host by default (without `--block_indices` and `--num_blocks` arguments).
+
+### Throughput
+
+1. **What does RPS mean when the server measures and reports its throughput?**
+
+    RPS is a measure of the server's throughput. When you start the server for the first time, it benchmarks its own compute and network RPS and takes the **minimum**:
+
+    - The **compute RPS** is measured as the number of forward passes through **one block** with a batch of 16 tokens per second, then multiplied by the batch size (= 16). This is designed to be a middle ground between the performance of inference (mostly used with 1 sequence) and fine-tuning (mostly used with large batches).
+
+    - The **network RPS** is measured as the number of token's activations per second the server can send or receive, given the throughput of its Internet connection.
+
+    The throughput is mostly relevant for the **fine-tuning performance**, since network and compute throughput are main bottlenecks in this case. In contrast, inference requests are small and fast to process, so the throughput does not affect performance much and the client-server latency becomes the main bottleneck (unless you generate many sequences in parallel or process a long prefix before generating new tokens).
+
+    Since the overall swarm throughput is the minimum of throughputs among all model blocks, we use the throughput values to evenly assign blocks to servers. You can watch the current assignment along with the overall swarm state at http://health.petals.ml.
+
+1. **My network/GPU configuration has changed, how to reevaluate the throughput?**
+
+    Add the `--throughput eval` argument. Also, if the benchmarks fail, you can use the `--throughput 100` argument to specify the value manually (in RPS).
 
 ### Disk cache
 
