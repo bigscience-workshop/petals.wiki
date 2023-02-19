@@ -56,7 +56,7 @@
 
 1. **How can I hide Petals logs?**
 
-    Use the environment variable `HIVEMIND_LOGLEVEL=ERROR` in the same way as in the answer to the previous question.
+    Use the environment variable `HIVEMIND_LOGLEVEL=ERROR`. You can set it in the same way as in the answer to the previous question.
 
 ## Running a server
 
