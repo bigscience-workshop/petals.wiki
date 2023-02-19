@@ -81,6 +81,8 @@
 
     On Linux, the easiest way to do this is to make Petals a [systemd](https://en.wikipedia.org/wiki/Systemd) service. See how to do that [here](https://github.com/bigscience-workshop/petals/wiki/Making-the-server-a-systemd-service).
 
+### Throughput
+
 1. **What does RPS mean when the server measures and reports its throughput?**
 
     RPS is a measure of the server's throughput. When you start the server for the first time, it benchmarks its own compute and network RPS and takes the **minimum**:
@@ -93,7 +95,9 @@
 
     Since the overall swarm throughput is the minimum of throughputs among all model blocks, we use the throughput values to evenly assign blocks to servers. You can watch the current assignment along with the overall swarm state at http://health.petals.ml.
 
-    When your network/GPU configuration changes, you can force the server to reevaluate its throughput by adding the `--throughput eval` argument. If the benchmarks fail, you can add the `--throughput 100` argument to specify its value manually (in RPS).
+1. **My network/GPU configuration has changed, how to reevaluate the throughput?**
+
+    Add the `--throughput eval` argument. Also, if the benchmarks fail, you can use the `--throughput 100` argument to specify the value manually (in RPS).
 
 ### Managing GPUs
 
