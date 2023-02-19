@@ -113,7 +113,7 @@
 
 1. **The server often switches blocks and downloads new ones, thus using significant amount of network traffic. How can I change this behavior?**
 
-    You can make the server **switch blocks less often** by lowering the `--balance_quality` argument (the default value is 0.75). A reasonable value is `--balance_quality 0.2` (so that your server will switch blocks only if this eventually leads to 5x increase of the total swarm throughput).
+    You can make the server **switch blocks less often** by lowering the `--balance_quality` argument (the default value is 0.75). A reasonable value is `--balance_quality 0.2` - in this case, the server will switch blocks only if this eventually leads to 5x increase of the total swarm throughput.
 
     You can also **disable switching blocks** completely by setting `--balance_quality 0` or pin the server to a certain range of blocks (see below).
 
