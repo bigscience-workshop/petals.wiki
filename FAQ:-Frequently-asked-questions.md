@@ -109,13 +109,21 @@
     python -m petals.cli.run_server bigscience/bloom-petals --num_blocks 3
     ```
 
-### Switching blocks
+### Served blocks
 
 1. **The server often switches blocks and downloads new ones, thus using significant amount of network traffic. How can I change this behavior?**
 
     You can make the server **switch blocks less often** by lowering the `--balance_quality` argument (the default value is 0.75). A reasonable value is `--balance_quality 0.2` (so that your server will switch blocks only if this eventually leads to 5x increase of the total swarm throughput).
 
-    You can also **disable switching blocks** completely by setting `--balance_quality 0`, or **pin the server** to a certain range of blocks by setting `--block_indices 43:46`. If you set `--block_indices` manually, please make sure that the range contains the number of blocks your server can actually fit in its GPU memory (i.e., you don't make the server load more blocks than it would normally load without this argument).
+    You can also **disable switching blocks** completely by setting `--balance_quality 0` or pin the server to a certain range of blocks (see below).
+
+1. **How to pin the server to a certain range of blocks?**
+
+    You may want to pin the server to a certain range of blocks if you observe that servers hosting them now are not very reliable.
+
+    To do this, add an argument like `--block_indices 43:46` (this makes the server host blocks 43, 44, 45 - the last block in the range is not included). Note that the argument's value should contain `:` even if you'd like to host one block (use the value `n:n+1` in this case).
+
+    Please make sure that the range contains the number of blocks your server can actually fit in its GPU memory. You should not make the server load more blocks than it chooses to host by default (without `--block_indices` and `--num_blocks` arguments).
 
 ### Disk cache
 
