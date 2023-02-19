@@ -91,6 +91,8 @@
 
     The throughput is mostly relevant for the **fine-tuning performance**, since network and compute throughput are main bottlenecks in this case. In contrast, inference requests are small and fast to process, so the throughput does not affect performance much and the client-server latency becomes the main bottleneck (unless you generate many sequences in parallel or process a long prefix before inference).
 
+    Since the overall swarm throughput is the minimum of throughputs among all model blocks, we use the throughput values to evenly assign blocks to servers. You can watch the current assignment along with the overall swarm state at http://health.petals.ml.
+
     When your network/GPU configuration changes, you can force the server to reevaluate its throughput by adding the `--throughput eval` argument. If the benchmarks fail, you can add the `--throughput 100` argument to specify its value manually (in RPS).
 
 ### Managing GPUs
