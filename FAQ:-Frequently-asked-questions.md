@@ -81,6 +81,18 @@
 
     On Linux, the easiest way to do this is to make Petals a [systemd](https://en.wikipedia.org/wiki/Systemd) service. See how to do that [here](https://github.com/bigscience-workshop/petals/wiki/Making-the-server-a-systemd-service).
 
+1. **What does RPS mean when the server measures and reports its throughput?**
+
+    RPS is a measure of the server's throughput. When you start the server for the first time, it benchmarks its own compute and network RPS and takes the **minimum**, then saves it to `~/.cache/petals/throughput_v2.json` to be reused in future runs:
+
+    - The **compute RPS** is measured as the number of forward passes through **one block** with a batch of 16 samples per second, then multiplied by the batch size (= 16). This is designed to be some middle-ground between the performance of inference (mostly used with 1 sequence) and fine-tuning (mostly used with large batches).
+
+    - The **network RPS** is measured as the number of samples per second the server can send or receive, given the throughput of its Internet connection.
+
+    The throughput is mostly relevant for the **fine-tuning performance**, since network and compute throughput are main bottlenecks in this case. In contrast, inference requests are small and fast to process, so the throughput does not affect performance much and the client-server latency becomes the main bottleneck (unless you generate many sequences in parallel or process a long prefix before inference).
+
+    When your network/GPU configuration changes, you can force the server to reevaluate its throughput by adding the `--throughput eval` argument. If the benchmarks fail, you can add the `--throughput 100` argument to specify its value manually (in RPS).
+
 ### Managing GPUs
 
 1. **How to make the server use a specific GPU?**
