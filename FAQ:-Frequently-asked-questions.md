@@ -85,7 +85,7 @@
 
     RPS is a measure of the server's throughput. When you start the server for the first time, it benchmarks its own compute and network RPS and takes the **minimum**:
 
-    - The **compute RPS** is measured as the number of forward passes through **one block** with a batch of 16 samples per second, then multiplied by the batch size (= 16). This is designed to be some middle-ground between the performance of inference (mostly used with 1 sequence) and fine-tuning (mostly used with large batches).
+    - The **compute RPS** is measured as the number of forward passes through **one block** with a batch of 16 samples per second, then multiplied by the batch size (= 16). This is designed to be a middle ground between the performance of inference (mostly used with 1 sequence) and fine-tuning (mostly used with large batches).
 
     - The **network RPS** is measured as the number of samples per second the server can send or receive, given the throughput of its Internet connection.
 
