@@ -41,16 +41,18 @@
 
 1. **How can I get more detailed logs that include IP addresses, ports, etc.?**
 
-    Use the environment variable `HIVEMIND_LOGLEVEL=DEBUG`. You can set it in the beginning of a Jupyter notebook or Colab:
+    Use the environment variables `HIVEMIND_LOGLEVEL=DEBUG` and `GOLOG_LOG_LEVEL=DEBUG`. You can set them in the beginning of a Jupyter notebook or Colab:
 
     ```
     %env HIVEMIND_LOGLEVEL=DEBUG
+    %env GOLOG_LOG_LEVEL=DEBUG
     ```
 
     Or in Bash, while running a script that uses the Petals client:
 
     ```bash
     export HIVEMIND_LOGLEVEL=DEBUG
+    export GOLOG_LOG_LEVEL=DEBUG
     python run_client.py
     ```
 
