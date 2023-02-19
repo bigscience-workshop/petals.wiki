@@ -39,6 +39,25 @@
 
     - Petals requires Linux and Python 3.7+. If you use macOS or Windows, you can run code using Petals inside our Docker image.
 
+1. **How can I get more detailed logs that include IP addresses, ports, etc.?**
+
+    Use the environment variable `HIVEMIND_LOGLEVEL=DEBUG`. You can set it in the beginning of a Jupyter notebook or Colab:
+
+    ```
+    %env HIVEMIND_LOGLEVEL=DEBUG
+    ```
+
+    Or in Bash, while running a script that uses the Petals client:
+
+    ```bash
+    export HIVEMIND_LOGLEVEL=DEBUG
+    python run_client.py
+    ```
+
+1. **How can I hide Petals logs?**
+
+    Use the environment variable `HIVEMIND_LOGLEVEL=ERROR` in the same way as in the answer to the previous question.
+
 ## Running a server
 
 💬 If you have any questions not covered here, feel free to ask them in the **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
