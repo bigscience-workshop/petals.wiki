@@ -115,7 +115,7 @@
 
     You can make the server **switch blocks less often** by lowering the `--balance_quality` argument (the default value is 0.75). A reasonable value is `--balance_quality 0.2` - in this case, the server will switch blocks only if this eventually leads to 5x increase of the total swarm throughput.
 
-    You can also **disable switching blocks** completely by setting `--balance_quality 0` or pin the server to a certain range of blocks (see below).
+    You can also **disable block switching** completely by setting `--balance_quality 0` or **pin the server** to a certain range of blocks (see below).
 
 1. **How to pin the server to a certain range of blocks?**
 
