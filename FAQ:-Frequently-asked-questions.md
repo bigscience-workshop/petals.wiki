@@ -16,7 +16,7 @@
 
 1. **Will Petals incentives be based on crypto, blockchain, etc.?**
 
-    No, although Petals itself is fully decentralized, we are working on a **centralized** incentive system similar to the [AI Horde kudos](https://dbzer0.com/blog/the-kudos-based-economy-for-the-koboldai-horde/). We do not plan to provide a service to exchange these points for money, so you should see these incentives as "game" points designed to be spent inside our system.
+    No, although all computations in Petals are fully decentralized, we are working on a **centralized** incentive system similar to the [AI Horde kudos](https://dbzer0.com/blog/the-kudos-based-economy-for-the-koboldai-horde/). We do not plan to provide a service to exchange these points for money, so you should see these incentives as "game" points designed to be spent inside our system.
 
     Petals is an ML-focused project designed for ML researchers and engineers, it does not have anything to do with finance. We decided to make the incentive system centralized because it is much easier to develop and maintain, so we can focus on developing features useful for ML researchers.
 
