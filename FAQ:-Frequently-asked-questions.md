@@ -8,6 +8,13 @@
 
     While our platform focuses on BLOOM now, we aim to support more [foundation models](https://arxiv.org/abs/2108.07258) in future.
 
+1. **How BLOOM and BLOOMZ models are trained? Where I can find the info about the datasets, the training procedure, etc.?**
+
+    See BLOOM's and BLOOMZ's model cards (in particular, the "Training" section) and the corresponding research papers:
+
+    - BLOOM ([model card](https://huggingface.co/bigscience/bloom), [paper](https://arxiv.org/abs/2211.05100))
+    - BLOOMZ ([model card](https://huggingface.co/bigscience/bloomz), [paper](https://arxiv.org/abs/2211.01786))
+
 1. **What's the motivation for people to host model layers in the public swarm?**
 
     People who run inference and fine-tuning themselves get a certain speedup if they host a part of the model locally. Some may be also motivated to "give back" to the community helping them to run the model (similarly to how [BitTorrent](https://en.wikipedia.org/wiki/BitTorrent) users help others by sharing data they have already downloaded).
