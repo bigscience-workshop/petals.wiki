@@ -6,7 +6,7 @@
 
     "Petals" is a metaphor for people serving different parts of the model. Together, they host the entire language model &mdash; [BLOOM](https://huggingface.co/bigscience/bloom).
 
-    While our platform focuses on BLOOM now, we aim to support more [foundation models](https://arxiv.org/abs/2108.07258) in future.
+    While our platform focuses on BLOOM and BLOOMZ now, we aim to support more [foundation models](https://arxiv.org/abs/2108.07258) in future.
 
 1. **How the BLOOM and BLOOMZ models are trained? Where I can find the info about the datasets, the training procedure, etc.?**
 
