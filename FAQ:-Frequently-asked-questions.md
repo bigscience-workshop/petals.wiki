@@ -8,7 +8,7 @@
 
     While our platform focuses on BLOOM now, we aim to support more [foundation models](https://arxiv.org/abs/2108.07258) in future.
 
-1. **How BLOOM and BLOOMZ models are trained? Where I can find the info about the datasets, the training procedure, etc.?**
+1. **How the BLOOM and BLOOMZ models are trained? Where I can find the info about the datasets, the training procedure, etc.?**
 
     See BLOOM's and BLOOMZ's model cards (in particular, the "Training" section) and the corresponding research papers:
 
