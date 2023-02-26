@@ -4,9 +4,7 @@
 
 1. **Why is the platform named "Petals"?**
 
-    "Petals" is a metaphor for people serving different parts of the model. Together, they host the entire language model &mdash; [BLOOM](https://huggingface.co/bigscience/bloom).
-
-    While our platform focuses on BLOOM and BLOOMZ now, we aim to support more [foundation models](https://arxiv.org/abs/2108.07258) in future.
+    "Petals" is a metaphor for people serving different parts of the model. Together, they host the entire language model &mdash; [BLOOM](https://huggingface.co/bigscience/bloom). While our platform focuses on BLOOM and BLOOMZ now, we aim to support more [foundation models](https://arxiv.org/abs/2108.07258) in future.
 
 1. **How the BLOOM and BLOOMZ models are trained? Where I can find the info about the datasets, the training procedure, etc.?**
 
@@ -14,6 +12,12 @@
 
     - BLOOM ([model card](https://huggingface.co/bigscience/bloom), [paper](https://arxiv.org/abs/2211.05100))
     - BLOOMZ ([model card](https://huggingface.co/bigscience/bloomz), [paper](https://arxiv.org/abs/2211.01786))
+
+1. **Does Petals support OPT-175B?**
+
+    The OPT-175B support is technically possible and requires only small changes in the Petals code. However, users [need an approval](https://github.com/facebookresearch/metaseq/tree/main/projects/OPT) to download OPT-175B weights and are not allowed to share them with other people. Thus, we cannot host this model in the public swarm, since new servers can't download the weights directly and we are not allowed to share them.
+
+    If you have access to the weights, you can [launch a private swarm](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm) with [OPT-175B](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-Petals) inside your organization.
 
 1. **What's the motivation for people to host model layers in the public swarm?**
 
