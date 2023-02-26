@@ -167,13 +167,13 @@
 
 ### Troubleshooting
 
-1. **My server freezes before starting. One of the last lines I see is `Loading throughput info`. What should I do?**
+1. **My server freezes before starting. One of the last lines I see is** `Loading throughput info`. **What should I do?**
 
     We use third-party services to measure network throughput. Sometimes, they experience outages or are not available from certain hosting providers.
 
     In this case, you can specify the typical throughput manually by adding `--throughput 100` to the server's command.
 
-1. **I get this error: `ERROR: Your GPU does not support Int8 Matmul!`. What should I do?**
+1. **I get this error:** `ERROR: Your GPU does not support Int8 Matmul!`. **What should I do?**
 
     Kill the leftover processes by running:
 
@@ -184,7 +184,7 @@
 
     Then, restart the server with the `--load_in_8bit False` argument.
 
-1. **I get this error: `torch.cuda.OutOfMemoryError: CUDA out of memory`. What should I do?**
+1. **I get this error:** `torch.cuda.OutOfMemoryError: CUDA out of memory`. **What should I do?**
 
     If you use an Anaconda env, run this before starting the server:
 
