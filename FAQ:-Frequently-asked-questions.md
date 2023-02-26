@@ -15,7 +15,7 @@
 
 1. **Does Petals support OPT-175B?**
 
-    The OPT-175B support is technically possible and requires only small changes in the Petals code. However, users [need an approval](https://github.com/facebookresearch/metaseq/tree/main/projects/OPT) to download OPT-175B weights and are not allowed to share them with other people. Thus, we cannot host this model in the public swarm, since new servers can't download the weights without an approval and we are not allowed to share them either.
+    The OPT-175B support is technically possible and requires only small changes in the Petals code. However, users [need an approval](https://github.com/facebookresearch/metaseq/tree/main/projects/OPT) to download OPT-175B weights and are not allowed to share them with other people. Thus, we cannot host this model in the public swarm, since new servers can't download the weights directly and we are not allowed to share them either.
 
     If you have received the approval for using OPT-175B inside your organization, you can launch a [private swarm](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm) with a [custom model](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-Petals) to host it.
 
