@@ -48,7 +48,7 @@
     - For the generation speed of 3-4 sec/token, you need:
         - A CPU-only server with 10+ GB RAM
 
-    - Petals requires Linux, CUDA 11.x, and Python 3.7+. If you use macOS or Windows, you can run code using Petals inside our Docker image.
+    - Petals requires Linux and Python 3.7+. If you use macOS or Windows, you can run code using Petals inside our Docker image.
 
 1. **How can I get more detailed logs that include IP addresses, ports, etc.?**
 
@@ -79,8 +79,8 @@
 
 1. **What are the minimal requirements for running a server?**
 
-    - You can run the server on any machine with an NVIDIA GPU and 8+ GB GPU memory. You need CUDA 11.x.
-    - To run the server natively or in an [Anaconda](https://www.anaconda.com/) env, you need Linux and Python 3.7+.
+    - You can run the server on any machine with an NVIDIA GPU and 8+ GB GPU memory.
+    - To run the server natively or in an [Anaconda](https://www.anaconda.com/) env, you need Linux, CUDA 11.x, and Python 3.7+.
     - To run the server in [Docker](https://www.docker.com/), you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
     - In case of Windows, you'd need:
         - NVIDIA GPU (Pascal micro-architecture or newer) with driver version >= 495 installed.
