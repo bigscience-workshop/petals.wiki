@@ -8,7 +8,7 @@
 
 1. **Can I use Petals to train a large language model (LLM)?**
 
-    Petals supports **fine-tuning** of pretrained LLMs with [trainable prompts or parameter-efficient adapters](https://huggingface.co/blog/peft), such as [P-Tuning v2](https://arxiv.org/abs/2110.07602) or [LoRA](https://arxiv.org/abs/2106.09685). In this case:
+    Petals supports **fine-tuning** of pretrained LLMs with [trainable prompts or parameter-efficient adapters](https://huggingface.co/blog/peft), such as [P‑Tuning v2](https://arxiv.org/abs/2110.07602) or [LoRA](https://arxiv.org/abs/2106.09685). In this case:
 
     - **Transformer block weights** stored on Petals servers remain unchanged, since these weights are shared among all clients that use Petals.
     - You can fine-tune the **input and output embeddings**, since they are stored locally on the machine running the Petals client.
