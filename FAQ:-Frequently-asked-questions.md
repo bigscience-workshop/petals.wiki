@@ -11,10 +11,10 @@
     Petals supports **fine-tuning** of pretrained LLMs with [trainable prompts or parameter-efficient adapters](https://huggingface.co/blog/peft), such as [P‑Tuning v2](https://arxiv.org/abs/2110.07602) or [LoRA](https://arxiv.org/abs/2106.09685). In this case:
 
     - **Transformer block weights** stored on Petals servers remain unchanged, since these weights are shared among all clients that use Petals.
-    - You can fine-tune the **input and output embeddings**, since they are stored locally on the machine running the Petals client.
     - You can add **trainable prompts** or a small number of **trainable parameters** (usually < 5% of LLM weights) stored locally. In most cases, this amount of trainable parameters is enough to adapt the LLM to a specific downstream task, since the task-specific information is much smaller than all the knowledge stored inside the original LLM.
+    - You can fine-tune the **input and output embeddings**, since they are stored locally on the machine running the Petals client.
 
-    Petals does not support training LLMs **from scratch**, since it requires updating the transformer block weights. For this, you can use [hivemind](https://github.com/learning-at-home/hivemind) - our library for decentralized deep learning, which is used by Petals under the hood. We have already trained [multiple models](https://github.com/learning-at-home/hivemind#example-use-cases) this way, however, they are much smaller than BLOOM and required much less compute for training.
+    Petals does not support training LLMs **from scratch**, since it requires updating the transformer block weights. Instead, you can use [hivemind](https://github.com/learning-at-home/hivemind) - our library for decentralized deep learning, which is used by Petals under the hood. We have already trained [multiple models](https://github.com/learning-at-home/hivemind#example-use-cases) this way, however, they are much smaller than BLOOM and required much less compute for training.
 
 1. **How the BLOOM and BLOOMZ models are trained? Where I can find the info about the datasets, the training procedure, etc.?**
 
