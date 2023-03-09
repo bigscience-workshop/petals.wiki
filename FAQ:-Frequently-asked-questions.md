@@ -47,9 +47,9 @@
 
 1. **How can I help the Petals development?**
 
-    Please take a look at the [issues](https://github.com/bigscience-workshop/petals/issues) with the "_good first issue_" and "_help wanted_" tags and check if there's something you'd like to work on.
+    Please take a look at the [issues](https://github.com/bigscience-workshop/petals/issues) with the `good first issue` and `help wanted` tags and check if there's something you'd like to work on.
 
-    We add the "_good first issue_" tag to the issues that **(a)** can be solved in 1-2 days of work without much expertise and **(b)** provide a good opportunity to study the code of Petals and [hivemind](https://github.com/learning-at-home/hivemind) (our library for decentralized deep learning, which Petals uses under the hood). If you address some of them, we'd be happy to collaborate on more impactful/fundamental tasks more closely.
+    We add the `good first issue` tag to the issues that **(a)** can be solved in 1-2 days of work without much expertise and **(b)** provide a good opportunity to study the code of Petals and [hivemind](https://github.com/learning-at-home/hivemind) (our library for decentralized deep learning, which Petals uses under the hood). If you address some of them, we'd be happy to collaborate on more impactful/fundamental tasks more closely.
 
     Feel free to ping the devs in [Discord](https://discord.gg/hHW3gdDdMY) if you have any questions regarding these issues. Please expect a few iterations on the pull requests before merging your code, since we struggle to achieve better code quality.
 
