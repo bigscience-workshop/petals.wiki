@@ -14,7 +14,7 @@
     - You can add **trainable prompts** or a small number of **trainable parameters** (usually < 5% of LLM weights) stored locally. In most cases, this amount of trainable parameters is enough to adapt the LLM to a specific downstream task, since the task-specific information is much smaller than all the knowledge stored inside the original LLM.
     - You can fine-tune the **input and output embeddings**, since they are stored locally on the machine running the Petals client.
 
-    Petals **does not support** training LLMs **from scratch**, since it requires updating the transformer block weights. Instead, you can use [hivemind](https://github.com/learning-at-home/hivemind) - our library for decentralized deep learning, which is used by Petals under the hood. We have already trained [multiple models](https://github.com/learning-at-home/hivemind#example-use-cases) this way, however, they are much smaller than BLOOM and required much less compute for training.
+    Petals **does not support** training LLMs **from scratch**, since it requires updating the transformer block weights. Instead, you can use [hivemind](https://github.com/learning-at-home/hivemind) - our library for decentralized deep learning, which Petals uses under the hood. We have already trained [multiple models](https://github.com/learning-at-home/hivemind#example-use-cases) this way, however, they are much smaller than BLOOM and required much less compute for training.
 
 1. **How the BLOOM and BLOOMZ models are trained? Where I can find the info about the datasets, the training procedure, etc.?**
 
@@ -40,6 +40,18 @@
     No, we are working on a **centralized** incentive system similar to the [AI Horde kudos](https://dbzer0.com/blog/the-kudos-based-economy-for-the-koboldai-horde/), even though Petals is a fully decentralized system in all other aspects. We do not plan to provide a service to exchange these points for money, so you should see these incentives as "game" points designed to be spent inside our system.
 
     Petals is an ML-focused project designed for ML researchers and engineers, it does not have anything to do with finance. We decided to make the incentive system centralized because it is much easier to develop and maintain, so we can focus on developing features useful for ML researchers.
+
+## Contributing
+
+💬 If you have any questions not covered here, feel free to ask them in the **[#dev](https://discord.gg/hHW3gdDdMY)** channel of our Discord.
+
+1. **How can I help the Petals development?**
+
+    Please take a look at the [issues](https://github.com/bigscience-workshop/petals/issues) with the "good first issue" and "help wanted" tags and check if there's something you'd like to work.
+
+    I've added this tag to the issues that **(a)** can be solved in 1-2 days of work without much expertise and **(b)** provide a good opportunity to study the code of Petals and [hivemind](https://github.com/learning-at-home/hivemind) (our library for decentralized deep learning, which Petals uses under the hood). If you address some of them, we'd be happy to collaborate on more impactful/fundamental tasks more closely.
+
+    Feel free to ping the devs in [Discord](https://discord.gg/hHW3gdDdMY) if you have any questions regarding these issues. Please expect a few iterations on the pull requests before merging your code, since we struggle to achieve better code quality.
 
 ## Running a client
 
