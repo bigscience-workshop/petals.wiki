@@ -6,6 +6,10 @@
 
     "Petals" is a metaphor for people serving different parts of the model. Together, they host the entire language model &mdash; [BLOOM](https://huggingface.co/bigscience/bloom). While our platform focuses on BLOOM and BLOOMZ now, we aim to support more [foundation models](https://arxiv.org/abs/2108.07258) in future.
 
+1. **Where can I find a more detailed description of how Petals works?**
+
+    See our [research paper](https://arxiv.org/pdf/2209.01188.pdf).
+
 1. **Can I use Petals to train a large language model (LLM)?**
 
     Petals **supports fine-tuning** of pretrained LLMs with [trainable prompts or parameter-efficient adapters](https://huggingface.co/blog/peft), such as [P‑Tuning v2](https://arxiv.org/abs/2110.07602) or [LoRA](https://arxiv.org/abs/2106.09685). In this case:
