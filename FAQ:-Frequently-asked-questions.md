@@ -57,6 +57,41 @@
 
     Feel free to ping the devs in [Discord](https://discord.gg/hHW3gdDdMY) if you have any questions regarding these issues. Please expect a few iterations on the pull requests before merging your code, since we struggle to achieve better code quality.
 
+2. **Do you have a style guide?**
+
+    We use [black](https://black.readthedocs.io/en/stable/the_black_code_style/current_style.html) and [isort](https://pycqa.github.io/isort/) for all pull requests. Before committing your code, simply run `black . && isort .` and you will be fine.
+
+3. **How to test my changes?**
+
+    For small changes, you can submit a draft pull request and use our CI for testing after receiving a maintainer's pre-approval.
+
+    For larger changes, you may want to test them on a real swarm. If your changes only affect the client, you are free to test them on the public swarm. If your changes affect the server, please **do not connect it to the public swarm** - if the server is broken, it may return incorrect results for other users. Instead, you can set up a small [private swarm](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm) with a test model (one GPU is usually enough for this):
+
+    ```bash
+    export MODEL_NAME=bloom-testing/test-bloomd-560m-main
+
+    python -m petals.cli.run_server $MODEL_NAME --block_indices 0:12 \
+      --identity tests/test.id --host_maddrs /ip4/127.0.0.1/tcp/31337 --new_swarm  &> server1.log &
+    sleep 5  # wait for the first server to initialize DHT
+
+    python -m petals.cli.run_server $MODEL_NAME --block_indices 12:24 \
+      --initial_peers SEE_THE_OUTPUT_OF_THE_1ST_PEER &> server2.log &
+
+    tail -f server1.log server2.log  # view logs for both servers
+    ```
+
+    Then you can launch pytest and test functionality specific to your changes manually:
+
+    ```bash
+    export MODEL_NAME=bloom-testing/test-bloomd-560m-main REF_NAME=bigscience/bloom-560m
+    export INITIAL_PEERS=/ip4/127.0.0.1/tcp/31337/p2p/QmS9KwZptnVdB9FFV7uGgaTq4sEKBwcYeKZDfSpyKDUd1g
+    PYTHONPATH=. pytest tests --durations=0 --durations-min=1.0 -v
+    ```
+
+    After you're done, you can terminate the servers and ensure that no zombie processes are left with `pkill -f petals.cli.run_server && pkill -f p2p`.
+
+    The automated tests use a more complex server configuration that can be found [here](https://github.com/bigscience-workshop/petals/blob/main/.github/workflows/run-tests.yaml).
+
 ## Running a client
 
 💬 If you have any questions not covered here, feel free to ask them in the **[#running-a-client](https://discord.gg/J29mCBNBvm)** channel of our Discord.
