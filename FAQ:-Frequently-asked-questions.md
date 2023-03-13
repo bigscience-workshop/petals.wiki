@@ -80,7 +80,7 @@
     tail -f server1.log server2.log  # view logs for both servers
     ```
 
-    Then you can launch pytest and test functionality specific to your changes manually:
+    Then you can launch pytest and/or test functionality specific to your changes manually:
 
     ```bash
     export MODEL_NAME=bloom-testing/test-bloomd-560m-main REF_NAME=bigscience/bloom-560m
