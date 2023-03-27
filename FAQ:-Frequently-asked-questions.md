@@ -99,15 +99,15 @@
 1. **What are the minimal requirements for running a client?**
 
     - For the generation speed of 1-2 sec/token, you need one of the following:
-        - A GPU server with 10+ GB GPU memory (move the model to GPU with `.cuda()`)
-        - A CPU-only server with 20+ GB RAM (set `torch_dtype=torch.float32` while creating the model)
-        - A CPU-only server with 10+ GB RAM and AVX512 support
+        - A GPU machine with 10+ GB GPU memory (move the model to GPU with `.cuda()`)
+        - A CPU-only machine with 20+ GB RAM (set `torch_dtype=torch.float32` while creating the model)
+        - A CPU-only machine with 10+ GB RAM and AVX512 support
             - Present on late Intel Xeon CPUs, e.g., on [DigitalOcean](https://digitalocean.com) droplets with a dedicated CPU
         - In future, we may implement using [faiss](https://github.com/facebookresearch/faiss) for generation.
-            This would allow to use any CPU-only server with 8+ GB RAM for fast **approximate** greedy and top-k generation.
+            This would allow to use any CPU-only machine with 8+ GB RAM for fast **approximate** greedy and top-k generation.
 
     - For the generation speed of 3-4 sec/token, you need:
-        - A CPU-only server with 10+ GB RAM
+        - A CPU-only machine with 10+ GB RAM
 
     - Petals requires Linux and Python 3.7+. If you use macOS or Windows, you can run code using Petals inside our Docker image.
 
