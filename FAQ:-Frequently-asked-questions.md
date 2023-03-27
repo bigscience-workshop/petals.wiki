@@ -115,7 +115,7 @@
 
     The client makes outgoing TCP connections to different TCP ports. This includes sending requests to servers (which may use any TCP port) and downloading model weights from Hugging Face [Model Hub](https://huggingface.co/models) (which uses TCP ports 80/443).
 
-    Most firewalls allow all outgoing connections by default, so usually you don't need to configure anything.
+    Most firewalls allow all outgoing connections by default, so **usually you don't need to configure anything.**
 
 1. **How can I get more detailed logs that include IP addresses, ports, etc.?**
 
@@ -225,6 +225,22 @@
     rm -rv ~/.cache/petals
     ```
 
+### Network
+
+1. **How the server uses the network? How to set up the firewall?**
+
+    The server listens to one TCP port and accepts incoming connections from other peers. Also, it makes outgoing TCP connections to arbitrary TCP ports. This includes communicating with other servers (which may use any TCP port) and downloading model weights from Hugging Face [Model Hub](https://huggingface.co/models) (which uses TCP ports 80/443).
+
+    If the server detects that your NAT/firewall doesn't allow incoming connections, it uses the libp2p's [circuit relay](https://docs.libp2p.io/concepts/nat/circuit-relay/) functionality. This means that the server opens a long-term connection to another peer, which routes requests to your server through this connection. In this case, your server will be marked as available through a `Relay` on the [health monitor](http://health.petals.ml).
+
+    Most firewalls allow all outgoing connections by default, so **usually you don't need to configure anything** to start. However, servers available through relays are slower. If this is your case, you can set up port forwarding to improve performance:
+
+    - Ensure that your Internet provider gives you a public IP address ([what's my IP?](https://www.whatsmyip.org/)). Add the `--public_ip 1.2.3.4` argument with this address.
+    - Choose a specific port for the Petals server, for example, 31330. Add the `--port 31330` argument with this port.
+    - If you use Docker, set up port forwarding for the container. Add the `-p 31330:31330` argument to the Docker command.
+    - If you have firewall or NAT, configure them to allow incoming connections to the chosen TCP port.
+    - Start the server and ensure that it has `Direct` availability on the [health monitor](http://health.petals.ml).
+
 ### Throughput
 
 1. **What does RPS mean when the server measures and reports its throughput?**
@@ -242,22 +258,6 @@
 1. **My network/GPU configuration has changed, how to reevaluate the throughput?**
 
     Add the `--throughput eval` argument. Also, if the benchmarks fail, you can use the `--throughput 100` argument to specify the value manually (in RPS).
-
-### Network
-
-1. **How the server uses the network? How to set up the firewall?**
-
-    The server listens to one TCP port and accepts incoming connections from other peers. Also, it makes outgoing TCP connections to arbitrary TCP ports. This includes communicating with other servers (which may use any TCP port) and downloading model weights from Hugging Face [Model Hub](https://huggingface.co/models) (which uses TCP ports 80/443).
-
-    If the server detects that your NAT/firewall doesn't allow incoming connections, it uses the libp2p's [circuit relay](https://docs.libp2p.io/concepts/nat/circuit-relay/) functionality. This means that the server opens a long-term connection to another peer, which routes requests to your server through this connection. In this case, your server will be marked as available through a `Relay` on the [health monitor](http://health.petals.ml).
-
-    Most firewalls allow all outgoing connections by default, so usually you don't need to configure anything to start. However, servers available through relays are slower. If this is your case, you can set up port forwarding to improve performance:
-
-    - Ensure that your Internet provider gives you a public IP address ([what's my IP?](https://www.whatsmyip.org/)). Add the `--public_ip 1.2.3.4` argument with this address.
-    - Choose a specific port for the Petals server, for example, 31330. Add the `--port 31330` argument with this port.
-    - If you use Docker, set up port forwarding for the container. Add the `-p 31330:31330` argument to the Docker command.
-    - If you have firewall or NAT, configure them to allow incoming connections to the chosen TCP port.
-    - Start the server and ensure that it has `Direct` availability on the [health monitor](http://health.petals.ml).
 
 ### Troubleshooting
 
