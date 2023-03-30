@@ -192,7 +192,7 @@
 
 1. **How many blocks fit into my GPU?**
 
-    The server chooses the default number of blocks to fill all memory of your GPU. If you want to leave some GPU memory for other tasks or you see out-of-memory errors, you can decrease the number of served blocks manually by adding the `--num_blocks N` parameter (`N` is a number).
+    The server chooses the default number of blocks to fill all memory of your GPU. If you want to leave some GPU memory for other tasks or see out-of-memory errors, you can decrease the number of served blocks manually by adding the `--num_blocks N` parameter (`N` is a number).
 
     By default, one BLOOM/BLOOMZ block takes 3 GiB of GPU memory. This includes 2.5 GiB for weights in 8-bit and 0.5 GiB for attention caches (enough for 4 users doing concurrent inference with max allowed sequence length). On top of that, you need 2-3 GiB per GPU for temporary tensors created while doing forward/backward passes.
 
