@@ -155,7 +155,7 @@
         - Windows Subsystem for Linux (WSL) [installed](https://learn.microsoft.com/en-us/windows/wsl/install)/[upgraded](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2) to version 2.
         - Docker Desktop [installed](https://docs.docker.com/desktop/install/windows-install/).
         - If you have issues, check out the [detailed report](https://gist.github.com/westonmyers/b22be8ae78975eb0fbcede4dfe5d2575) on how to run the server in WSL by [@westonmyers](https://github.com/westonmyers).
-    - In case of AMD GPU, follow [the instructions](https://github.com/bigscience-workshop/petals/wiki/Running-on-AMD-GPU) by [@bennmann](https://github.com/bennmann).
+    - In case of AMD GPU, follow these [instructions](https://github.com/bigscience-workshop/petals/wiki/Running-on-AMD-GPU) by [@bennmann](https://github.com/bennmann).
 
 1. **How to deploy the server for a long time, so that it starts automatically after reboot, I can watch its logs, etc.?**
 
