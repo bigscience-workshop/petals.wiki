@@ -25,6 +25,7 @@ Here are the instructions for making the Petals server a systemd service:
     Restart=always
     RestartSec=1
     User=user
+    Environment=CUDA_VISIBLE_DEVICES=0
     ExecStart=python -m petals.cli.run_server bigscience/bloom-petals
 
     [Install]
