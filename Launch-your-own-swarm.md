@@ -1,6 +1,6 @@
-While the public Petals swarm offers an opportunity to join your compute resources with people all over the Internet and run the model collaboratively, it is not always appropriate to use it due to [limitations](https://github.com/bigscience-workshop/petals/wiki/Security,-privacy,-and-AI-safety) related to data privacy and output correctness.
+While the public Petals swarm offers an opportunity to join your compute resources with people all over the Internet and run the model collaboratively, it is not always appropriate to use it due to [limitations](https://github.com/bigscience-workshop/petals/wiki/Security,-privacy,-and-AI-safety) related to data privacy and output correctness. Still, Petals may be useful as a convenient tool for distributed inference and fine-tuning of large language models, especially if you use geo-distributed and/or unreliable devices (e.g., spot instances).
 
-This tutorial walks you through the steps of setting up your own private (isolated) Petals swarm for inference and fine-tuning of large language models.
+This tutorial walks you through the steps of setting up your own private Petals swarm for inference and fine-tuning of large language models.
 
 ## Step 1: Prerequisites
 
@@ -95,8 +95,8 @@ Next, you can test that inference and fine-tuning work using the code from the [
 
 You can launch your own instances of the health monitor and/or chatbot interfaces following instructions in their repositories:
 
-- [Chatbot web app](http://chat.petals.ml) (including an HTTP inference endpoint): [repository](https://github.com/borzunov/chat.petals.ml)
-- [Health monitor](http://health.petals.ml): [repository](https://github.com/borzunov/health.petals.ml)
+- Chatbot web app (including an HTTP inference endpoint): [repository](https://github.com/borzunov/chat.petals.ml)
+- Health monitor: [repository](https://github.com/borzunov/health.petals.ml)
 
 Don't forget to specify your `INITIAL_PEERS` in their `config.py` files, so the instances connect to your private swarm instead of the public one.
 
