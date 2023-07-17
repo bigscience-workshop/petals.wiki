@@ -7,7 +7,7 @@ Before we begin:
 
 ## Step 1: Set up backbone peers
 
-If you plan to work with unreliable GPU machines (e.g. spot instances), it is a good practice to have a few CPU-only machines that are always online. These **bootstrap peers** can be used as `--initial_peers`, to connect new GPU servers to the existing ones. They can also [serve as relays](https://docs.libp2p.io/concepts/circuit-relay/) for GPU servers that lack open ports.
+If you plan to work with unreliable GPU machines (e.g. spot instances), it is a good practice to have a few CPU-only machines that are always online. These **bootstrap peers** can be used as `--initial_peers`, to connect new GPU servers to the existing ones. They can also [serve as libp2p relays](https://docs.libp2p.io/concepts/circuit-relay/) for GPU servers that lack open ports (e.g., because they are behind NAT and/or firewalls).
 
 If you have reliable GPU machines, you can skip this step and use these servers as initial peers, given that you provide `--host_maddrs` and `--identity_path` arguments (described below) directly to the Petals servers.
 
