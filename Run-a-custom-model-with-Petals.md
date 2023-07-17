@@ -5,7 +5,7 @@ Still, Petals supports only a predefined set of model architectures defined in t
 We recommend to do that in the following order:
 
 1. Edit `config.py` and `__init__.py`, make sure that the config is correctly loaded from a Hugging Face Hub repo.
-2. Edit `server.py`, make sure that you can run a Petals server with your model's blocks and it returns correct results for forward and backward passes (compared to a locally hosted block). You have to pay attention to the dimension order in attention caches (both keys and values), since many implementations use different dimension orders (e.g., see dimension reordering code in `src/petals/models/llama/block.py`).
+2. Edit `server.py`, make sure that you can run a Petals server with your model's blocks and it returns correct results for forward and backward passes (compared to a locally hosted block). You have to pay attention to the dimension order in attention caches (both keys and values), since many implementations use different dimension orders (e.g., see dimension reordering code in `src/petals/models/llama/block.py`). You can run the server with `--throughput eval` to try running inference and check that you have no shape errors.
 3. Edit `client.py`, copy the code of model wrappers (e.g., from the [🤗 Transformers](https://github.com/huggingface/transformers) implementation) and check that you can run a Petals client and gives correct results for inference, forward and backward passes.
 
 If you encounter any issues, don't hesitate to ask in the **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
