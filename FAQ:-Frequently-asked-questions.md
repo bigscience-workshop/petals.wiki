@@ -173,7 +173,7 @@
     Add the `--num_blocks` argument with the number of blocks smaller than the automatically chosen one:
 
     ```bash
-    python -m petals.cli.run_server bigscience/bloom-petals --num_blocks 3
+    python -m petals.cli.run_server bigscience/bloom --num_blocks 3
     ```
 
 ### Served blocks
@@ -207,7 +207,7 @@
     Still, if you'd like to **limit the disk space** the server can use, please use the `--max_disk_space` argument, for example:
 
     ```bash
-    python -m petals.cli.run_server bigscience/bloom-petals --max_disk_space 10GB
+    python -m petals.cli.run_server bigscience/bloom --max_disk_space 10GB
     ```
 
     If the cache size is already larger than this value, the server will remove the oldest records before starting, so that the disk cache fits in the limit you've specified.
@@ -255,23 +255,6 @@
     Add the `--throughput eval` argument. Also, if the benchmarks fail, you can use the `--throughput 100` argument to specify the value manually (in RPS).
 
 ### Troubleshooting
-
-1. **My server freezes before starting. One of the last lines I see is** `Loading throughput info`. **What should I do?**
-
-    We use third-party services to measure network throughput. Sometimes, they experience outages or are not available from certain hosting providers.
-
-    In this case, you can specify the typical throughput manually by adding `--throughput 100` to the server's command.
-
-1. **I get this error:** `ERROR: Your GPU does not support Int8 Matmul!`. **What should I do?**
-
-    Kill the leftover processes by running:
-
-    ```bash
-    pkill -f petals
-    pkill -f p2pd
-    ```
-
-    Then, restart the server with the `--load_in_8bit False` argument.
 
 1. **I get this error:** `torch.cuda.OutOfMemoryError: CUDA out of memory`. **What should I do?**
 
