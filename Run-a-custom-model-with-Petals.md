@@ -17,7 +17,7 @@ We recommend to do that in the following order:
 
     - Make sure that you can run a Petals server with your model's blocks.
     - Make sure the server returns correct results for forward and backward passes (the outputs are close the ones of a locally hosted block).
-    - You have to pay attention to the dimension order in attention caches (both keys and values), since many implementations use different dimension orders (e.g., see dimension reordering code in `src/petals/models/llama/block.py`).
+    - You have to pay attention to the dimension order in attention caches (both keys and values), since many implementations use different dimension orders (e.g., see dimension reordering code in [llama/block.py](https://github.com/bigscience-workshop/petals/blob/main/src/petals/models/llama/block.py#L71)).
     - Run the server with `--throughput eval` to test inference code and check that you have no shape errors.
 
 4. **Edit `model.py`:**
