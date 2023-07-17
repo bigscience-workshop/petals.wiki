@@ -70,7 +70,7 @@
     Then you can launch pytest and/or test functionality specific to your changes manually:
 
     ```bash
-    export MODEL_NAME=bloom-testing/test-bloomd-560m-main REF_NAME=bigscience/bloom-560m
+    export MODEL_NAME=bigscience/bloom-560m REF_NAME=bigscience/bloom-560m
     export INITIAL_PEERS=/ip4/127.0.0.1/tcp/31337/p2p/QmS9KwZptnVdB9FFV7uGgaTq4sEKBwcYeKZDfSpyKDUd1g
     PYTHONPATH=. pytest tests --durations=0 --durations-min=1.0 -v
     ```
