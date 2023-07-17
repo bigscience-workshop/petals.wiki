@@ -55,10 +55,10 @@
     For larger changes, you may want to test them on a real swarm. If your changes only affect the client, you are free to test them on the public swarm. If your changes affect the server, please **do not connect it to the public swarm** - if the server is broken, it may return incorrect results for other users. Instead, you can set up a small [private swarm](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm) with a test model (one GPU is usually enough for this):
 
     ```bash
-    export MODEL_NAME=bloom-testing/test-bloomd-560m-main
+    export MODEL_NAME=bigscience/bloom-560m
 
     python -m petals.cli.run_server $MODEL_NAME --block_indices 0:12 \
-      --identity tests/test.id --host_maddrs /ip4/127.0.0.1/tcp/31337 --new_swarm  &> server1.log &
+      --identity_path tests/test.id --host_maddrs /ip4/127.0.0.1/tcp/31337 --new_swarm  &> server1.log &
     sleep 5  # wait for the first server to initialize DHT
 
     python -m petals.cli.run_server $MODEL_NAME --block_indices 12:24 \
