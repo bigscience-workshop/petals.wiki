@@ -1,4 +1,4 @@
-Starting with Petals 1.2.0, you don't have to convert a new model to a special Petals-compatible format and can serve it directly from a Hugging Face hub repository.
+Starting with Petals 1.2.0, you don't have to convert a model to a special Petals-compatible format and can serve it directly from a Hugging Face hub repository (e.g., you can host smaller versions of BLOOM and LLaMA off-the-self).
 
 Still, Petals supports only a predefined set of model architectures defined in the [petals.models](https://github.com/bigscience-workshop/petals/tree/main/src/petals/models) package. If you'd like to support a new architecture, you need to copy the `src/petals/models/bloom` or `src/petals/models/llama` directory and update all files to work with your new model.
 
