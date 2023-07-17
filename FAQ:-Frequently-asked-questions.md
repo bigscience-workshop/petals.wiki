@@ -4,7 +4,7 @@
 
 1. **Why is the platform named "Petals"?**
 
-    While Petals now supports different language models, it was originally developed for the BigScience's [BLOOM](https://huggingface.co/bigscience/bloom) model. "Petals" is a metaphor for people serving different parts of the model. Together, they host the entire language model &mdash; BLOOM.
+    While Petals now supports different language models, it was originally developed for the BigScience [BLOOM](https://huggingface.co/bigscience/bloom) model. "Petals" was a metaphor for people serving different parts of the model (together, they host the entire model &mdash; BLOOM).
 
 1. **Where can I find a more detailed description of how Petals works?**
 
