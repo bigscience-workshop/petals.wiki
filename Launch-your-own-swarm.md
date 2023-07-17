@@ -6,20 +6,18 @@ This tutorial walks you through the steps of setting up your own private Petals 
 
 Before we begin:
 
-- Make sure you are familiar with fundamentals of Petals (e.g., the ["Getting started"](https://github.com/bigscience-workshop/petals#check-out-tutorials-examples-and-more) tutorial).
+1. Make sure Petals supports the architecture of your model (i.e., you can already host in a public swarm). If this is not the case, you'd need to add support for a new architecture manually &mdash; follow the ["Run a custom model"](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-Petals) tutorial first.
 
-- Make sure you have enough GPU memory in total to host the entire model. As a rough estimate, you need ~1.1 GiB per 1 billion of parameters for the model in 8-bit precision (`--quant_type int8`, default for BLOOM) and ~0.7 GiB per 1 billion of parameters for the model in 4-bit precision (`--quant_type nf4`, default for LLaMA).
+2. Make sure you have enough GPU memory in total to host the entire model. As a rough estimate, you need ~1.1 GiB per 1 billion of parameters for the model in 8-bit precision (`--quant_type int8`, default for BLOOM) and ~0.7 GiB per 1 billion of parameters for the model in 4-bit precision (`--quant_type nf4`, default for LLaMA).
 
     - This means that you need ~50 GiB for LLaMA-65B and ~200 GiB for BLOOM-176B. If this is too much, consider hosting smaller models like LLaMA-30B or [BLOOM-7.1B](https://huggingface.co/bigscience/bloom-7b1).
-    - You may need 10-20% more memory due to extra memory used for inference attention caches and backward passes, as well as due to inefficient block layout in case of small GPUs (e.g., one 6 GiB GPU may host only one 4 GiB BLOOM block, leaving 2 GiB unused).
+    - You may need more memory due to extra memory used for inference attention caches and backward passes, as well as due to inefficient block layout in case of small GPUs (e.g., one 6 GiB GPU may host only one 4 GiB BLOOM block, leaving 2 GiB unused).
     - Tips for improving block layout and reducing memory usage:
 
         - You can reduce `--attn_cache_tokens 8192` (default) to fit more blocks into one machine at the cost of supporting less concurrent inference sessions (one session may use 512 - 2048 tokens).
         - You can use `--quant_type nf4` for all models at the risk of reducing the model's quality. You can check if it's critical by running quality benchmarks on relevant tasks.
 
-- Make sure Petals supports the architecture of your model (i.e., you can already host in a public swarm). If this is not the case, you'd need to add support for a new architecture manually &mdash; follow the ["Run a custom model"](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-Petals) tutorial first.
-
-- If something does not work for you, don't hesitate to reach us out in the **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
+3. If something does not work for you, don't hesitate to reach us out in the **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
 
 ## Step 2: Set up backbone peers
 
