@@ -6,7 +6,7 @@ We recommend to do that in the following order:
 
 1. **Prerequisites:**
 
-    - Ensure that model weights are available on Hugging Face Hub (if necessary, you can use a private repo and the `use_auth_token` argument in both Petlas client and server).
+    - Ensure that model weights are available on Hugging Face Hub (if necessary, you can use a private repo and the `use_auth_token` argument in both Petals client and server).
     - Ensure that you have a small version of the model, so you can compare the Petals outputs to the outputs of a model running locally on your GPU.
 
 2. **Edit `config.py` and `__init__.py`:**
