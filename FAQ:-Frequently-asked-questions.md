@@ -126,7 +126,7 @@
 
     - You can run the server on any machine with a GPU and 8+ GB GPU memory.
        - CPU-only servers are not recommended. They are slow and supported mostly for testing purposes.
-    - To run the server natively or in an [Anaconda](https://www.anaconda.com/) env, you need Linux, CUDA 11.x, and Python 3.8+.
+    - To run the server natively or in an [Anaconda](https://www.anaconda.com/) env, you need Linux, CUDA 11.x or 12.0, and Python 3.8+.
     - To run the server in [Docker](https://www.docker.com/), you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
     - In case of Windows, you'd need:
         - NVIDIA GPU (Pascal micro-architecture or newer) with driver version >= 495 installed.
