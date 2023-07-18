@@ -87,7 +87,7 @@
 
     - The client works on both CPU-only and GPU-enabled machines. During inference, only a small part of computations are done locally, so GPU is only a bit faster than GPU. During fine-tuning, you may need a GPU for decent performance depending on your loss and optimizer.
     - See CPU/GPU memory requirements [here](https://github.com/petals-infra/chat.petals.ml#backends-system-requirements).
-    - Petals requires Linux and Python 3.7+. If you use macOS or Windows, you can run code using Petals inside our Docker image.
+    - Petals requires Linux and Python 3.8+. If you use macOS or Windows, you can run code using Petals inside our Docker image.
 
 1. **How the client uses the network? Do I need to configure the firewall?**
 
@@ -126,7 +126,7 @@
 
     - You can run the server on any machine with a GPU and 8+ GB GPU memory.
        - CPU-only servers are not recommended. They are slow and supported mostly for testing purposes.
-    - To run the server natively or in an [Anaconda](https://www.anaconda.com/) env, you need Linux, CUDA 11.x, and Python 3.7+.
+    - To run the server natively or in an [Anaconda](https://www.anaconda.com/) env, you need Linux, CUDA 11.x, and Python 3.8+.
     - To run the server in [Docker](https://www.docker.com/), you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
     - In case of Windows, you'd need:
         - NVIDIA GPU (Pascal micro-architecture or newer) with driver version >= 495 installed.
