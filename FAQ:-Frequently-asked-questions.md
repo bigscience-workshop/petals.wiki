@@ -85,7 +85,7 @@
 
 1. **What are the minimal requirements for running a client?**
 
-    - The client works on both CPU-only and GPU-enabled machines. During inference, only a small part of computations are done locally, so GPU is only a bit faster than GPU. During fine-tuning, you may need a GPU for decent performance depending on your loss and optimizer.
+    - The client works on both CPU-only and GPU-enabled machines. During inference, only a small part of computations are done locally, so GPU is only a bit faster than CPU. During fine-tuning, you may need a GPU for decent performance depending on your loss and optimizer.
     - See CPU/GPU memory requirements [here](https://github.com/petals-infra/chat.petals.ml#backends-system-requirements).
     - Petals requires Linux and Python 3.8+. If you use macOS or Windows, you can run code using Petals inside our Docker image.
 
