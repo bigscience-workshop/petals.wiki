@@ -29,6 +29,6 @@ We recommend to do that in the following order:
 5. (optional) **Share your code by making a pull request to Petals:**
 
     - We'll review your pull request and may add it to the repo if the model is worth to be maintained by our team.
-    - If appropriate, we may add it to [health.petals.ml](http://health.petals.ml) and [chat.petals.ml](http://chat.petals.ml) services.
+    - If appropriate, we may add it to [health.petals.ml](https://health.petals.dev) and [chat.petals.dev](https://chat.petals.dev) services.
 
 If you encounter any issues, don't hesitate to ask in the **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
