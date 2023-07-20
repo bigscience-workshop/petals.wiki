@@ -232,7 +232,7 @@ If you'd like to use a private swarm due data privacy/correctness concerns, plea
 
     The server listens to one TCP port and accepts incoming connections from other peers. Also, it makes outgoing TCP connections to arbitrary TCP ports. This includes communicating with other servers (which may use any TCP port) and downloading model weights from Hugging Face [Model Hub](https://huggingface.co/models) (which uses TCP ports 80/443).
 
-    If the server detects that your NAT/firewall doesn't allow incoming connections, it uses the libp2p's [circuit relay](https://docs.libp2p.io/concepts/nat/circuit-relay/) functionality. This means that the server opens a long-term connection to another peer, which routes requests to your server through this connection. In this case, your server will be marked as available through a `Relay` on the [health monitor](http://health.petals.ml).
+    If the server detects that your NAT/firewall doesn't allow incoming connections, it uses the libp2p's [circuit relay](https://docs.libp2p.io/concepts/nat/circuit-relay/) functionality. This means that the server opens a long-term connection to another peer, which routes requests to your server through this connection. In this case, your server will be marked as available through a `Relay` on the [health monitor](https://health.petals.dev).
 
     Most firewalls allow all outgoing connections by default, so **usually you don't need to configure anything** to start. However, servers available through relays are slower. If this is your case, you can set up port forwarding to improve performance:
 
@@ -240,7 +240,7 @@ If you'd like to use a private swarm due data privacy/correctness concerns, plea
     - Choose a specific port for the Petals server, for example, 31330. Add the `--port 31330` argument with this port.
     - If you use Docker, set up port forwarding for the container. Add the `-p 31330:31330` argument to the Docker command.
     - If you have firewall or NAT, configure them to allow incoming connections to the chosen TCP port.
-    - Start the server and ensure that it has `Direct` availability on the [health monitor](http://health.petals.ml).
+    - Start the server and ensure that it has `Direct` availability on the [health monitor](https://health.petals.dev).
 
 ### Throughput
 
@@ -254,7 +254,7 @@ If you'd like to use a private swarm due data privacy/correctness concerns, plea
 
     The throughput is mostly relevant for the **fine-tuning performance**, since network and compute throughput are main bottlenecks in this case. In contrast, inference requests are small and fast to process, so the throughput does not affect performance much and the client-server latency becomes the main bottleneck (unless you generate many sequences in parallel or process a long prefix before generating new tokens).
 
-    Since the overall swarm throughput is the minimum of throughputs among all model blocks, we use the throughput values to evenly assign blocks to servers. You can watch the current assignment along with the overall swarm state on the [health monitor](http://health.petals.ml).
+    Since the overall swarm throughput is the minimum of throughputs among all model blocks, we use the throughput values to evenly assign blocks to servers. You can watch the current assignment along with the overall swarm state on the [health monitor](https://health.petals.dev).
 
 1. **My network/GPU configuration has changed, how to reevaluate the throughput?**
 
