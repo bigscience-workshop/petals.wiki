@@ -262,6 +262,10 @@ If you'd like to use a private swarm due data privacy/correctness concerns, plea
 
 ### Troubleshooting
 
+1. **I get this error:** `hivemind.dht.protocol.ValidationError: local time must be within 3 seconds  of others` **on WSL. What should I do?**
+
+    Petals needs time on all nodes to be synchronized. Please set the date using an NTP server: `ntpdate pool.ntp.org`
+
 1. **I get this error:** `torch.cuda.OutOfMemoryError: CUDA out of memory`. **What should I do?**
 
     If you use an Anaconda env, run this before starting the server:
