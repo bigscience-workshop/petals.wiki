@@ -62,13 +62,17 @@ Petals will use NAT traversal via relays by default, but you can make it availab
     netsh interface portproxy add v4tov4 listenport=31330 listenaddress=0.0.0.0 connectport=31330 connectaddress=172.X.X.X
     ```
 
-3. Set up your firewall (e.g., Windows Defender) to allow traffic from the outside world to the port 31330.
+3. Set up your firewall (e.g., Windows Defender) to allow traffic from the outside world to the port 31330/tcp.
+
+4. If you have a router, set it up to allow connections from the outside world (port 31330/tcp) to your computer (port 31330/tcp).
 
 4. Run the Petals server with the parameter `--port 31330`:
 
     ```bash
     python -m petals.cli.run_server enoch/llama-65b-hf --adapters timdettmers/guanaco-65b --port 31330
     ```
+
+5. Ensure that the server prints `This server is available directly` (not `via relays`) after startup.
 
 ## Troubleshooting
 
