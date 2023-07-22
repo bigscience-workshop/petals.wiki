@@ -47,8 +47,6 @@ Petals doesn't support Windows natively at the moment - you have to use WSL and/
 
 ## Troubleshooting
 
-### Troubleshooting
-
 1. **I get this error:** `hivemind.dht.protocol.ValidationError: local time must be within 3 seconds  of others` **on WSL. What should I do?**
 
     Petals needs clocks on all nodes to be synchronized. Please set the date using an [NTP server](https://en.wikipedia.org/wiki/Network_Time_Protocol): `ntpdate pool.ntp.org`
