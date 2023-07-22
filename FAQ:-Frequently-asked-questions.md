@@ -131,7 +131,6 @@
     - In case of Windows, you'd need:
         - NVIDIA GPU (Pascal micro-architecture or newer) with driver version >= 495 installed.
         - Windows Subsystem for Linux (WSL) [installed](https://learn.microsoft.com/en-us/windows/wsl/install)/[upgraded](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2) to version 2.
-        - Docker Desktop [installed](https://docs.docker.com/desktop/install/windows-install/).
         - If you have issues, check out the ["Troubleshooting" section](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions#troubleshooting) and the [detailed report](https://gist.github.com/westonmyers/b22be8ae78975eb0fbcede4dfe5d2575) on how to run the server in WSL by [@westonmyers](https://github.com/westonmyers).
     - In case of AMD GPU, follow these [instructions](https://github.com/bigscience-workshop/petals/wiki/Running-on-AMD-GPU) by [@bennmann](https://github.com/bennmann).
 
