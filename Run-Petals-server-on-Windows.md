@@ -49,7 +49,7 @@ Petals doesn't support Windows natively at the moment - you have to use WSL and/
 
 ## Making a server directly available
 
-Petals will use NAT traversal via relays by default, but you can make it available directly if your computer has a **public IP address.** We recommend doing it if possible, since it allows other peers to connect to your server significantly faster.
+Petals will use NAT traversal via relays by default, but you can make it available directly if your computer has a **public IP address.** We recommend doing it when possible, since this allows other peers to connect to your server significantly faster.
 
 1. In WSL, find out the IP address of your WSL container (`172.X.X.X`):
 
