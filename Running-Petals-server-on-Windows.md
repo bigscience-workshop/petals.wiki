@@ -29,7 +29,7 @@ Petals doesn't support Windows natively at the moment - you have to use WSL and/
 
 5. Run the Petals server:
 
-    ```
+    ```bash
     python -m petals.cli.run_server enoch/llama-65b-hf --adapters timdettmers/guanaco-65b
     ```
 
@@ -37,7 +37,7 @@ Petals doesn't support Windows natively at the moment - you have to use WSL and/
 
     If you want to share multiple GPUs, you should run a Petals server for each. Open a separate WSL console for each, then run this in the first console:
 
-    ```
+    ```bash
     CUDA_VISIBLE_DEVICES=0 python -m petals.cli.run_server enoch/llama-65b-hf --adapters timdettmers/guanaco-65b
     ```
 
@@ -66,7 +66,7 @@ Petals will use NAT traversal via relays by default, but you can make it availab
 
 4. Run the Petals server with the parameter `--port 31330`:
 
-    ```
+    ```bash
     python -m petals.cli.run_server enoch/llama-65b-hf --adapters timdettmers/guanaco-65b --port 31330
     ```
 
