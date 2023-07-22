@@ -45,6 +45,31 @@ Petals doesn't support Windows natively at the moment - you have to use WSL and/
 
 8. Once all blocks are loaded, check that your server is available on https://health.petals.dev/
 
+## Making a server directly available
+
+Petals will use NAT traversal via relays by default, but you can make it available directly if your computer has a **public IP address.**
+
+1. In WSL, find out the IP address of your WSL container (`172.X.X.X`):
+
+    ```bash
+    sudo apt install net-tools
+    ifconfig
+    ```
+
+2. Allow traffic to be routed into the WSL container (replace `172.X.X.X` with your actual IP):
+
+    ```cmd
+    netsh interface portproxy add v4tov4 listenport=31330 listenaddress=0.0.0.0 connectport=31330 connectaddress=172.X.X.X
+    ```
+
+3. Set up your firewall (e.g., Windows Defender) to allow traffic from the outside world to the port 31330.
+
+4. Run the Petals server with the parameter `--port 31330`:
+
+    ```
+    python -m petals.cli.run_server enoch/llama-65b-hf --adapters timdettmers/guanaco-65b --port 31330
+    ```
+
 ## Troubleshooting
 
 1. **I get this error:** `hivemind.dht.protocol.ValidationError: local time must be within 3 seconds  of others` **on WSL. What should I do?**
