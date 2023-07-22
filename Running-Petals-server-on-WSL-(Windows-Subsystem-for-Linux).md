@@ -46,3 +46,23 @@ Petals doesn't support Windows natively at the moment - you have to use WSL and/
 8. Once all blocks are loaded, check that your server is available on https://health.petals.dev/
 
 ## Troubleshooting
+
+### Troubleshooting
+
+1. **I get this error:** `hivemind.dht.protocol.ValidationError: local time must be within 3 seconds  of others` **on WSL. What should I do?**
+
+    Petals needs clocks on all nodes to be synchronized. Please set the date using an [NTP server](https://en.wikipedia.org/wiki/Network_Time_Protocol): `ntpdate pool.ntp.org`
+
+1. **I get this error:** `torch.cuda.OutOfMemoryError: CUDA out of memory`. **What should I do?**
+
+    If you use an Anaconda env, run this before starting the server:
+
+    ```bash
+    export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128
+    ```
+
+    If you use Docker, add this argument after `--rm` in the Docker command:
+
+    ```bash
+    -e "PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128"
+    ```
