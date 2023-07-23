@@ -142,7 +142,7 @@
 
 1. **How can I run Petals on Runpod?**
 
-    We have created a [Runpod template]((https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8)) to easily create a pod with the Petals server hosting LLaMA-65B with Guanaco adapters. Here's a step-by-step instruction:
+    We made a [Runpod template]((https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8)) to easily create a pod with a Petals server hosting LLaMA-65B with Guanaco adapters. Here's a step-by-step instruction:
 
     - Create a Runpod account.
     - Clink on the [link](https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8)
