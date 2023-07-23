@@ -142,12 +142,12 @@
 
 1. **How can I run Petals on Runpod?**
 
-    We made a [Runpod template]((https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8) to easily create a pod with a Petals server hosting LLaMA-65B with Guanaco adapters. Here's a step-by-step instruction:
+    We made a [Runpod template](https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8) to easily create a pod with a Petals server hosting LLaMA-65B with Guanaco adapters. Here's a step-by-step instruction:
 
-    1. Create a [Runpod](https://www.runpod.io/) account.
-    2. Open our [template](https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8)
-    3. Specify GPU you want to use.
-    4. Click "Continue", then "Deploy".
+    - Create a [Runpod](https://www.runpod.io/) account.
+    - Open our [template](https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8)
+    - Specify GPU you want to use.
+    - Click "Continue", then "Deploy".
 
     To change the model, click "Customize Deployment" and change `enoch/llama-65b-hf` to your model name. If you want to add more adapters, please add them to the `--adapters` argument.
 
