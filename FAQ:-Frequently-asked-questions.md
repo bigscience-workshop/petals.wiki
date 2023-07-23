@@ -149,9 +149,7 @@
     - Specify GPU you want to use.
     - Click "Continue", then "Deploy".
 
-    To change the model, click "Customize Deployment" and change `enoch/llama-65b-hf` to your model name. If you want to add more adapters, please add them to the `--adapters` argument.
-
-    If you'd like to use a private swarm due data privacy/correctness concerns, please follow the ["Launch your own swarm"](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm) tutorial.
+    To change the model, click "Customize Deployment" and change `enoch/llama-65b-hf` to your model name. If you want to add more adapters, please add them to the `--adapters` argument. If you'd like to use a private swarm due data privacy/correctness concerns, please follow the ["Launch your own swarm"](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm) tutorial.
 
 ### Managing GPUs
 
