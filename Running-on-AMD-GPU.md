@@ -33,7 +33,7 @@ this entailed
          (I'm not at all sure it did this one correctly, far from a python expert here -
          the assert in this block claims hidden_states.ndim does not exist...)
 
-- run petals using: 
+- run petals using:
   python -m petals.cli.run_server enoch/llama-65b-hf --adapters timdettmers/guanaco-65b --quant_type int8
 
 It seems to be working here.
