@@ -1,4 +1,4 @@
-**Contributed by:** [Ed Tomlinson @edt-xx]
+**Contributed by:** [@edt-xx](https://github.com/edt-xx)
 
 AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
 
