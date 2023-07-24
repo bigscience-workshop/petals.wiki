@@ -22,9 +22,9 @@ this entailed commenting out if blocks (search for from petals.utils.peft import
        - search for from petals.utils.peft import and comment out the if containing the import
 
     - lib/python3.11/site-packages/petals/server/backend.py
-        - remove the import and assignment near the start of the file
-        - comment out the calls for peft in def forward & def backward
-        - comment out any references to the alias cache_tensors in def inference_mode (I'm not at all sure it did this once correctly, far from a python expert here - the assert in this block claims hidden_states.ndim does not exist...)
+       - remove the import and assignment near the start of the file
+       - comment out the calls for peft in def forward & def backward
+       - comment out any references to the alias cache_tensors in def inference_mode (I'm not at all sure it did this once correctly, far from a python expert here - the assert in this block claims hidden_states.ndim does not exist...)
 
 - run petals using: python -m petals.cli.run_server enoch/llama-65b-hf --adapters timdettmers/guanaco-65b --quant_type int8
 
