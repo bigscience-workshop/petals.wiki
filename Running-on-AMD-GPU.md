@@ -13,17 +13,15 @@ AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
 
 bitsandbytes 0.37 doesn't support 4-bit quantization (default for Llama in Petals), so you will have to use --quant_type int8. You also need to edit Petals code to drop anything related to PEFT adapter support (HF PEFT library requires a newer bitsandbytes). This is fine since the only adapter hosted right now is Guanaco, we don't have any popular adapters for Llama 2 yet. The code should work after that.  
 
-this entailed commenting out if blocks in
+this entailed commenting out if blocks (search for from petals.utils.peft import and comment out the if containing the import)
 
     - lib/python3.11/site-packages/petals/server/server.py
     - lib/python3.11/site-packages/petals/utils/convert_block.py
-    - (search for from petals.utils.peft import and comment out the if containing the import)
 
-and changing
+and changing lib/python3.11/site-packages/petals/server/backend.py
 
-    - lib/python3.11/site-packages/petals/server/backend.py
-    - (remove the import and assignment near the start of the file, 
-    - commenting out the calls in def forward & def backward
+    - remove the import and assignment near the start of the file
+    - commenting out the calls for peft in def forward & def backward
     - commenting out any references to the alias cache_tensors in def inference_mode (I'm not at all sure it did this once correctly, far from a python expert here - the assert in this block claims hidden_states.ndim does not exist...)
 
 - run petals using: python -m petals.cli.run_server enoch/llama-65b-hf --adapters timdettmers/guanaco-65b --quant_type int8
