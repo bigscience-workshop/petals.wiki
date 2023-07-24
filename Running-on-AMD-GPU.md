@@ -5,7 +5,7 @@ AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
 - used the mesa-clover and mesa-rusticl opencl variants 
 - add HSA_OVERRIDE_GFX_VERSION=10.3.0 to your environment
 - followed the arch GPGPU wiki article to install rocm.  See: https://wiki.archlinux.org/title/GPGPU
-- create and activate a venv for petals using python 3.11: python -m venv <yourvenvpath>; cd <yourvenvpath>; source bin/activate
+- create and activate a venv for petals using python 3.11: python -m venv \<yourvenvpath\>; cd \<yourvenvpath\>; source bin/activate
 - in the venv installed pytorch, nightly version, with the command generated on by the website: https://pytorch.org/get-started/locally/
 - install petals: pip3 install --upgrade petals
 - uninstall the bitandbytes module
