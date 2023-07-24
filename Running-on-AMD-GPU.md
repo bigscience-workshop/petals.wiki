@@ -7,7 +7,7 @@ AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
 - created a venv for petals using python 3.11
 - in the venv installed pytorch, nightly version, with the command generated on by the website: https://pytorch.org/get-started/locally/
 - uninstalled the bitandbytes module
-- followed the instructions at the end of the following issue to rebuild verion 37 of bitandbytes for rocm
+- followed the instructions at the end of the following issue to rebuild version 37 of bitandbytes for rocm
   https://github.com/TimDettmers/bitsandbytes/issues/47 skipping the changes to the ops.chu file
 - As per Alexander B's instructions on discord
 
