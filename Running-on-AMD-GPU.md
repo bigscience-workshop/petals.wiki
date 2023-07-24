@@ -7,7 +7,7 @@ AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
 - followed the arch GPGPU wiki article to install rocm.  See: https://wiki.archlinux.org/title/GPGPU
 - created a venv for petals using python 3.11
 - in the venv installed pytorch, nightly version, with the command generated on by the website: https://pytorch.org/get-started/locally/
-- install petals 
+- install petals: pip3 install --upgrade petals
 - uninstall the bitandbytes module
 - followed the instructions at the end of bitandbytes issue #47 to build and install version 37 of bitandbytes for rocm
   https://github.com/TimDettmers/bitsandbytes/issues/47 skipping the changes to the ops.chu file
