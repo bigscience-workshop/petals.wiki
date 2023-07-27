@@ -1,0 +1,1 @@
+- [Decentralized Deep Learning - presentation at BOINC workshop](https://www.youtube.com/watch?v=pSgdmpjf3dw)  by Max Ryabinin, March 2023. (24 min. video)
