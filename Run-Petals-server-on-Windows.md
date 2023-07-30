@@ -41,7 +41,7 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
     python -m petals.cli.run_server meta-llama/Llama-2-70b-chat-hf --token YOUR_TOKEN_HERE
     ```
 
-    **Want to share multiple GPUs?** In this case, you'd need to run a separate Petals server for each GPU. Open a separate WSL console for each GPU, then run this in the first console:
+    💪 **Want to share multiple GPUs?** In this case, you'd need to run a separate Petals server for each GPU. Open a separate WSL console for each GPU, then run this in the first console:
 
     ```bash
     CUDA_VISIBLE_DEVICES=0 python -m petals.cli.run_server stabilityai/StableBeluga2 --torch_dtype float16
