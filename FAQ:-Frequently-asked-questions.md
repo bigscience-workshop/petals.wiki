@@ -134,6 +134,10 @@
         - If you have issues, check out the ["Troubleshooting" section](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions#troubleshooting) and the [detailed report](https://gist.github.com/westonmyers/b22be8ae78975eb0fbcede4dfe5d2575) on how to run the server in WSL by [@westonmyers](https://github.com/westonmyers).
     - In case of AMD GPU, follow these [instructions](https://github.com/bigscience-workshop/petals/wiki/Running-on-AMD-GPU) by [@bennmann](https://github.com/bennmann).
 
+1. **Can I contribute using a CPU-only server or a mobile phone?**
+
+    No, these devices are too weak compared to desktop GPUs and can't make reasonable contributions at the moment.
+
 1. **How to deploy the server for a long time, so that it starts automatically after reboot, I can watch its logs, etc.?**
 
     On Linux, the easiest way to do this is to make Petals a [systemd](https://en.wikipedia.org/wiki/Systemd) service. See how to do that [here](https://github.com/bigscience-workshop/petals/wiki/Making-the-server-a-systemd-service).
