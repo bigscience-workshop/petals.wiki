@@ -35,7 +35,9 @@ this entailed
 
 - run petals using:
 
-  python -m petals.cli.run_server enoch/llama-65b-hf --adapters timdettmers/guanaco-65b --quant_type int8
+    ```bash
+    python -m petals.cli.run_server stabilityai/StableBeluga2 --torch_dtype float16 --quant_type int8
+    ```
 
 It seems to be working here.
 
