@@ -1,3 +1,5 @@
+## Petals 2.0.x, July 2023
+
 **Contributed by:** [@edt-xx](https://github.com/edt-xx)
 
 AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
@@ -40,6 +42,8 @@ AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
     ```
 
 It seems to be working here.
+
+## Petals 1.0.x, April 2023
 
 **Contributed by:** [@bennmann](https://github.com/bennmann)
 
