@@ -16,7 +16,7 @@ AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
 - uninstall the bitandbytes module
 - follow the instructions at the end of bitandbytes issue #47 to build and install version 37 of bitandbytes for rocm
   https://github.com/TimDettmers/bitsandbytes/issues/47 skip the changes to the ops.chu file
-- As per @borzunov's instructions on discord
+- As per [@borzunov](https://github.com/borzunov)'s instructions on discord
 
     > bitsandbytes 0.37 doesn't support 4-bit quantization (default for Llama in Petals), so you will have to use --quant_type int8. You also need to edit Petals code to drop anything related to PEFT adapter support (HF PEFT library requires a newer bitsandbytes). This is fine since the only adapter hosted right now is Guanaco, we don't have any popular adapters for Llama 2 yet. The code should work after that.  
 
