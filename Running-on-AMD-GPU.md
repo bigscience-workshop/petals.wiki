@@ -18,7 +18,7 @@ AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
     pip install git+https://github.com/bigscience-workshop/petals@amd-gpus
     ```
 
-    This branch uses an older version of `bitsandbytes` [patched](https://github.com/TimDettmers/bitsandbytes/issues/47#issuecomment-1598962222) to have AMD GPU support (developed by [@brontoc](https://github.com/broncotc) and [Titaniumtown](https://github.com/Titaniumtown)). This means that you won't be able to use the 4-bit qunatization (`--quant_type nf4`) and LoRA adapters (the `--adapters` argument), but the other features will work fine (including 8-bit quantization, default in this branch).
+    > This [branch](https://github.com/bigscience-workshop/petals/pull/436) uses an older version of `bitsandbytes` [patched](https://github.com/TimDettmers/bitsandbytes/issues/47#issuecomment-1598962222) to have AMD GPU support (developed by [@brontoc](https://github.com/broncotc) and [Titaniumtown](https://github.com/Titaniumtown)). This means that you won't be able to use the 4-bit qunatization (`--quant_type nf4`) and LoRA adapters (the `--adapters` argument). The server will use 8-bit quantization for all models by default.
 
 - run petals using:
 
