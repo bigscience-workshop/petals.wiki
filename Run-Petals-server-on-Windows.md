@@ -84,7 +84,25 @@ Petals will use NAT traversal via relays by default, but you can make it availab
 
 1. **I get this error:** `hivemind.dht.protocol.ValidationError: local time must be within 3 seconds  of others` **on WSL. What should I do?**
 
-    Petals needs clocks on all nodes to be synchronized. Please set the date using an [NTP server](https://en.wikipedia.org/wiki/Network_Time_Protocol): `ntpdate pool.ntp.org`
+    Petals needs clocks on all nodes to be synchronized. Please set the date using an [NTP server](https://en.wikipedia.org/wiki/Network_Time_Protocol):
+
+    ```bash
+    sudo apt install ntpdate
+    sudo ntpdate pool.ntp.org
+    ```
+
+1. **The server starts loading blocks and then prints:** `Killed`. **What should I do?**
+
+    This happens since Windows doesn't allocate much RAM to WSL by default, so the server gets OOM-killed.
+
+    To increase the memory limit, go to `C:/Users/username` and create the `.wslconfig` with this contents:
+
+    ```ini
+    [wsl2]
+    memory=12GB
+    ```
+
+    Then reboot WSL (run `sudo reboot` in the WSL console) and it should work fine.
 
 1. **I get this error:** `torch.cuda.OutOfMemoryError: CUDA out of memory`. **What should I do?**
 
