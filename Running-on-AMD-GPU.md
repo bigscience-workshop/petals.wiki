@@ -12,33 +12,18 @@ AMD 6600 XT tested July 24th, 2023 on Arch Linux with Rocm 5.6.0, mesa 22.1.4
    - cd \<yourvenvpath\>
    - source bin/activate
 - in the venv install pytorch, nightly version, with the command generated on by the website: https://pytorch.org/get-started/locally/
-- install petals: pip3 install --upgrade petals
-- uninstall the bitandbytes module
-- follow the instructions at the end of bitandbytes issue #47 to build and install version 37 of bitandbytes for rocm
-  https://github.com/TimDettmers/bitsandbytes/issues/47 skip the changes to the ops.chu file
-- As per [@borzunov](https://github.com/borzunov)'s instructions on discord
+- install the Petals version with AMD GPU support:
 
-    > bitsandbytes 0.37 doesn't support 4-bit quantization (default for Llama in Petals), so you will have to use --quant_type int8. You also need to edit Petals code to drop anything related to PEFT adapter support (HF PEFT library requires a newer bitsandbytes). This is fine since the only adapter hosted right now is Guanaco, we don't have any popular adapters for Llama 2 yet. The code should work after that.  
+    ```bash
+    pip install git+https://github.com/bigscience-workshop/petals@amd-gpus
+    ```
 
-    This entailed:
-
-    - lib/python3.11/site-packages/petals/server/server.py
-       - search for from petals.utils.peft import and comment out the if containing the import
-
-    - lib/python3.11/site-packages/petals/utils/convert_block.py
-       - search for from petals.utils.peft import and comment out the if containing the import
-
-    - lib/python3.11/site-packages/petals/server/backend.py
-       - remove the import and assignment near the start of the file
-       - comment out the calls for peft in def forward & def backward
-       - comment out any references to the alias cache_tensors in def inference_mode 
-         (I'm not at all sure it did this one correctly, far from a python expert here -
-         the assert in this block claims hidden_states.ndim does not exist...)
+    This branch uses an older version of `bitsandbytes` [patched](https://github.com/TimDettmers/bitsandbytes/issues/47#issuecomment-1598962222) to have AMD GPU support (developed by [@brontoc](https://github.com/broncotc) and [Titaniumtown](https://github.com/Titaniumtown)). This means that you won't be able to use the 4-bit qunatization (`--quant_type nf4`) and LoRA adapters (the `--adapters` argument), but the other features will work fine (including 8-bit quantization, default in this branch).
 
 - run petals using:
 
     ```bash
-    python -m petals.cli.run_server stabilityai/StableBeluga2 --torch_dtype float16 --quant_type int8
+    python -m petals.cli.run_server stabilityai/StableBeluga2 --torch_dtype float16
     ```
 
 It seems to be working here.
