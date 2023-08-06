@@ -8,7 +8,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 🦙 **Support for LLaMA 2 and Stable Beluga.** Our public swarm now hosts Stable Beluga 2, LLaMA 2 (70B, 70B-Chat) and LLaMA-65B — one of the strongest open source models available today:
 
-- You can try these models in our 💬 **[chatbot web app](https://chat.petals.dev)** or in the 🚀 **[Colab tutorial](https://colab.research.google.com/drive/1uCphNY7gfAUkdDrTx21dZZwCOUDCMPw8?usp=sharing)**. The single-batch inference speed reaches **5-6 tokens/sec**. Fine-tuning is supported too - here is our 🏋️ **[prompt-tuning tutorial](https://colab.research.google.com/github/bigscience-workshop/petals/blob/main/examples/prompt-tuning-sst2.ipynb)** for LLaMA.
+- You can try these models in our 💬 **[chatbot web app](https://chat.petals.dev)** or in the 🚀 **[Colab tutorial](https://colab.research.google.com/drive/1uCphNY7gfAUkdDrTx21dZZwCOUDCMPw8?usp=sharing)**. The single-batch inference speed reaches **5-6 tokens/sec**. Fine-tuning is supported too - here is the 🏋️ **[prompt-tuning tutorial](https://colab.research.google.com/github/bigscience-workshop/petals/blob/main/examples/prompt-tuning-sst2.ipynb)** for LLaMA.
 
 - The models and servers hosting them are shown in our 🖥️ **[swarm monitor](https://health.petals.dev)** — we can show your name or a social media link there if you join! You can also host any other LLaMA-based models from 🤗 [Model Hub](https://huggingface.co/models) out of the box (no conversions needed).
 
