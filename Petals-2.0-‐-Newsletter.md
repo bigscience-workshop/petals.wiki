@@ -2,7 +2,7 @@ Hi everyone,
 
 We're excited to announce **Petals 2.0** — our largest release to date!
 
-As a reminder, Petals is "BitTorrent for LLMs" — it allows you to run largest open LLMs available right from your desktop computer or Google Colab by joining forces with other people, all hosting different parts of the model.
+As a reminder, Petals is "BitTorrent for LLMs" — it allows you to run largest open LLMs available right from your desktop computer or Google Colab by joining forces with other people like you, all hosting different parts of the model on their GPUs.
 
 ## What's new?
 
