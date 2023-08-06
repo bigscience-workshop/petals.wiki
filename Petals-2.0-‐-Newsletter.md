@@ -16,7 +16,7 @@ As a reminder, Petals is "BitTorrent for LLMs" — it allows you to run largest 
 
 🗜️ **4-bit quantization.** We integrated efficient 4-bit quantization from the recent [QLoRA](https://arxiv.org/abs/2305.14314) paper. This allows to use ~40% less GPU memory (thus, **~40% less servers**) to fit all model blocks and have **~2x speedup** for token-by-token inference compared to 8-bit we used before, with only a small quality loss.
 
-🛣️ **Shortest-path routing for inference.** Now, Petals clients build an actual graph with all client-server and server-server latencies and compute times, then look for the fastest path - this makes the system fast even when servers are spread across different continents. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the closest servers.
+🛣️ **Shortest-path routing for inference.** Now, Petals clients build an actual graph with all client-server and server-server latencies and compute times, then look for the fastest path - this makes the system fast even when servers are spread across different continents. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the servers.
 
 🛣️ **Inference of longer sequences.** You can now inference sequences of up to 8192 tokens using Llama 2 or Stable Beluga 2, thanks to multi-query attention reducing GPU memory usage.
 
