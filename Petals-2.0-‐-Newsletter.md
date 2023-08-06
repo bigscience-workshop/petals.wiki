@@ -12,13 +12,11 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 - The models and servers hosting them are shown in our 🖥️ **[swarm monitor](https://health.petals.dev)** — we can show your name or a social media link there if you join! You can also host any other LLaMA-based models from 🤗 [Model Hub](https://huggingface.co/models) out of the box (no conversions needed).
 
-🗜️ **4-bit quantization.** We integrated efficient 4-bit quantization from the recent [QLoRA](https://arxiv.org/abs/2305.14314) paper. This allows to use ~40% less GPU memory (thus, **~40% less servers**) to fit all model blocks and have **~2x speedup** for token-by-token inference compared to 8-bit we used before, with only a tiny quality loss.
-
 🔌 **Pre-loading LoRA adapters (like Guanaco).** Petals servers may pre-load LoRA adapters, activated at a client's request. Thanks to this, we host instruction-finetuned [Guanaco-65B](https://huggingface.co/timdettmers/guanaco-65b) on the same set of machines that host standard LLaMA-65B.
 
-🛣️ **Shortest-path routing for inference.** Now, Petals clients build an actual graph with all client-server and server-server latencies and compute times, then look for the fastest path - this makes the system fast even when servers are **spread across continents**. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the servers.
+🗜️ **4-bit quantization.** We integrated efficient 4-bit quantization from the recent [QLoRA](https://arxiv.org/abs/2305.14314) paper. This allows to use ~40% less GPU memory (thus, **~40% less servers**) to fit all model blocks and have **~2x speedup** for token-by-token inference compared to 8-bit we used before, with only a tiny quality loss.
 
-🛣️ **Longer inference.** You can now inference sequences of up to 8192 tokens using LLaMA 2 or Stable Beluga 2, thanks to multi-query attention reducing GPU memory usage.
+🛣️ **Shortest-path routing.** Now, Petals clients build an actual graph with all client-server and server-server latencies and compute times, then look for the fastest path - this makes the system fast even when servers are **spread across continents**. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the servers.
 
 This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run smoothly with a variety of software and hardware you may use.
 
