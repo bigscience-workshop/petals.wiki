@@ -26,4 +26,4 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 💪 **Increase Petals capacity with your GPU.** Petals is a community-run system — we rely on people sharing their GPUs. Check out servers on the [swarm monitor](https://health.petals.dev/) and [connect your GPU](https://github.com/bigscience-workshop/petals#connect-your-gpu-and-increase-petals-capacity) to help serving one of these models! You can join using Linux, macOS, or Windows, running Anaconda, Docker, or WSL.
 
-⭐ **Check out our GitHub.** Help spreading a word about our project by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals), or contribute by sending pull requests.
+⭐ **Check out our GitHub.** Help spreading a word about our project by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals), or contribute by sending pull requests!
