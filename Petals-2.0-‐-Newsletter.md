@@ -20,4 +20,4 @@ As a reminder, Petals is "BitTorrent for LLMs" — it allows you to run largest 
 
 🛣️ **Inference of longer sequences.** You can now inference sequences of up to 8192 tokens using Llama 2 or Stable Beluga 2, thanks to multi-query attention reducing GPU memory usage.
 
-🪟 **Running server on Windows.** We made a [guide](https://github.com/bigscience-workshop/petals/wiki/Run-Petals-server-on-Windows) for running a server in WSL (Windows Subsystem for Linux).
+🪟 **Running server on Windows.** Finally, we made a friendly [guide](https://github.com/bigscience-workshop/petals/wiki/Run-Petals-server-on-Windows) for running a server in WSL (Windows Subsystem for Linux).
