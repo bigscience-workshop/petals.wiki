@@ -24,13 +24,13 @@ We are also excited to see Petals integrations added to projects like 🔗 [Lang
 
 ## How to participate?
 
-Petals is a non-commercial open source project, and we welcome all kinds of contributions from the community.
-
 🚀 **Build apps or conduct research with Petals.** We created Petals so that anyone can run LLMs without high-end GPUs. You're welcome to make apps using Petals under the hood or conduct research on LLM capabilities and safety! If you have any questions, check out the [Wiki](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions) and join our [Discord](https://discord.gg/D9MwApKgWa) with hundreds of fellow developers.
 
 💪 **Increase Petals capacity with your GPU.** Petals is a community-run system — we rely on people sharing their GPUs. Check out models on the [swarm monitor](https://health.petals.dev/) and [connect your GPU](https://github.com/bigscience-workshop/petals#connect-your-gpu-and-increase-petals-capacity) to help serving one of them! You can join using Linux, macOS, or Windows, running Anaconda, Docker, or WSL.
 
 ⭐ **Spread a word.** You can help Petals grow by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals) or telling people about us on [social media](https://github.com/bigscience-workshop/petals/wiki/Media-on-Petals)!
+
+Petals is a non-commercial open source project — we welcome all kinds of contributions from the community and are always open to your feedback.
 
 Thank you for being with us,
 
