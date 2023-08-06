@@ -19,5 +19,5 @@
 
 ### Third-party
 
-- [Petals integrations to other libraries/projects](https://github.com/bigscience-workshop/petals/wiki/Petals-Integrations)
+- [Petals integrations in other libraries/projects](https://github.com/bigscience-workshop/petals/wiki/Petals-Integrations)
 - [Media on Petals](https://github.com/bigscience-workshop/petals/wiki/Media-on-Petals)
