@@ -10,9 +10,9 @@ As a reminder, Petals is "BitTorrent for LLMs" — it allows you to run largest 
 
 - You can try these models in our 💬 **[chatbot web app](https://chat.petals.dev)** or in the 🚀 **[Colab tutorial](https://colab.research.google.com/drive/1uCphNY7gfAUkdDrTx21dZZwCOUDCMPw8?usp=sharing)**. The single-batch inference speed reaches **5-6 tokens/sec**.
 
-- Available models and servers hosting them are shown in our 🖥️ **[swarm monitor](https://health.petals.dev)**. You can show your name or a social media link there if you join!
+- Fine-tuning is supported too - here is our 🏋️ **[prompt-tuning tutorial](https://colab.research.google.com/github/bigscience-workshop/petals/blob/main/examples/prompt-tuning-sst2.ipynb)** for Llama.
 
-- Fine-tuning is supported too - here is our 🏋️ **[prompt-tuning tutorial](https://colab.research.google.com/github/bigscience-workshop/petals/blob/main/examples/prompt-tuning-sst2.ipynb)** for Llama. You can also host any other Llama-based model from 🤗 [Model Hub](https://huggingface.co/models) out of the box, without any conversions.
+- Available models and servers hosting them are shown in our 🖥️ **[swarm monitor](https://health.petals.dev)** — we can show your name or a social media link there if you join! You can also host any other Llama-based model from 🤗 [Model Hub](https://huggingface.co/models) out of the box, without model conversion.
 
 🗜️ **4-bit quantization.** We integrated efficient 4-bit quantization from the recent [QLoRA](https://arxiv.org/abs/2305.14314) paper. This allows to use ~40% less GPU memory (thus, **~40% less servers**) to fit all model blocks and have **~2x speedup** for token-by-token inference compared to 8-bit we used before, with only a small quality loss.
 
