@@ -38,7 +38,7 @@ AMD 6900 XT tested April 18th, 2023 on bare metal Ubuntu 22.04 (no docker/anacon
 
 - Once you have drivers and HIP/ROCM installed per AMD documentation, example AMD petals install should be:
 
-    `pip3 install --upgrade petals --extra-index-url https://download.pytorch.org/whl/rocm5.4.2`
+    `pip3 install git+https://github.com/bigscience-workshop/petals@amd-gpus --extra-index-url https://download.pytorch.org/whl/rocm5.4.2`
 
 - Manually set your fans to full speed or close to it before starting petals, the default Linux fan profile on AMD is garbage on my card at least `rocm-smi --setfan 99%`
 
