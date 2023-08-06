@@ -20,7 +20,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 🛣️ **Inference of longer sequences.** You can now inference sequences of up to 8192 tokens using Llama 2 or Stable Beluga 2, thanks to multi-query attention reducing GPU memory usage.
 
-This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run smoothly on a variety of software and hardware you may use.
+This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run smoothly with a variety of software and hardware you may use.
 
 ## How to participate?
 
