@@ -35,6 +35,8 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
 
     This will host a part of [Stable Beluga 2](https://huggingface.co/stabilityai/StableBeluga2) on your machine. You can also host `meta-llama/Llama-2-70b-hf`, `meta-llama/Llama-2-70b-chat-hf`, repos with LLaMA-65B, `bigscience/bloom`, `bigscience/bloomz`, and other compatible models from 🤗 [Model Hub](https://huggingface.co/models), or [add support](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-Petals) for new model architectures.
 
+    ❓ **Got an error?** Check out the ["Troubleshooting"](https://github.com/bigscience-workshop/petals/wiki/Run-Petals-server-on-Windows#troubleshooting) section below. If your error is not covered there, let us know in [Discord](https://discord.gg/X7DgtxgMhc)!
+
     🦙 **Want to host LLaMA 2?** Request access to its weights at the ♾️ [Meta AI website](https://ai.meta.com/resources/models-and-libraries/llama-downloads/) and 🤗 [Model Hub](https://huggingface.co/meta-llama/Llama-2-70b-hf), generate an 🔑 [access token](https://huggingface.co/settings/tokens), then use this command:
 
     ```bash
