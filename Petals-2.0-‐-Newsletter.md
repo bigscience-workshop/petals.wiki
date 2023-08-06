@@ -18,7 +18,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 🛣️ **Shortest-path routing.** Now, Petals clients build an actual graph with all client-server and server-server latencies and compute times, then look for the fastest path - this makes the system fast even when servers are **spread across continents**. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the servers.
 
-This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run smoothly with a variety of software and hardware you may use.
+This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run more smoothly with a variety of software and hardware people use.
 
 We are also excited to see Petals integrations added to projects like 🔗 [Langchain](https://python.langchain.com/docs/integrations/llms/petals_example), 🐛 [InSeq](https://inseq.readthedocs.io/en/latest/examples/petals.html) and 💬 [ChatGPT-web UI](https://niek.github.io/chatgpt-web/) by [niek](https://github.com/niek), as well as to see Petals mentioned on [TechCrunch](https://techcrunch.com/2022/12/20/petals-is-creating-a-free-distributed-network-for-running-text-generating-ai/), the ACL 2023 [System Demo track](https://virtual2023.aclweb.org/paper_D141.html), and multiple [YouTube](https://www.youtube.com/watch?v=8jEGVaRKmFc) channels.
 
