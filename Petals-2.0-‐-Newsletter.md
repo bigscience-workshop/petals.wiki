@@ -14,7 +14,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 - The models and servers hosting them are shown in our 🖥️ **[swarm monitor](https://health.petals.dev)** — we can share your name or a social media link there if you join! You can also host any other LLaMA-based models from 🤗 [Model Hub](https://huggingface.co/models) out of the box (no conversions needed).
 
-🗜️ **4-bit quantization.** We integrated efficient 4-bit quantization from [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) — this means that the swarm needs **~40% fewer servers** to host a model, and you get **~2x speedup** for token-by-token inference compared to 8-bit we used before, with only a tiny quality loss.
+🗜️ **4-bit quantization.** We integrated efficient 4-bit quantization (NF4) from [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) — this means that the swarm needs **~40% fewer servers** to host a model, and you get **~2x speedup** for token-by-token inference compared to 8-bit we used before.
 
 🔌 **Pre-loading LoRA adapters (like Guanaco).** Petals servers now can pre-load LoRA adapters, activated at a client's request. Thanks to this, we host instruction-finetuned [Guanaco-65B](https://huggingface.co/timdettmers/guanaco-65b) on the same set of machines that host standard LLaMA-65B. Trainable LoRAs are in the works.
 
