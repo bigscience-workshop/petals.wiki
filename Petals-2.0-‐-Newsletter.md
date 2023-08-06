@@ -14,7 +14,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 🗜️ **4-bit quantization.** We integrated efficient 4-bit quantization from [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) — this means you need **~40% less servers** to fit model blocks and get **~2x speedup** for token-by-token inference compared to 8-bit we used before, with only a tiny quality loss.
 
-🔌 **Pre-loading LoRA adapters (like Guanaco).** Petals servers may pre-load LoRA adapters, activated at a client's request. Thanks to this, we host instruction-finetuned [Guanaco-65B](https://huggingface.co/timdettmers/guanaco-65b) on the same set of machines that host standard LLaMA-65B. Trainable LoRAs are in the works.
+🔌 **Pre-loading LoRA adapters (like Guanaco).** Petals servers now can pre-load LoRA adapters, activated at a client's request. Thanks to this, we host instruction-finetuned [Guanaco-65B](https://huggingface.co/timdettmers/guanaco-65b) on the same set of machines that host standard LLaMA-65B. Trainable LoRAs are in the works.
 
 🛣️ **Shortest-path routing.** Now, Petals clients build an actual graph with all client-server and server-server latencies and compute times, then look for the fastest path - this makes the system fast even when servers are **spread across continents**. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the servers.
 
