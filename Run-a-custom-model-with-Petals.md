@@ -8,6 +8,7 @@ We recommend to do that in the following order:
 
     - Ensure that model weights are available on Hugging Face Hub (if necessary, you can use a private repo and the `use_auth_token` argument in both Petals client and server).
     - Ensure that you have a small version of the model, so you can compare the Petals outputs to the outputs of a model running locally on your GPU.
+    - If you're stuck, don't hesitate to reach us out on [Discord](https://discord.gg/X7DgtxgMhc)!
 
 2. **Edit `config.py` and `__init__.py`:**
 
@@ -30,5 +31,3 @@ We recommend to do that in the following order:
 
     - We'll review your pull request and may add it to the repo if the model is worth to be maintained by our team.
     - If appropriate, we may add it to [health.petals.ml](https://health.petals.dev) and [chat.petals.dev](https://chat.petals.dev) services.
-
-If you encounter any issues, don't hesitate to ask in the **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
