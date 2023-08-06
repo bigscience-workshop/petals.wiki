@@ -2,6 +2,8 @@ Hi everyone,
 
 We're excited to announce **Petals 2.0** — our largest release to date!
 
+As a reminder, Petals was nicknamed as "BitTorrent for LLMs" — it allows you to run largest open LLMs available right from your desktop computer or Google Colab by joining forces with other people, all hosting different parts of the model.
+
 ## What's new?
 
 🦙 **Support for LLaMA 2, Stable Beluga, and LLaMA.** We've added support for **inference and fine-tuning** of any models based [LLaMA 2](https://ai.meta.com/llama/) and [LLaMA](https://github.com/facebookresearch/llama/blob/llama_v1/MODEL_CARD.md) — one of the strongest open source models available today. Our public swarm hosts Stable Beluga 2, LLaMA 2 (70B and 70B-Chat), and LLaMA-65B.
