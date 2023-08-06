@@ -2,7 +2,7 @@ Hi everyone,
 
 We're excited to announce **Petals 2.0** — our largest release to date!
 
-As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTorrent for LLMs" that allows you to run the largest open LLMs right from your desktop computer or Google Colab — you load a small part of the model, then team up with people serving the other parts to run inference or fine-tuning. Petals is a non-commercial open source project launched by the [BigScience](https://bigscience.huggingface.co/) research workshop.
+As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTorrent for LLMs" that allows you to run the largest open LLMs right from your desktop computer or Google Colab — you load a small part of the model, then team up with people serving the other parts to run inference or fine-tuning.
 
 ## Highlights
 
@@ -28,8 +28,8 @@ We are also excited to see Petals integrations added to projects like 🔗 [Lang
 
 💪 **Increase Petals capacity with your GPU.** Petals is a community-run system — we rely on people sharing their GPUs. Check out models on the [swarm monitor](https://health.petals.dev/) and [connect your GPU](https://github.com/bigscience-workshop/petals#connect-your-gpu-and-increase-petals-capacity) to help serving one of them! You can join using Linux, macOS, or Windows, running Anaconda, Docker, or WSL.
 
-⭐ **Spread a word.** You can help Petals grow by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals) or telling people about us on [social media](https://github.com/bigscience-workshop/petals/wiki/Media-on-Petals)!
+⭐ **Spread a word.** You can help Petals grow by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals) or telling people about us on [social media](https://github.com/bigscience-workshop/petals/wiki/Media-on-Petals)! Petals is a non-commercial open source project, so your support is truly important to us.
 
-Thank you for being with us,
+Thank you,
 
 Alex
