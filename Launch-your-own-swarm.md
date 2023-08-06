@@ -17,7 +17,7 @@ Before we begin:
         - You can reduce `--attn_cache_tokens 8192` (default) to fit more blocks into one machine at the cost of supporting less concurrent inference sessions (one session may use 512 - 2048 tokens).
         - You can use `--quant_type nf4` for all models at the risk of reducing the model's quality. You can check if it's critical by running quality benchmarks on relevant tasks.
 
-3. If something does not work for you, don't hesitate to reach us out in the **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
+3. If something does not work for you, don't hesitate to reach us out in [Discord](https://discord.gg/X7DgtxgMhc)!
 
 ## Step 2: Set up backbone peers
 
@@ -97,7 +97,3 @@ You can launch your own instances of the health monitor and/or chatbot interface
 - Health monitor: [repository](https://github.com/borzunov/health.petals.ml)
 
 Don't forget to specify your `INITIAL_PEERS` in their `config.py` files, so the instances connect to your private swarm instead of the public one.
-
----
-
-If you encounter any issues or want to share feedback, please join **[#running-a-server](https://discord.gg/Wuk8BnrEPH)** channel of our Discord.
