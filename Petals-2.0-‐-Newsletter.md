@@ -16,7 +16,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 🔌 **Pre-loading LoRA adapters (like Guanaco).** Petals servers may pre-load LoRA adapters, activated at a client's request. Thanks to this, we host instruction-finetuned [Guanaco-65B](https://huggingface.co/timdettmers/guanaco-65b) on the same set of machines that host standard LLaMA-65B.
 
-🛣️ **Shortest-path routing for inference.** Now, Petals clients build an actual graph with all client-server and server-server latencies and compute times, then look for the fastest path - this makes the system fast even when servers are spread across different continents. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the servers.
+🛣️ **Shortest-path routing for inference.** Now, Petals clients build an actual graph with all client-server and server-server latencies and compute times, then look for the fastest path - this makes the system fast even when servers are **spread across continents**. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the servers.
 
 🛣️ **Longer inference.** You can now inference sequences of up to 8192 tokens using LLaMA 2 or Stable Beluga 2, thanks to multi-query attention reducing GPU memory usage.
 
