@@ -4,7 +4,7 @@ Hi everyone,
 
 We're excited to announce **Petals 2.0** — our largest release to date!
 
-As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is a "BitTorrent for LLMs" that allows you to run the largest open LLMs right from your desktop computer or Google Colab — you load a small part of the model, then team up with people serving the other parts to run inference or fine-tuning.
+As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is a "BitTorrent for LLMs" that allows you to run open LLMs right from your desktop computer or Google Colab — you load a small part of the model, then team up with people serving the other parts to run inference or fine-tuning.
 
 ## Highlights
 
