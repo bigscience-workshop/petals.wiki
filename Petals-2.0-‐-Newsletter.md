@@ -16,7 +16,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 🔌 **Pre-loading LoRA adapters (like Guanaco).** Petals servers now can pre-load LoRA adapters, activated at a client's request. Thanks to this, we host instruction-finetuned [Guanaco-65B](https://huggingface.co/timdettmers/guanaco-65b) on the same set of machines that host standard LLaMA-65B. Trainable LoRAs are in the works.
 
-🛣️ **Shortest-path routing.** Now, Petals clients build an actual graph with all latency and compute delays, then look for the fastest path through servers — so the system is fast even when servers are **spread across continents**. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the servers.
+🛣️ **Shortest-path routing.** Now, Petals clients build an actual graph with all latency and compute delays, then look for the fastest path through servers — so the system is fast even when servers are **spread across continents**. In turn, servers send data directly to the next server, saving round-trip times for clients located far away from the servers.
 
 This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run more smoothly with a variety of software and hardware people use.
 
