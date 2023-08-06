@@ -24,6 +24,6 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 🚀 **Build apps or conduct research with Petals.** We created Petals to allow anyone use LLMs for free. You're welcome to make apps using Petals under the hood or conduct research on LLM capabilities and safety! If you have any questions or feedback, join our [Discord community](https://discord.gg/D9MwApKgWa) that has over 2000 members.
 
-💪 **Increase Petals capacity with your GPU.** Petals is a community-run system — we rely on people sharing their GPUs. Check out servers on the [swarm monitor](https://health.petals.dev/) and [connect your GPU](https://github.com/bigscience-workshop/petals#connect-your-gpu-and-increase-petals-capacity) to help serving one of these models! We have guides for joining from Linux, macOS, or Windows using Anaconda, Docker, or WSL.
+💪 **Increase Petals capacity with your GPU.** Petals is a community-run system — we rely on people sharing their GPUs. Check out servers on the [swarm monitor](https://health.petals.dev/) and [connect your GPU](https://github.com/bigscience-workshop/petals#connect-your-gpu-and-increase-petals-capacity) to help serving one of these models! You can join using Linux, macOS, or Windows, running Anaconda, Docker, or WSL.
 
 ⭐ **Check out our GitHub.** Help spreading a word about our project by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals), or contribute by sending pull requests.
