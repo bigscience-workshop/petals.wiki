@@ -1,4 +1,4 @@
-# Petals 2.0 is out - LLaMA 2, Stable Beluga, 4-bit, shortest-path routing, chatbot app
+# Petals 2.0 is out - LLaMA 2, Stable Beluga, 4-bit, chatbot app, and more
 
 Hi everyone,
 
