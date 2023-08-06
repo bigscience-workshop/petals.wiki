@@ -126,13 +126,10 @@
 
     - You can run the server on any machine with a GPU and 8+ GB GPU memory.
        - CPU-only servers are not recommended. They are slow and supported mostly for testing purposes.
-    - To run the server natively or in an [Anaconda](https://www.anaconda.com/) env, you need Linux, CUDA 11.x or 12.0, and Python 3.8+.
-    - To run the server in [Docker](https://www.docker.com/), you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
-    - In case of Windows, you'd need:
-        - NVIDIA GPU (Pascal micro-architecture or newer) with driver version >= 495 installed.
-        - Windows Subsystem for Linux (WSL) [installed](https://learn.microsoft.com/en-us/windows/wsl/install)/[upgraded](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2) to version 2.
-        - If you have issues, check out the ["Troubleshooting" section](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions#troubleshooting) and the [detailed report](https://gist.github.com/westonmyers/b22be8ae78975eb0fbcede4dfe5d2575) on how to run the server in WSL by [@westonmyers](https://github.com/westonmyers).
-    - In case of AMD GPU, follow these [instructions](https://github.com/bigscience-workshop/petals/wiki/Running-on-AMD-GPU) by [@bennmann](https://github.com/bennmann).
+    - To run the server with [Anaconda](https://www.anaconda.com/) env, you need Linux, CUDA 11.x or 12.0, and Python 3.8+.
+    - To run on Windows, you need WSL - follow the [Windows tutorial](https://github.com/bigscience-workshop/petals/wiki/Run-Petals-server-on-Windows).
+    - To run on [Docker](https://www.docker.com/), you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
+    - For AMD GPUs, follow the [AMD GPUs tutorial](https://github.com/bigscience-workshop/petals/wiki/Running-on-AMD-GPU).
 
 1. **Can I contribute using a CPU-only server or a mobile phone?**
 
@@ -260,23 +257,3 @@
 1. **My network/GPU configuration has changed, how to reevaluate the throughput?**
 
     Add the `--throughput eval` argument. Also, if the benchmarks fail, you can use the `--throughput 100` argument to specify the value manually (in RPS).
-
-### Troubleshooting
-
-1. **I get this error:** `hivemind.dht.protocol.ValidationError: local time must be within 3 seconds  of others` **on WSL. What should I do?**
-
-    Petals needs clocks on all nodes to be synchronized. Please set the date using an [NTP server](https://en.wikipedia.org/wiki/Network_Time_Protocol): `ntpdate pool.ntp.org`
-
-1. **I get this error:** `torch.cuda.OutOfMemoryError: CUDA out of memory`. **What should I do?**
-
-    If you use an Anaconda env, run this before starting the server:
-
-    ```bash
-    export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128
-    ```
-
-    If you use Docker, add this argument after `--rm` in the Docker command:
-
-    ```bash
-    -e "PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128"
-    ```
