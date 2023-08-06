@@ -4,7 +4,7 @@ We're excited to announce **Petals 2.0** — our largest release to date!
 
 As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTorrent for LLMs" — it allows you to run the largest open LLMs right from your desktop computer or Google Colab by joining forces with other people hosting parts of the model on their GPUs. This is a non-commercial open source project launched by the [BigScience](https://bigscience.huggingface.co/) research workshop.
 
-## What's new?
+## Highlights
 
 🦙 **Support for LLaMA 2 and Stable Beluga.** Our public swarm now hosts Stable Beluga 2, LLaMA 2 (70B, 70B-Chat) and LLaMA-65B — one of the strongest open source models available today:
 
