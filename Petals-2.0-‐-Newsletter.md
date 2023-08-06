@@ -8,6 +8,8 @@ We're excited to announce **Petals 2.0** — our largest release to date!
 
 - You can try them in the 💬 **[chatbot web app](https://chat.petals.dev)** or in 🚀 **[our Colab tutorial](https://colab.research.google.com/drive/1uCphNY7gfAUkdDrTx21dZZwCOUDCMPw8?usp=sharing)**. Inference speed reaches **5-6 tokens/sec**.
 
+- You can see available models and joined servers in our 🖥️ **[swarm monitor](https://health.petals.dev)**. You can show your name or a social media link there if you join!
+
 🗜️ **4-bit quantization.** We've integrated efficient 4-bit (NF4) quantization from the recent ["QLoRA: Efficient Finetuning of Quantized LLMs"](https://arxiv.org/abs/2305.14314) paper. This allows to use ~40% less GPU memory (thus, **~40% less servers**) to fit all model blocks and have **~2x speedup** for token-by-token inference, compared to the 8-bit quantization we previously used, with relatively small quality loss.
 
 🔌 **Pre-loading LoRA adapters, such as Guanaco.** We've also added an opportunity to pre-load LoRA adapters compatible with the 🤗 [PEFT](https://github.com/huggingface/peft) library, which may add extra functionality to the model you host. This adapters are activated at a client's request - specifically, the client may specify `.from_pretrained(..., active_adapter="adapter_repo")` when loading a distributed model. One example of this is [Guanaco](https://huggingface.co/timdettmers/guanaco-65b) - an **instruction-finetuned adapter** for LLaMA that turns it into a helpful chatbot that carefully follows user's instructions. You can try using LLaMA with this adapter in our [chatbot](https://chat.petals.dev) app.
