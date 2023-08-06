@@ -32,7 +32,7 @@ We are also excited to see Petals integrations added to projects like 🔗 [Lang
 
 ⭐ **Spread a word.** You can help Petals grow by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals) or telling people about us on social media!
 
-Petals is a non-commercial open source project — we welcome all kinds of contributions and are always open to your feedback.
+Petals is a non-commercial open source project — we welcome all contributions and are always open to your feedback.
 
 Thank you for being with us,
 
