@@ -63,11 +63,13 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
 
     Do the same for each console, replacing `CUDA_VISIBLE_DEVICES=0` with `CUDA_VISIBLE_DEVICES=1`, `CUDA_VISIBLE_DEVICES=2`, etc.
 
-8. Once all blocks are loaded, check that your server is available on https://health.petals.dev/
+8. Once all blocks are loaded, check that your server is available on https://health.petals.dev If your server is listed as available through a **"Relay"**, please read the section below.
 
 ## Making the server directly available
 
-Petals will use NAT traversal via relays by default, but you can make it available directly if your computer has a **public IP address.** We recommend doing it when possible, since this allows other peers to connect to your server significantly faster.
+If you have a NAT or a firewall, Petals will use relays for NAT/firewall traversal by default, which negatively impacts performance.
+
+If your computer has a **public IP address**, you can set up **port forwarding** to make it available directly. We strongly recommend doing it when possible.
 
 1. In WSL, find out the IP address of your WSL container (`172.X.X.X`):
 
