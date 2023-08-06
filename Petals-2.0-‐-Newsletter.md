@@ -30,9 +30,9 @@ We are also excited to see Petals integrations added to projects like 🔗 [Lang
 
 💪 **Increase Petals capacity with your GPU.** Petals is a community-run system — we rely on people sharing their GPUs. Check out models on the [swarm monitor](https://health.petals.dev/) and [connect your GPU](https://github.com/bigscience-workshop/petals#connect-your-gpu-and-increase-petals-capacity) to help serve one of them! You can join using Linux, macOS, or Windows, running Anaconda, Docker, or WSL.
 
-⭐ **Spread a word.** You can help Petals grow by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals) or telling people about us on social media!
+⭐ **Spread a word.** You can help Petals grow by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals) or telling people about us on social media.
 
-Petals is a non-commercial open source project — we welcome all contributions and are always open to your feedback.
+Petals is a non-commercial research project, so you support really matters to us!
 
 Thank you for being with us,
 
