@@ -1,12 +1,25 @@
 You can use WSL or Docker to run Petals on Windows. In this guide, we will show how to set up Petals on WSL (Windows Subsystem for Linux).
 
+## Requirements
+
+Most of these are met if you have Windows 10/11 with a fresh WSL 2 installation, we're listing them just in case:
+
+- NVIDIA GPU (Pascal micro-architecture or newer) with driver version >= 495 installed.
+- Windows Subsystem for Linux (WSL) [installed](https://learn.microsoft.com/en-us/windows/wsl/install)/[upgraded](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2) to version 2.
+
 ## Tutorial
 
-1. On Windows admin console, install WSL:
+1. This tutorial works on Windows 10-11 and NVIDIA GPUs with driver version >= 495 (this requirement is usually met for fresh installations).
+
+   If you have an AMD GPU, please proceed until you have errors, then upgrade to a patched version of Petals mentioned in the [AMD GPU](https://github.com/bigscience-workshop/petals/wiki/Running-on-AMD-GPU) tutorial.
+
+1. On Windows admin console, install WSL 2:
 
     ```cmd
     wsl --install
     ```
+
+    If you previously had WSL 1, please upgrade as explained [here](https://learn.microsoft.com/en-us/windows/wsl/install)/[upgraded](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2).
 
 2. Open WSL, check that GPUs are available:
 
