@@ -31,4 +31,5 @@ This list does not include minor features, bugfixes, and optimizations we made a
 ⭐ **Spread a word.** You can help Petals grow by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals) or telling people about us on social media!
 
 Thank you for being with us,
+
 Alex
