@@ -12,7 +12,7 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
     wsl --install
     ```
 
-    If you previously had WSL 1, please upgrade as explained [here](https://learn.microsoft.com/en-us/windows/wsl/install)/[upgraded](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2).
+    If you previously had WSL 1, please upgrade as explained [here](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2).
 
 2. Open WSL, check that GPUs are available:
 
