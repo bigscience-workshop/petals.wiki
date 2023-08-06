@@ -22,7 +22,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run smoothly with a variety of software and hardware you may use.
 
-We are also excited to see Petals integrated in projects like 🔗 [Langchain](https://python.langchain.com/docs/integrations/llms/petals_example), 🐛 [InSeq](https://inseq.readthedocs.io/en/latest/examples/petals.html), and 💬 [ChatGPT-web UI](https://niek.github.io/chatgpt-web/) by [niek](https://github.com/niek).
+We are also excited to see Petals support added to projects like 🔗 [Langchain](https://python.langchain.com/docs/integrations/llms/petals_example), 🐛 [InSeq](https://inseq.readthedocs.io/en/latest/examples/petals.html), and 💬 [ChatGPT-web UI](https://niek.github.io/chatgpt-web/) by [niek](https://github.com/niek).
 
 ## How to participate?
 
