@@ -22,6 +22,8 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run smoothly with a variety of software and hardware you may use.
 
+We are also excited to see Petals integrated in projects like 🔗 [Langchain](https://python.langchain.com/docs/integrations/llms/petals_example), 🐛 [InSeq](https://inseq.readthedocs.io/en/latest/examples/petals.html), and 💬 niek's [ChatGPT-web UI](https://niek.github.io/chatgpt-web/).
+
 ## How to participate?
 
 🚀 **Build apps or conduct research with Petals.** We created Petals so that anyone can run LLMs without high-end GPUs. You're welcome to make apps using Petals under the hood or conduct research on LLM capabilities and safety! If you have any questions, check out the [Wiki](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions) and join our [Discord community](https://discord.gg/D9MwApKgWa) with hundreds of fellow developers.
