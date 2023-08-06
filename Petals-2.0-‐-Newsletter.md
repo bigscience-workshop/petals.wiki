@@ -4,7 +4,7 @@ We're excited to announce **Petals 2.0** — our largest release to date!
 
 ## What's new?
 
-🦙 **Support for LLaMA, LLaMA 2, and Stable Beluga.** We've added support for **inference and fine-tuning** of any models based on 🤗 Transformers [`LlamaModel`](https://huggingface.co/docs/transformers/main/model_doc/llama), including all variants of [LLaMA](https://github.com/facebookresearch/llama/blob/llama_v1/MODEL_CARD.md) and [LLaMA 2](https://ai.meta.com/llama/) — one of the strongest open source models available today. The public swarm hosts the largest variants of these models: Stable Beluga 2, LLaMA 2 (70B and 70B-Chat), and LLaMA-65B.
+🦙 **Support for LLaMA, LLaMA 2, and Stable Beluga.** We've added support for **inference and fine-tuning** of any models based [LLaMA](https://github.com/facebookresearch/llama/blob/llama_v1/MODEL_CARD.md) and [LLaMA 2](https://ai.meta.com/llama/) — one of the strongest open source models available today. The public swarm hosts the largest variants of these models: Stable Beluga 2, LLaMA 2 (70B and 70B-Chat), and LLaMA-65B.
 
 - You can try them in the 💬 **[chatbot web app](https://chat.petals.dev)** or in 🚀 **[our Colab tutorial](https://colab.research.google.com/drive/1uCphNY7gfAUkdDrTx21dZZwCOUDCMPw8?usp=sharing)**. Inference speed reaches **5-6 tokens/sec**.
 
