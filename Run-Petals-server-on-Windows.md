@@ -35,7 +35,12 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
 
     This will host a part of [Stable Beluga 2](https://huggingface.co/stabilityai/StableBeluga2) on your machine. You can also host `meta-llama/Llama-2-70b-hf`, `meta-llama/Llama-2-70b-chat-hf`, repos with LLaMA-65B, `bigscience/bloom`, `bigscience/bloomz`, and other compatible models from 🤗 [Model Hub](https://huggingface.co/models), or [add support](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-Petals) for new model architectures.
 
-    ❓ **Got an error?** Check out the ["Troubleshooting"](https://github.com/bigscience-workshop/petals/wiki/Run-Petals-server-on-Windows#troubleshooting) section below. If your error is not covered there, let us know in [Discord](https://discord.gg/X7DgtxgMhc)!
+    ❓ **Got an error?** Check out the ["Troubleshooting"](https://github.com/bigscience-workshop/petals/wiki/Troubleshooting) page. Most errors are covered there and are easy to fix, including:
+
+    - `hivemind.dht.protocol.ValidationError: local time must be within 3 seconds  of others`
+    - `Killed`
+    - `torch.cuda.OutOfMemoryError: CUDA out of memory`
+    - If your error is not covered there, let us know in [Discord](https://discord.gg/X7DgtxgMhc) and we'll help!
 
     🦙 **Want to host LLaMA 2?** Request access to its weights at the ♾️ [Meta AI website](https://ai.meta.com/resources/models-and-libraries/llama-downloads/) and 🤗 [Model Hub](https://huggingface.co/meta-llama/Llama-2-70b-hf), generate an 🔑 [access token](https://huggingface.co/settings/tokens), then use this command:
 
@@ -81,41 +86,3 @@ Petals will use NAT traversal via relays by default, but you can make it availab
     ```
 
 5. Ensure that the server prints `This server is available directly` (not `via relays`) after startup.
-
-## Troubleshooting
-
-1. **I get this error:** `hivemind.dht.protocol.ValidationError: local time must be within 3 seconds  of others` **on WSL. What should I do?**
-
-    Petals needs clocks on all nodes to be synchronized. Please set the date using an [NTP server](https://en.wikipedia.org/wiki/Network_Time_Protocol):
-
-    ```bash
-    sudo apt install ntpdate
-    sudo ntpdate pool.ntp.org
-    ```
-
-1. **The server starts loading blocks and then prints:** `Killed`. **What should I do?**
-
-    This happens since Windows doesn't allocate much RAM to WSL by default, so the server gets OOM-killed.
-
-    To increase the memory limit, go to `C:/Users/username` and create the `.wslconfig` with this contents:
-
-    ```ini
-    [wsl2]
-    memory=12GB
-    ```
-
-    Then reboot WSL (run `sudo reboot` in the WSL console) and it should work fine.
-
-1. **I get this error:** `torch.cuda.OutOfMemoryError: CUDA out of memory`. **What should I do?**
-
-    If you use an Anaconda env, run this before starting the server:
-
-    ```bash
-    export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128
-    ```
-
-    If you use Docker, add this argument after `--rm` in the Docker command:
-
-    ```bash
-    -e "PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128"
-    ```
