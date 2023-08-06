@@ -18,7 +18,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 🛣️ **Shortest-path routing for inference.** Now, Petals clients build an actual graph with all client-server and server-server latencies and compute times, then look for the fastest path - this makes the system fast even when servers are spread across different continents. In turn, servers can send data directly to the next server, saving round-trip times for clients located far away from the servers.
 
-🛣️ **Inference of longer sequences.** You can now inference sequences of up to 8192 tokens using Llama 2 or Stable Beluga 2, thanks to multi-query attention reducing GPU memory usage.
+🛣️ **Inference of longer sequences.** You can now inference sequences of up to 8192 tokens using LLaMA 2 or Stable Beluga 2, thanks to multi-query attention reducing GPU memory usage.
 
 This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run smoothly with a variety of software and hardware you may use.
 
