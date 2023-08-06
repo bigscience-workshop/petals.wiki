@@ -47,7 +47,7 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
     - `Killed`
     - `torch.cuda.OutOfMemoryError: CUDA out of memory`
     - If you have an error about `auth_token`, see the **"Want to host LLaMA 2?"** section below.
-    - If your error is not covered there, let us know in [Discord](https://discord.gg/X7DgtxgMhc) and we'll help!
+    - If your error is not covered there, let us know in [Discord](https://discord.gg/X7DgtxgMhc) and we will help!
 
     🦙 **Want to host LLaMA 2?** Request access to its weights at the ♾️ [Meta AI website](https://ai.meta.com/resources/models-and-libraries/llama-downloads/) and 🤗 [Model Hub](https://huggingface.co/meta-llama/Llama-2-70b-hf), generate an 🔑 [access token](https://huggingface.co/settings/tokens), then use this command:
 
