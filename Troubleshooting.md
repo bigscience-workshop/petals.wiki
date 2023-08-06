@@ -35,3 +35,5 @@ This page lists common errors and ways to address them.
     ```bash
     -e "PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128"
     ```
+
+If your error is not covered there, let us know in [Discord](https://discord.gg/X7DgtxgMhc) and we will help!
