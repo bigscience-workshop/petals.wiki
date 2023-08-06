@@ -14,21 +14,21 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 - The models and servers hosting them are shown in our 🖥️ **[swarm monitor](https://health.petals.dev)** — we can show your name or a social media link there if you join! You can also host any other LLaMA-based models from 🤗 [Model Hub](https://huggingface.co/models) out of the box (no conversions needed).
 
-🗜️ **4-bit quantization.** We integrated efficient 4-bit quantization from [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) — this means that the swarm needs **~40% less servers** to host a model, and you get **~2x speedup** for token-by-token inference compared to 8-bit we used before, with only a tiny quality loss.
+🗜️ **4-bit quantization.** We integrated efficient 4-bit quantization from [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) — this means that the swarm needs **~40% fewer servers** to host a model, and you get **~2x speedup** for token-by-token inference compared to 8-bit we used before, with only a tiny quality loss.
 
 🔌 **Pre-loading LoRA adapters (like Guanaco).** Petals servers now can pre-load LoRA adapters, activated at a client's request. Thanks to this, we host instruction-finetuned [Guanaco-65B](https://huggingface.co/timdettmers/guanaco-65b) on the same set of machines that host standard LLaMA-65B. Trainable LoRAs are in the works.
 
-🛣️ **Shortest-path routing for inference.** Now, Petals clients build an actual graph with all latency and compute delays, then look for the fastest path through servers — so the system is fast even when servers are **spread across continents**. In turn, servers send data directly to the next server, saving round-trip times for clients located far away from the servers.
+🛣️ **Shortest path routing for inference.** Now, Petals clients build an actual graph with all latency and compute delays, then look for the fastest path through servers — so the system is fast even when servers are **spread across continents**. In turn, servers send data directly to the next server, saving round-trip times for clients located far away from the servers.
 
-This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run more smoothly with a variety of software and hardware people use.
+This list does not include minor features, bug fixes, and optimizations we made along the way — so that Petals run more smoothly with a variety of software and hardware people use.
 
-We are also excited to see Petals integrations added to projects like 🔗 [Langchain](https://python.langchain.com/docs/integrations/llms/petals_example), 🐛 [InSeq](https://inseq.readthedocs.io/en/latest/examples/petals.html) and 💬 [ChatGPT-web UI](https://niek.github.io/chatgpt-web/) by [@niek](https://github.com/niek), as well as to see Petals mentioned on [TechCrunch](https://techcrunch.com/2022/12/20/petals-is-creating-a-free-distributed-network-for-running-text-generating-ai/), ACL 2023 [System Demos](https://virtual2023.aclweb.org/paper_D141.html), and multiple [YouTube](https://www.youtube.com/watch?v=8jEGVaRKmFc) channels.
+We are also excited to see Petals integrations added to projects like 🔗 [Langchain](https://python.langchain.com/docs/integrations/llms/petals_example), 🐛 [InSeq](https://inseq.readthedocs.io/en/latest/examples/petals.html), and 💬 [ChatGPT-web UI](https://niek.github.io/chatgpt-web/) by [@niek](https://github.com/niek), as well as to see Petals mentioned on [TechCrunch](https://techcrunch.com/2022/12/20/petals-is-creating-a-free-distributed-network-for-running-text-generating-ai/), ACL 2023 [System Demos](https://virtual2023.aclweb.org/paper_D141.html), and multiple [YouTube](https://www.youtube.com/watch?v=8jEGVaRKmFc) channels.
 
 ## How to participate?
 
 🚀 **Build apps or conduct research with Petals.** We created Petals so that anyone can run LLMs without high-end GPUs. You're welcome to make apps using Petals under the hood or conduct research on LLM capabilities and safety! If you have any questions, check out the [Wiki](https://github.com/bigscience-workshop/petals/wiki/FAQ:-Frequently-asked-questions) and join our [Discord](https://discord.gg/D9MwApKgWa) with hundreds of fellow developers.
 
-💪 **Increase Petals capacity with your GPU.** Petals is a community-run system — we rely on people sharing their GPUs. Check out models on the [swarm monitor](https://health.petals.dev/) and [connect your GPU](https://github.com/bigscience-workshop/petals#connect-your-gpu-and-increase-petals-capacity) to help serving one of them! You can join using Linux, macOS, or Windows, running Anaconda, Docker, or WSL.
+💪 **Increase Petals capacity with your GPU.** Petals is a community-run system — we rely on people sharing their GPUs. Check out models on the [swarm monitor](https://health.petals.dev/) and [connect your GPU](https://github.com/bigscience-workshop/petals#connect-your-gpu-and-increase-petals-capacity) to help serve one of them! You can join using Linux, macOS, or Windows, running Anaconda, Docker, or WSL.
 
 ⭐ **Spread a word.** You can help Petals grow by giving us a star on [GitHub](https://github.com/bigscience-workshop/petals) or telling people about us on [social media](https://github.com/bigscience-workshop/petals/wiki/Media-on-Petals)!
 
