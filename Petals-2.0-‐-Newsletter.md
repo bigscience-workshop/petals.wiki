@@ -1,4 +1,6 @@
-We're excited to announce Petals 2.0.0 — the largest Petals release to date!
+Hi everyone,
+
+We're excited to announce **Petals 2.0** — our largest release to date!
 
 ## Highlights
 
