@@ -17,7 +17,10 @@
 - [Launch your own swarm](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm)
 - [Run a custom model with Petals](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-Petals)
 
-### Third-party
+### Integrations
 
-- [Petals integrations in other libraries/projects](https://github.com/bigscience-workshop/petals/wiki/Petals-Integrations)
+- [Petals support in other libraries/projects](https://github.com/bigscience-workshop/petals/wiki/Petals-Integrations)
+
+### Media
+
 - [Media on Petals](https://github.com/bigscience-workshop/petals/wiki/Media-on-Petals)
