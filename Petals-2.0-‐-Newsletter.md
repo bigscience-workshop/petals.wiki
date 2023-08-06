@@ -1,3 +1,5 @@
+# Petals 2.0 is out - LLaMA 2, Stable Beluga, 4-bit, shortest-path routing, chatbot app
+
 Hi everyone,
 
 We're excited to announce **Petals 2.0** — our largest release to date!
