@@ -22,7 +22,7 @@ As a reminder, [Petals](https://github.com/bigscience-workshop/petals) is "BitTo
 
 This list does not include minor features, bugfixes, and optimizations we made along the way — so that Petals run more smoothly with a variety of software and hardware people use.
 
-We are also excited to see Petals integrations added to projects like 🔗 [Langchain](https://python.langchain.com/docs/integrations/llms/petals_example), 🐛 [InSeq](https://inseq.readthedocs.io/en/latest/examples/petals.html) and 💬 [ChatGPT-web UI](https://niek.github.io/chatgpt-web/) by [@niek](https://github.com/niek), as well as to see Petals mentioned on [TechCrunch](https://techcrunch.com/2022/12/20/petals-is-creating-a-free-distributed-network-for-running-text-generating-ai/), the ACL 2023 [System Demo track](https://virtual2023.aclweb.org/paper_D141.html), and multiple [YouTube](https://www.youtube.com/watch?v=8jEGVaRKmFc) channels.
+We are also excited to see Petals integrations added to projects like 🔗 [Langchain](https://python.langchain.com/docs/integrations/llms/petals_example), 🐛 [InSeq](https://inseq.readthedocs.io/en/latest/examples/petals.html) and 💬 [ChatGPT-web UI](https://niek.github.io/chatgpt-web/) by [@niek](https://github.com/niek), as well as to see Petals mentioned on [TechCrunch](https://techcrunch.com/2022/12/20/petals-is-creating-a-free-distributed-network-for-running-text-generating-ai/), ACL 2023 [System Demos](https://virtual2023.aclweb.org/paper_D141.html), and multiple [YouTube](https://www.youtube.com/watch?v=8jEGVaRKmFc) channels.
 
 ## How to participate?
 
