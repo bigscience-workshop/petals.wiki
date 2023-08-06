@@ -67,9 +67,7 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
 
 ## Making the server directly available
 
-If you have a NAT or a firewall, Petals will use relays for NAT/firewall traversal by default, which negatively impacts performance.
-
-If your computer has a **public IP address**, you can set up **port forwarding** to make it available directly. We strongly recommend doing it when possible.
+If you have a NAT or a firewall, Petals will use relays for NAT/firewall traversal by default, which negatively impacts performance. If your computer has a **public IP address**, we strongly recommend to set up **port forwarding** to make the server available **directly**. We explain how to do it below.
 
 1. In WSL, find out the IP address of your WSL container (`172.X.X.X`):
 
