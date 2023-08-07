@@ -36,7 +36,7 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
 5. Run the Petals server:
 
     ```bash
-    python -m petals.cli.run_server stabilityai/StableBeluga2 --torch_dtype float16
+    python -m petals.cli.run_server stabilityai/StableBeluga2
     ```
 
     This will host a part of [Stable Beluga 2](https://huggingface.co/stabilityai/StableBeluga2) on your machine. You can also host `meta-llama/Llama-2-70b-hf`, `meta-llama/Llama-2-70b-chat-hf`, repos with LLaMA-65B, `bigscience/bloom`, `bigscience/bloomz`, and other compatible models from 🤗 [Model Hub](https://huggingface.co/models), or [add support](https://github.com/bigscience-workshop/petals/wiki/Run-a-custom-model-with-Petals) for new model architectures.
@@ -58,7 +58,7 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
     💪 **Want to share multiple GPUs?** In this case, you'd need to run a separate Petals server for each GPU. Open a separate WSL console for each GPU, then run this in the first console:
 
     ```bash
-    CUDA_VISIBLE_DEVICES=0 python -m petals.cli.run_server stabilityai/StableBeluga2 --torch_dtype float16
+    CUDA_VISIBLE_DEVICES=0 python -m petals.cli.run_server stabilityai/StableBeluga2
     ```
 
     Do the same for each console, replacing `CUDA_VISIBLE_DEVICES=0` with `CUDA_VISIBLE_DEVICES=1`, `CUDA_VISIBLE_DEVICES=2`, etc.
@@ -89,7 +89,7 @@ If you have a NAT or a firewall, Petals will use relays for NAT/firewall travers
 4. Run the Petals server with the parameter `--port 31330`:
 
     ```bash
-    python -m petals.cli.run_server stabilityai/StableBeluga2 --torch_dtype float16 --port 31330
+    python -m petals.cli.run_server stabilityai/StableBeluga2 --port 31330
     ```
 
 5. Ensure that the server prints `This server is available directly` (not `via relays`) after startup.
