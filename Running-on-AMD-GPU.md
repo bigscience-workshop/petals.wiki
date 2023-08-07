@@ -30,7 +30,7 @@ Guide:
 - run petals using:
 
     ```bash
-    python -m petals.cli.run_server stabilityai/StableBeluga2 --quant_type int8
+    python -m petals.cli.run_server stabilityai/StableBeluga2
     ```
 
     **Tip:** You can monitor temperature and woltage by running this: `rocm-smi && rocm-smi -t`
