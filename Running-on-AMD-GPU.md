@@ -30,7 +30,7 @@ Guide:
 - run petals using:
 
     ```bash
-    python -m petals.cli.run_server stabilityai/StableBeluga2 --torch_dtype float16
+    python -m petals.cli.run_server stabilityai/StableBeluga2 --quant_type int8
     ```
 
     **Tip:** You can monitor temperature and woltage by running this: `rocm-smi && rocm-smi -t`
