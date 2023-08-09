@@ -1,3 +1,23 @@
+## August 2023 tested on 6900 XT
+
+Due to the great work of Odonata (discord), we have the below:
+
+1. docker pull rocm/pytorch-nightly
+1. sudo docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add=video --ipc=host --cap-add=SYS_PTRACE --security-opt seccomp=unconfined rocm/pytorch
+1. (in the running image)
+1. cd /home
+1. export HSA_OVERRIDE_GFX_VERSION=10.3.0
+1. git clone https://github.com/arlo-phoenix/bitsandbytes-rocm-5.6.git bitsandbytes
+1. cd bitsandbytes
+1. make hip ROCM_TARGET=gfx1030
+1. pip install pip --upgrade
+1. pip install .
+1. cd ..
+1. pip install --upgrade git+https://github.com/bigscience-workshop/petals
+1. python -m petals.cli.run_server stabilityai/StableBeluga2 --torch_dtype float16 --port <an open port>
+
+Multi-GPU process still not tested (docker "--gpu" flag may not function at this time and other virtualization tools may be necessary)
+
 ## July 2023, tested on AMD 6600 XT
 
 **Contributed by:** [@edt-xx](https://github.com/edt-xx), [@bennmann](https://github.com/bennmann)
