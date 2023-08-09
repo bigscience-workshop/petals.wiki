@@ -1,6 +1,6 @@
 ## August 2023 tested on 6900 XT
 
-Due to the great work of Odonata (discord), we have the below:
+Due to the great work of Odonata (discord) and the hardware of oceanmasterza (Discord) and the help of epicx (discord), we have the below AMD instructions:
 
 1. docker pull rocm/pytorch-nightly
 1. sudo docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add=video --ipc=host --cap-add=SYS_PTRACE --security-opt seccomp=unconfined rocm/pytorch
