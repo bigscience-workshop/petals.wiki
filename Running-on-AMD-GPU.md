@@ -30,7 +30,7 @@ pip install --upgrade git+https://github.com/bigscience-workshop/petals
 python -m petals.cli.run_server stabilityai/StableBeluga2 --port <an open port>
 ```
 
-Multi-GPU process (`--tensor_parallel_devices`) is still not tested (docker "--gpu" flag may not function at this time and other virtualization tools may be necessary).
+Multi-GPU process (`--tensor_parallel_devices`) is still not tested (docker `--gpu` flag may not function at this time and other virtualization tools may be necessary).
 
 ## July 2023, tested on AMD 6600 XT
 
