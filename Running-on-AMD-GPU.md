@@ -2,7 +2,7 @@
 
 Due to the great work of **Odonata** (Discord) and the hardware of **oceanmasterza** (Discord) and the help of **epicx** (Discord, GitHub [@bennmann](https://github.com/bennmann)), we have the below AMD instructions.
 
-On host machine:
+On host machine (according the the author of the bitandbyte port, rocm/pytorch should also work):
 
 ```bash
 docker pull rocm/pytorch-nightly
