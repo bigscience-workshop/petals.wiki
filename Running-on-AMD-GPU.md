@@ -1,8 +1,8 @@
 ## August 2023, tested on 6900 XT and 6600 XT
 
-Due to the great work of **Odonata** (Discord, github edt-xx) and the hardware of **oceanmasterza** (Discord) and the help of **epicx** (Discord, GitHub [@bennmann](https://github.com/bennmann)), we have the below AMD instructions.
+Due to the great work of **Odonata** (Discord, github [@edt-xx](https://github.com/edt-xx)) and the hardware of **oceanmasterza** (Discord) and the help of **epicx** (Discord, GitHub [@bennmann](https://github.com/bennmann)), we have the below AMD instructions.
 
-On host machine (according the the author (github arlo-phoenix) of the bitsandbyte port using docker is recommended and both, rocm/pytorch and rocm/pytorch-nightly should work):
+On host machine (according the the author (github [@arlo-phoenix](https://github.com/arlo-phoenix)) of the bitsandbyte port using docker is recommended and both, rocm/pytorch and rocm/pytorch-nightly should work):
 
 ```bash
 docker pull rocm/pytorch-nightly
