@@ -2,8 +2,7 @@
 
 Due to the great work of **Odonata** (Discord, github [@edt-xx](https://github.com/edt-xx) ) and the hardware of **oceanmasterza** (Discord) and the# help of **epicx** (Discord, GitHub [@bennmann](https://github.com/bennmann)), we have the below AMD instructions.
 
-According the the author of the bitsandbyte port (github [@arlo-phoenix](https://github.com/arlo-phoenix) ), using a docker image is recommended.  Both [rocm/pytorch](https://hub.docker.com/r/rocm/pytorch)
-[rocm/pytorch-nightly](https://hub.docker.com/r/rocm/pytorch-nightly) and [rocm/pytorch-nightly](https://hub.docker.com/r/rocm/pytorch-nightly) should work
+According the the author of the bitsandbyte port (github [@arlo-phoenix](https://github.com/arlo-phoenix) ), using a docker image is recommended.  Both [rocm/pytorch](https://hub.docker.com/r/rocm/pytorch) and [rocm/pytorch-nightly](https://hub.docker.com/r/rocm/pytorch-nightly) should work
 
 On host machine:
 
