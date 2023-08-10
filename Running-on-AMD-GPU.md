@@ -1,6 +1,6 @@
-## August 2023 tested on 6900 XT
+## August 2023, tested on 6900 XT
 
-Due to the great work of Odonata (discord) and the hardware of oceanmasterza (Discord) and the help of epicx (discord), we have the below AMD instructions.
+Due to the great work of **Odonata** (Discord) and the hardware of **oceanmasterza** (Discord) and the help of **epicx** (Discord, GitHub [@bennmann](https://github.com/bennmann)), we have the below AMD instructions.
 
 On host machine:
 
