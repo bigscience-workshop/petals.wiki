@@ -1,4 +1,4 @@
-## August 2023, tested on 6900 XT
+## August 2023, tested on 6900 XT and 6600 XT
 
 Due to the great work of **Odonata** (Discord, github edt-xx) and the hardware of **oceanmasterza** (Discord) and the help of **epicx** (Discord, GitHub [@bennmann](https://github.com/bennmann)), we have the below AMD instructions.
 
