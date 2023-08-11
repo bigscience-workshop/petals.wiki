@@ -36,7 +36,7 @@ Running the model in `bfloat16` is also supported but slower than in `float16`.
 
 Multi-GPU process (`--tensor_parallel_devices`) is still not tested (docker `--gpu` flag may not function at this time and other virtualization tools may be necessary).
 
-## July 2023, tested on AMD 6900 XT and AMD 6600 XT
+## July 2023, tested on 6900 XT and 6600 XT
 
 **Contributed by:** [@edt-xx](https://github.com/edt-xx), [@bennmann](https://github.com/bennmann)
 
