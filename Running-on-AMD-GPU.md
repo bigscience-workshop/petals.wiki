@@ -1,18 +1,17 @@
 ## August 2023, tested on 6900 XT and 6600 XT
 
-Due to the great work of **Odonata** (Discord, github [@edt-xx](https://github.com/edt-xx) ) and the hardware of **oceanmasterza** (Discord) and the# help of **epicx** (Discord, GitHub [@bennmann](https://github.com/bennmann)), we have the below AMD instructions.
+Due to the great work of **Odonata** (Discord, github [@edt-xx](https://github.com/edt-xx)), the hardware of **oceanmasterza** (Discord), and the help of **epicx** (Discord, GitHub [@bennmann](https://github.com/bennmann)), we have the below AMD instructions.
 
-According the the author of the bitsandbyte port [@arlo-phoenix](https://github.com/arlo-phoenix), using a docker image is recommended.  
- Both [rocm/pytorch](https://hub.docker.com/r/rocm/pytorch) and [rocm/pytorch-nightly](https://hub.docker.com/r/rocm/pytorch-nightly) should work
+According the the author of the bitsandbytes ROCM port [@arlo-phoenix](https://github.com/arlo-phoenix), using a Docker image is recommended. Both [rocm/pytorch](https://hub.docker.com/r/rocm/pytorch) and [rocm/pytorch-nightly](https://hub.docker.com/r/rocm/pytorch-nightly) should work.
 
-On host machine:
+On host machine, run:
 
 ```bash
 docker pull rocm/pytorch-nightly
 sudo docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add=video --ipc=host --cap-add=SYS_PTRACE --security-opt seccomp=unconfined rocm/pytorch-nightly
 ```
 
-In the running image:
+In the running image, run:
 
 ```bash
 cd /home
