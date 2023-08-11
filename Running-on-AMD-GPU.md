@@ -30,8 +30,10 @@ cd ..
 pip install --upgrade git+https://github.com/bigscience-workshop/petals
 
 # Run server
-python -m petals.cli.run_server stabilityai/StableBeluga2 --port <an open port>
+python -m petals.cli.run_server stabilityai/StableBeluga2 --port <an open port> --torch_dtype float16
 ```
+
+Running the model in `bfloat16` is also supported but slower than in `float16`.
 
 Multi-GPU process (`--tensor_parallel_devices`) is still not tested (docker `--gpu` flag may not function at this time and other virtualization tools may be necessary).
 
