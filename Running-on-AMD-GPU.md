@@ -29,7 +29,7 @@ cd ..
 pip install --upgrade git+https://github.com/bigscience-workshop/petals
 
 # Run server
-python -m petals.cli.run_server stabilityai/StableBeluga2 --port <an open port> --torch_dtype float16
+python -m petals.cli.run_server petals-team/StableBeluga2 --port <an open port> --torch_dtype float16
 ```
 
 Running the model in `bfloat16` is also supported but slower than in `float16`.
@@ -68,7 +68,7 @@ Guide:
 - run petals using:
 
     ```bash
-    python -m petals.cli.run_server stabilityai/StableBeluga2
+    python -m petals.cli.run_server petals-team/StableBeluga2
     ```
 
     **Tip:** You can monitor temperature and woltage by running this: `rocm-smi && rocm-smi -t`
