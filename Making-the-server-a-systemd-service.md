@@ -32,7 +32,7 @@ Here are the instructions for making the Petals server a systemd service:
     WantedBy=multi-user.target
     ```
 
-    Here, replace `python` with the path of the Python 3.7+ interpreter you'd like to use to run Petals. This should be the interpreter where you have previously installed Petals with the `python -m pip install petals` command. Next, replace `user` with the name of a Linux user you'd like to use for running Petals. You can use your own user or create a separate one specifically for Petals to isolate the server from your personal files.
+    Here, replace `python` with the path of the Python 3.7+ interpreter you'd like to use to run Petals. This should be the interpreter where you have previously installed Petals with the `python -m pip install petals` command. Next, replace `user` from  the line ```User=user```  with the name of a Linux user you'd like to use for running Petals. You can use your own user or create a separate one specifically for Petals to isolate the server from your personal files.
 
 3. Run this to start the server and check its status:
 
