@@ -6,7 +6,7 @@ You can use WSL or Docker to run Petals on Windows. In this guide, we will show 
 
    If you have an AMD GPU, please proceed until you have errors, then upgrade to a patched version of Petals mentioned in the [AMD GPU](https://github.com/bigscience-workshop/petals/wiki/Running-on-AMD-GPU) tutorial.
 
-1. On Windows admin console, install WSL 2:
+1. Launch Windows PowerShell as an Administrator, install WSL 2:
 
     ```cmd
     wsl --install
