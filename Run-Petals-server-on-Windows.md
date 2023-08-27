@@ -76,7 +76,7 @@ If you have a NAT or a firewall, Petals will use relays for NAT/firewall travers
     ifconfig
     ```
 
-2. Allow traffic to be routed into the WSL container (replace `172.X.X.X` with your actual IP):
+2. Allow traffic to be routed into the WSL container (replace `172.X.X.X` with the IP address from step 1):
 
     ```cmd
     netsh interface portproxy add v4tov4 listenport=31330 listenaddress=0.0.0.0 connectport=31330 connectaddress=172.X.X.X
