@@ -144,12 +144,7 @@
 
 1. **How can I run Petals on Runpod?**
 
-    We made a [Runpod template](https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8) to easily create a pod with a Petals server hosting LLaMA-65B with Guanaco adapters. Here's a step-by-step instruction:
-
-    - Create a [Runpod](https://www.runpod.io/) account.
-    - Open our [template](https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8)
-    - Specify GPU you want to use.
-    - Click "Continue", then "Deploy".
+    We made a [Runpod template](https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8) to easily create a pod with a Petals server hosting LLaMA-65B with Guanaco adapters. To use it, please create a [Runpod](https://www.runpod.io/) account, open the [template](https://runpod.io/gsc?template=yxb6rw7h44&ref=vx53w2g8), specify GPU you want to use, click "Continue" and then "Deploy".
 
     To change the model, click "Customize Deployment" and change `repository/llama-65b-hf` to your model name. If you want to add more adapters, please add them to the `--adapters` argument. If you'd like to use a private swarm due data privacy/correctness concerns, please follow the ["Launch your own swarm"](https://github.com/bigscience-workshop/petals/wiki/Launch-your-own-swarm) tutorial.
 
