@@ -93,10 +93,10 @@ If you have a NAT or a firewall, Petals will use relays for NAT/firewall travers
 
 4. If you have a router, set it up to allow connections from the outside world (port 31330/tcp) to your computer (port 31330/tcp).
 
-4. Run the Petals server with the parameter `--port 31330`:
+4. Run the Petals server with the parameters `--public_ip YOUR_PUBLIC_IP --port 31330`:
 
     ```bash
-    python -m petals.cli.run_server petals-team/StableBeluga2 --port 31330
+    python -m petals.cli.run_server petals-team/StableBeluga2 --public_ip YOUR_PUBLIC_IP --port 31330
     ```
 
 5. Ensure that the server prints `This server is available directly` (not `via relays`) after startup.
