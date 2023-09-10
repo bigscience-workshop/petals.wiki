@@ -25,7 +25,9 @@ Here are the instructions for making the Petals server a systemd service:
     Restart=always
     RestartSec=1
     User=user
+    Environment=PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128
     Environment=CUDA_VISIBLE_DEVICES=0
+    KillSignal=SIGINT
     ExecStart=python -m petals.cli.run_server petals-team/StableBeluga2
 
     [Install]
