@@ -1,4 +1,4 @@
-## September 2023 ##
+## September 2023, tested on 7900 XTX ##
 Following the great instructions from August and using the docker image, this runs on the 7900 XTX with a few changes, most notably
 ```bash
 export HSA_OVERRIDE_GFX_VERSION=11.0.0 #7900 xtx natively works with the gfx1100 driver
