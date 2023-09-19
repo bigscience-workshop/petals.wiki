@@ -1,3 +1,11 @@
+## September 2023 ##
+Following the great instructions from August and using the docker image, this runs on the 7900 XTX with a few changes, most notably
+```bash
+export HSA_OVERRIDE_GFX_VERSION=11.0.0 #7900 xtx natively works with the gfx1100 driver
+make hip ROCM_TARGET=gfx1100
+```
+The rest of the steps are the same
+
 ## August 2023, tested on 6900 XT and 6600 XT
 
 Due to the great work of **Odonata** (Discord, github [@edt-xx](https://github.com/edt-xx)), the hardware of **oceanmasterza** (Discord), and the help of **epicx** (Discord, GitHub [@bennmann](https://github.com/bennmann)), we have the below AMD instructions.
