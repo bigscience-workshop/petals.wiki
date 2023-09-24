@@ -36,4 +36,8 @@ This page lists common errors and ways to address them.
     -e "PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128"
     ```
 
+1. WSL clock tends to get out of synch, which prevents Petals server launch with error `hivemind.dht.protocol.ValidationError: local time must be within 3 seconds of others`.
+
+   To sync WSL clock run `sudo ntpdate pool.ntp.org`. See more fixes [discussed at stackverflow](https://stackoverflow.com/questions/65086856/wsl2-clock-is-out-of-sync-with-windows).
+
 If your error is not covered there, let us know in [Discord](https://discord.gg/X7DgtxgMhc) and we will help!
