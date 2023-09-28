@@ -126,7 +126,7 @@
 
     - You can run the server on any machine with a GPU and 4+ GB GPU memory.
        - CPU-only servers are not recommended. They are slow and supported mostly for testing purposes.
-    - You need 8-16 GB of RAM per each GPU you'd like to use for a server (8 GB for BLOOM and LLaMA-65B, 16 GB for LLaMA 2 and Stable Beluga 2).
+    - You need 8 GB of RAM per each GPU you'd like to use for a server.
     - To run the server with [Anaconda](https://www.anaconda.com/) env, you need Linux, CUDA 11.x or 12.0, and Python 3.8+.
     - To run on Windows, you need WSL - follow the [Windows tutorial](https://github.com/bigscience-workshop/petals/wiki/Run-Petals-server-on-Windows).
     - To run on [Docker](https://www.docker.com/), you can use Linux, macOS, or Windows with [WSL2](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl).
