@@ -124,7 +124,7 @@
 
 1. **What are the minimal requirements for running a server?**
 
-    - You can run the server on any machine with a GPU and 8+ GB GPU memory.
+    - You can run the server on any machine with a GPU and 4+ GB GPU memory.
        - CPU-only servers are not recommended. They are slow and supported mostly for testing purposes.
     - You need 8-16 GB of RAM per each GPU you'd like to use for a server (8 GB for BLOOM and LLaMA-65B, 16 GB for LLaMA 2 and Stable Beluga 2).
     - To run the server with [Anaconda](https://www.anaconda.com/) env, you need Linux, CUDA 11.x or 12.0, and Python 3.8+.
